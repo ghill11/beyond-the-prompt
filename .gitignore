@@ -1,3 +1,6 @@
 __pycache__/
 *.db
 *.sqlite
+
+# Personal Claude Code settings (demo-day, this machine only)
+**/.claude/settings.local.json
