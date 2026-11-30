@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the Prompt: Context, Instructions, and Tools</title>
+<meta name="description" content="Materials for Beyond the Prompt: Context, Instructions, and Tools, a Tech Talks @ ArCA session.">
+<link rel="icon" href="assets/qr.png">
+<style>@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Oswald:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:wght@600;700&display=swap');
+:root {
+  --purple: #582c83; --purple-deep: #3b245e; --purple-tint: #a897c0; --wash: #eeeaf3;
+  --gray: #7c878e; --green: #9cc760; --green-text: #5d7a39; --teal: #0d746e;
+  --ink: #1c1720; --ink-2: #3d3745; --ink-3: #6b6670;
+  --line: #e3e1e6; --line-strong: #cfcbd4; --paper: #faf8f5; --panel: #f1eee9; --white: #ffffff;
+  --code-bg: #1c1720; --code-fg: #ececec;
+  --serif: 'Source Serif 4', 'Source Serif Pro', Georgia, serif;
+  --sans: 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', system-ui, sans-serif;
+  --display: 'Oswald', 'Source Sans 3', 'Arial Narrow', sans-serif;
+  --mono: 'JetBrains Mono', Consolas, ui-monospace, monospace;
+}
+
+.content h1 { font-family: var(--serif); font-weight: 700; color: var(--purple); line-height: 1.1; letter-spacing: -0.01em; }
+.content h2 { font-family: var(--serif); font-weight: 700; color: var(--purple-deep); line-height: 1.2; }
+.content h3 { font-family: var(--serif); font-weight: 600; color: var(--purple-deep); line-height: 1.25; }
+.content a { color: var(--purple); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.content a:hover { color: var(--purple-deep); }
+.content code { font-family: var(--mono); font-size: 0.88em; background: var(--wash); color: var(--purple-deep); padding: 0.05em 0.3em; border-radius: 3px; }
+.content pre { background: var(--code-bg); color: var(--code-fg); padding: 0.9em 1.1em; overflow-x: auto; border-radius: 4px; line-height: 1.45; }
+.content pre code { background: none; color: inherit; padding: 0; font-size: 0.85em; }
+.content .table-wrap { overflow-x: auto; }
+.content table { border-collapse: collapse; width: 100%; }
+.content thead th { font-family: var(--display); font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); text-align: left; border-bottom: 2px solid var(--purple); vertical-align: bottom; }
+.content tbody td { border-bottom: 1px solid var(--line); vertical-align: top; }
+.content blockquote { margin: 1em 0; padding: 0.2em 1em; background: var(--wash); border-radius: 4px; color: var(--ink-2); }
+.content hr { border: 0; border-top: 1px solid var(--line); }
+.content strong { color: var(--ink); }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 18px; line-height: 1.6; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 8px; background: var(--white); padding: 6px 10px; z-index: 5; }
+header.site { background: var(--white); border-bottom: 1px solid var(--line); }
+.bar { max-width: 1080px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.bar img.cisa { height: 36px; } .bar .sep { width: 1px; height: 30px; background: var(--line-strong); } .bar img.arca { height: 26px; }
+.bar .series { margin-left: auto; font-family: var(--display); font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); }
+nav.pages { max-width: 1080px; margin: 0 auto; padding: 0 24px 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+nav.pages a { font-size: 15px; text-decoration: none; color: var(--purple-deep); background: var(--wash); padding: 6px 12px; border-radius: 999px; min-height: 36px; display: inline-flex; align-items: center; }
+nav.pages a[aria-current="page"] { background: var(--purple); color: var(--white); }
+nav.pages a:hover { background: #e2dcec; } nav.pages a[aria-current="page"]:hover { background: var(--purple-deep); }
+main { max-width: 880px; margin: 0 auto; padding: 32px 24px 56px; }
+.hero { padding: 8px 0 24px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+.hero .eyebrow { font-family: var(--display); font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--purple); }
+.hero h1 { font-family: var(--serif); font-weight: 700; color: var(--purple); font-size: clamp(36px, 7vw, 60px); line-height: 1.05; margin: 8px 0 4px; letter-spacing: -0.015em; }
+.hero .sub { font-size: clamp(20px, 3vw, 26px); color: var(--ink-2); margin: 0; }
+.hero .rule { width: 160px; height: 4px; background: var(--purple); margin: 20px 0; }
+.hero .when { color: var(--ink-3); margin: 0 0 20px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 16px; }
+.btn.primary { background: var(--purple); color: var(--white); } .btn.primary:hover { background: var(--purple-deep); }
+.btn.secondary { background: var(--wash); color: var(--purple-deep); } .btn.secondary:hover { background: #e2dcec; }
+.content h1 { font-size: clamp(32px, 6vw, 46px); margin: 0 0 18px; }
+.content h2 { font-size: 28px; margin: 40px 0 12px; }
+.content h3 { font-size: 22px; margin: 28px 0 8px; }
+.content table { font-size: 16px; margin: 12px 0 20px; }
+.content thead th { font-size: 13px; padding: 8px 14px 8px 0; }
+.content tbody td { padding: 10px 14px 10px 0; }
+.content pre { font-size: 15px; }
+.content { overflow-wrap: break-word; } .content code { overflow-wrap: anywhere; } .content pre code { overflow-wrap: normal; }
+footer.site { border-top: 1px solid var(--line); background: var(--white); }
+footer.site div { max-width: 880px; margin: 0 auto; padding: 20px 24px 28px; font-size: 14px; color: var(--ink-3); }
+footer.site a { color: var(--purple); }
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .bar { padding: 12px 16px; gap: 12px; } .bar img.cisa { height: 28px; } .bar img.arca { height: 20px; }
+  .bar .series { margin-left: 0; width: 100%; }
+  nav.pages { padding: 0 16px 10px; } main { padding: 24px 16px 40px; }
+}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar">
+<img class="cisa" src="assets/cisa-horiz-full.png" alt="University of Central Arkansas, Computer Information Systems and Analytics">
+<span class="sep" aria-hidden="true"></span>
+<img class="arca" src="assets/arca-black.png" alt="Arkansas Coding Academy">
+<span class="series">Tech Talks @ ArCA</span></div>
+<nav class="pages" aria-label="Pages"><a href="index.html" aria-current="page">Home</a><a href="context-habits.html">Context habits</a><a href="mcp-basics.html">MCP basics</a><a href="request-to-rule.html">From request to rule</a><a href="techniques.html">Techniques</a><a href="quick-reference.html">Quick reference</a></nav></header>
+<main id="main"><div class="hero">
+<div class="eyebrow">Tech Talks @ ArCA &middot; Session 3 of 4</div>
+<h1>Beyond the Prompt</h1><p class="sub">Context, Instructions, and Tools</p>
+<div class="rule"></div><p class="when">Tuesday, December 8, 2026, 2:00 p.m. Central, online</p>
+<div class="actions">
+<a class="btn primary" href="https://github.com/ghill11/beyond-the-prompt/archive/refs/heads/main.zip">Download everything (ZIP)</a>
+<a class="btn secondary" href="files/Beyond-the-Prompt_2026-12-08.pdf">Slides (PDF)</a>
+<a class="btn secondary" href="files/quick-reference.pdf">Quick reference (PDF)</a>
+<a class="btn secondary" href="https://github.com/ghill11/beyond-the-prompt">View on GitHub</a>
+</div></div><div class="content"><p>Materials for <strong>Beyond the Prompt: Context, Instructions, and Tools</strong>, a one-hour webinar on Tuesday, December 8, 2026. It&rsquo;s session 3 of Tech Talks @ ArCA, a four-part series hosted by Arkansas Coding Academy and the University of Central Arkansas College of Business, Department of Computer Information Systems &amp; Analytics.</p>
+<p>Prompting is what you say. Context is everything the model sees. This repo covers the second part:</p>
+<ul>
+<li>what fills an agent&rsquo;s context window</li>
+<li>how to write instructions it reads every session</li>
+<li>how to load details only when they&rsquo;re needed, including skills</li>
+<li>which settings an agent can&rsquo;t talk its way around</li>
+<li>how to connect the agent to your tools with MCP</li>
+</ul>
+<p>The examples use Claude Code, run in its desktop app. The ideas apply to any agentic tool, and the handouts map them to Codex, Cursor, Antigravity and Copilot.</p>
+<h2 id="handouts">Handouts</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Handout</th>
+<th>What&rsquo;s in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="quick-reference.html">Quick reference</a></td>
+<td>The whole session on one page. Also <a href="https://ghill11.github.io/beyond-the-prompt/files/quick-reference.pdf">as a PDF</a> to print.</td>
+</tr>
+<tr>
+<td><a href="context-habits.html">Context habits</a></td>
+<td>What fills the context window, why it matters, habits that keep it clean, <code>@</code> imports, progressive disclosure, and writing a skill</td>
+</tr>
+<tr>
+<td><a href="request-to-rule.html">From request to rule</a></td>
+<td>Every place you can put an instruction for an agent, how long each one lasts, and which ones are enforced. Includes the equivalents in other tools.</td>
+</tr>
+<tr>
+<td><a href="mcp-basics.html">MCP basics</a></td>
+<td>What MCP is, where each tool keeps its config, keeping tokens out of files, trust, and three examples</td>
+</tr>
+<tr>
+<td><a href="techniques.html">Techniques</a></td>
+<td>The habits the session had no time for: plan mode, effort, rewind, parallel sessions, worktrees, remote control and more, in the desktop app and the terminal</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="demos">Demos</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Demo</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/claude-md-split">Splitting an overgrown CLAUDE.md</a></td>
+<td>The same project before and after progressive disclosure, with a skill. Measured in Claude Code: about 86% less loaded at launch, with nothing lost.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/deny-a-secret">Deny a secret</a></td>
+<td>A fake <code>.env</code> file, and the one setting that keeps an agent from reading it, however it&rsquo;s asked</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/mcp-github">GitHub through MCP</a></td>
+<td>An agent that reads GitHub issues and local code together, and how to set it up on a repository of your own</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-you-need">What you need</h2>
+<ul>
+<li><a href="https://code.claude.com/docs">Claude Code</a>, in the desktop app or the terminal, to run the demos. You don&rsquo;t need it to read the handouts.</li>
+<li>Python 3.11 or later, only if you want to run the sample project&rsquo;s code.</li>
+</ul>
+<p>The first time you open a demo folder in Claude Code, it asks whether you trust the folder. Read the folder&rsquo;s <code>.claude/</code> settings first, then say yes.</p>
+<p>To get everything at once, use <strong>Code, Download ZIP</strong> on GitHub, or the download button on <a href="https://ghill11.github.io/beyond-the-prompt/">the session&rsquo;s site</a>.</p>
+<h2 id="next-session">Next session</h2>
+<p>Session 4, <strong>From Agent to Team: Workflows, Harnesses, and Guardrails</strong> (Wednesday, December 9, 2026), builds a small team of AI agents and the rules that keep it in line. It has <a href="https://github.com/ghill11/from-agent-to-team">its own repo</a>, and you don&rsquo;t need this one to follow it.</p></div></main>
+<footer class="site"><div>
+Tech Talks @ ArCA, hosted by Arkansas Coding Academy and the University of Central Arkansas College of Business,
+Department of Computer Information Systems &amp; Analytics. Presented by Dr. Jeff Hill.
+The source for everything here is on <a href="https://github.com/ghill11/beyond-the-prompt">GitHub</a>.
+</div></footer></body></html>

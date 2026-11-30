@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context habits · Beyond the Prompt</title>
+<meta name="description" content="Materials for Beyond the Prompt: Context, Instructions, and Tools, a Tech Talks @ ArCA session.">
+<link rel="icon" href="assets/qr.png">
+<style>@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Oswald:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:wght@600;700&display=swap');
+:root {
+  --purple: #582c83; --purple-deep: #3b245e; --purple-tint: #a897c0; --wash: #eeeaf3;
+  --gray: #7c878e; --green: #9cc760; --green-text: #5d7a39; --teal: #0d746e;
+  --ink: #1c1720; --ink-2: #3d3745; --ink-3: #6b6670;
+  --line: #e3e1e6; --line-strong: #cfcbd4; --paper: #faf8f5; --panel: #f1eee9; --white: #ffffff;
+  --code-bg: #1c1720; --code-fg: #ececec;
+  --serif: 'Source Serif 4', 'Source Serif Pro', Georgia, serif;
+  --sans: 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', system-ui, sans-serif;
+  --display: 'Oswald', 'Source Sans 3', 'Arial Narrow', sans-serif;
+  --mono: 'JetBrains Mono', Consolas, ui-monospace, monospace;
+}
+
+.content h1 { font-family: var(--serif); font-weight: 700; color: var(--purple); line-height: 1.1; letter-spacing: -0.01em; }
+.content h2 { font-family: var(--serif); font-weight: 700; color: var(--purple-deep); line-height: 1.2; }
+.content h3 { font-family: var(--serif); font-weight: 600; color: var(--purple-deep); line-height: 1.25; }
+.content a { color: var(--purple); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.content a:hover { color: var(--purple-deep); }
+.content code { font-family: var(--mono); font-size: 0.88em; background: var(--wash); color: var(--purple-deep); padding: 0.05em 0.3em; border-radius: 3px; }
+.content pre { background: var(--code-bg); color: var(--code-fg); padding: 0.9em 1.1em; overflow-x: auto; border-radius: 4px; line-height: 1.45; }
+.content pre code { background: none; color: inherit; padding: 0; font-size: 0.85em; }
+.content .table-wrap { overflow-x: auto; }
+.content table { border-collapse: collapse; width: 100%; }
+.content thead th { font-family: var(--display); font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); text-align: left; border-bottom: 2px solid var(--purple); vertical-align: bottom; }
+.content tbody td { border-bottom: 1px solid var(--line); vertical-align: top; }
+.content blockquote { margin: 1em 0; padding: 0.2em 1em; background: var(--wash); border-radius: 4px; color: var(--ink-2); }
+.content hr { border: 0; border-top: 1px solid var(--line); }
+.content strong { color: var(--ink); }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 18px; line-height: 1.6; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 8px; background: var(--white); padding: 6px 10px; z-index: 5; }
+header.site { background: var(--white); border-bottom: 1px solid var(--line); }
+.bar { max-width: 1080px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.bar img.cisa { height: 36px; } .bar .sep { width: 1px; height: 30px; background: var(--line-strong); } .bar img.arca { height: 26px; }
+.bar .series { margin-left: auto; font-family: var(--display); font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); }
+nav.pages { max-width: 1080px; margin: 0 auto; padding: 0 24px 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+nav.pages a { font-size: 15px; text-decoration: none; color: var(--purple-deep); background: var(--wash); padding: 6px 12px; border-radius: 999px; min-height: 36px; display: inline-flex; align-items: center; }
+nav.pages a[aria-current="page"] { background: var(--purple); color: var(--white); }
+nav.pages a:hover { background: #e2dcec; } nav.pages a[aria-current="page"]:hover { background: var(--purple-deep); }
+main { max-width: 880px; margin: 0 auto; padding: 32px 24px 56px; }
+.hero { padding: 8px 0 24px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+.hero .eyebrow { font-family: var(--display); font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--purple); }
+.hero h1 { font-family: var(--serif); font-weight: 700; color: var(--purple); font-size: clamp(36px, 7vw, 60px); line-height: 1.05; margin: 8px 0 4px; letter-spacing: -0.015em; }
+.hero .sub { font-size: clamp(20px, 3vw, 26px); color: var(--ink-2); margin: 0; }
+.hero .rule { width: 160px; height: 4px; background: var(--purple); margin: 20px 0; }
+.hero .when { color: var(--ink-3); margin: 0 0 20px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 16px; }
+.btn.primary { background: var(--purple); color: var(--white); } .btn.primary:hover { background: var(--purple-deep); }
+.btn.secondary { background: var(--wash); color: var(--purple-deep); } .btn.secondary:hover { background: #e2dcec; }
+.content h1 { font-size: clamp(32px, 6vw, 46px); margin: 0 0 18px; }
+.content h2 { font-size: 28px; margin: 40px 0 12px; }
+.content h3 { font-size: 22px; margin: 28px 0 8px; }
+.content table { font-size: 16px; margin: 12px 0 20px; }
+.content thead th { font-size: 13px; padding: 8px 14px 8px 0; }
+.content tbody td { padding: 10px 14px 10px 0; }
+.content pre { font-size: 15px; }
+.content { overflow-wrap: break-word; } .content code { overflow-wrap: anywhere; } .content pre code { overflow-wrap: normal; }
+footer.site { border-top: 1px solid var(--line); background: var(--white); }
+footer.site div { max-width: 880px; margin: 0 auto; padding: 20px 24px 28px; font-size: 14px; color: var(--ink-3); }
+footer.site a { color: var(--purple); }
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .bar { padding: 12px 16px; gap: 12px; } .bar img.cisa { height: 28px; } .bar img.arca { height: 20px; }
+  .bar .series { margin-left: 0; width: 100%; }
+  nav.pages { padding: 0 16px 10px; } main { padding: 24px 16px 40px; }
+}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar">
+<img class="cisa" src="assets/cisa-horiz-full.png" alt="University of Central Arkansas, Computer Information Systems and Analytics">
+<span class="sep" aria-hidden="true"></span>
+<img class="arca" src="assets/arca-black.png" alt="Arkansas Coding Academy">
+<span class="series">Tech Talks @ ArCA</span></div>
+<nav class="pages" aria-label="Pages"><a href="index.html">Home</a><a href="context-habits.html" aria-current="page">Context habits</a><a href="mcp-basics.html">MCP basics</a><a href="request-to-rule.html">From request to rule</a><a href="techniques.html">Techniques</a><a href="quick-reference.html">Quick reference</a></nav></header>
+<main id="main"><div class="content"><h1 id="context-habits">Context habits</h1>
+<p>The context window is everything the model can see at once: its instructions, your conversation, every file it has read, and every command&rsquo;s output. It&rsquo;s a budget. Spend it on the work, not on clutter.</p>
+<h2 id="whats-in-the-window-before-you-type-anything">What&rsquo;s in the window before you type anything</h2>
+<ul>
+<li>The system prompt, and the definitions of every tool, including every tool from every MCP server you&rsquo;ve connected</li>
+<li>Your instruction files: <code>~/.claude/CLAUDE.md</code>, the project&rsquo;s <code>CLAUDE.md</code>, and any rules that apply</li>
+<li>Memory that Claude Code saved automatically</li>
+<li>The name and description of every skill</li>
+</ul>
+<p>After that, everything adds up: each message, each file read, each command&rsquo;s output, and each summary a subagent hands back.</p>
+<p><strong>Check your baseline:</strong> start a fresh session and run <code>/context</code> before typing anything. If a large share of the window is already gone, prune: disconnect MCP servers you don&rsquo;t use, trim instruction files, and remove skills you never call.</p>
+<h2 id="why-it-matters">Why it matters</h2>
+<p>Models get worse at using what&rsquo;s in the window as the window fills.</p>
+<ul>
+<li>Liu et al., &ldquo;Lost in the Middle&rdquo; (2023): models use information at the start and end of a long context better than information in the middle.</li>
+<li>Chroma, &ldquo;Context Rot&rdquo; (2025): performance drops as input grows, even on simple tasks.</li>
+<li>A common rule of thumb says to be careful past about 40% of the window. That&rsquo;s practitioner opinion, not a measured threshold, but it&rsquo;s a sensible point to check what you&rsquo;re carrying.</li>
+</ul>
+<h2 id="ten-habits">Ten habits</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Habit</th>
+<th>In Claude Code</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start clean</td>
+<td><code>/clear</code></td>
+<td>Between unrelated tasks. A fresh window beats a crowded one.</td>
+</tr>
+<tr>
+<td>Check the budget</td>
+<td><code>/context</code></td>
+<td>At the start, and whenever answers start getting worse</td>
+</tr>
+<tr>
+<td>Summarize on purpose</td>
+<td><code>/compact</code> (optionally followed by what to keep)</td>
+<td>At milestones, such as after the data model and before the UI. Claude Code compacts on its own only when the window is full, which is later than you want.</td>
+</tr>
+<tr>
+<td>Back out of a dead end</td>
+<td>Esc Esc, or <code>/rewind</code></td>
+<td>When an approach failed. Go back to before it, so the dead end leaves the window, instead of arguing your way out.</td>
+</tr>
+<tr>
+<td>Ask on the side</td>
+<td><code>/btw</code> followed by the question</td>
+<td>A quick question that shouldn&rsquo;t become part of the main thread. It&rsquo;s answered without tools and kept out of the history.</td>
+</tr>
+<tr>
+<td>Run what you already know</td>
+<td><code>!</code> followed by the command, such as <code>!git status</code></td>
+<td>Commands you&rsquo;d type yourself. No reasoning is spent, but the output still lands in the window, so watch for secrets.</td>
+</tr>
+<tr>
+<td>Plan before you build</td>
+<td>Shift+Tab to plan mode, Ctrl+G to edit the plan</td>
+<td>Before any larger change. Fixing a plan is cheaper than fixing code.</td>
+</tr>
+<tr>
+<td>Delegate the reading</td>
+<td>Subagents</td>
+<td>Searching or reading widely. The subagent&rsquo;s window fills up, and only its summary comes back to yours.</td>
+</tr>
+<tr>
+<td>Keep memory honest</td>
+<td><code>/memory</code></td>
+<td>Now and then. Delete what&rsquo;s wrong, and promote what&rsquo;s right into <code>CLAUDE.md</code>.</td>
+</tr>
+<tr>
+<td>Watch the gauge</td>
+<td><code>/statusline</code></td>
+<td>Once. Ask for the model and context percentage, and you&rsquo;ll see them all the time.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="keep-instruction-files-lean">Keep instruction files lean</h2>
+<p>Instruction files load into every session, so every line costs something every time. Ask three questions of each line:</p>
+<ol>
+<li><strong>Is it needed on every task?</strong> Keep it.</li>
+<li><strong>Is it needed only sometimes?</strong> Move it to a skill, or to a rule in <code>.claude/rules/</code> that applies only to matching files.</li>
+<li><strong>Could the agent work it out from the code?</strong> Delete it. A written copy of your folder layout will drift from the real one.</li>
+</ol>
+<p>Claude Code can run this check for you: <code>/doctor prompt-audit</code> looks through your instruction files for stale or conflicting content, and changes nothing until you approve.</p>
+<h2 id="dont-repeat-yourself-imports">Don&rsquo;t repeat yourself: <code>@</code> imports</h2>
+<p>Write <code>@docs/api-schema.md</code> in <code>CLAUDE.md</code> instead of pasting the schema in. There&rsquo;s then one source of truth, so the README and <code>CLAUDE.md</code> can&rsquo;t drift apart.</p>
+<p><strong>The catch:</strong> an imported file loads at launch, together with the file that imports it. Imports fix duplication, not size. Anthropic&rsquo;s docs recommend keeping each <code>CLAUDE.md</code> under 200 lines. A 50-line file that imports 400 lines is a 450-line file.</p>
+<p>To mention a path without importing it, wrap it in backticks: <code>`@README`</code> stays plain text.</p>
+<h2 id="progressive-disclosure-load-it-when-its-needed">Progressive disclosure: load it when it&rsquo;s needed</h2>
+<p>The idea comes from interface design: show only what&rsquo;s needed now, and reveal the rest on demand. For an agent&rsquo;s instructions, there are five layers:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>When it loads</th>
+<th>How</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every session</td>
+<td>The root <code>CLAUDE.md</code>, plus everything it imports</td>
+<td>A short index: what the project is, the few rules that apply to every task, and where to find the rest</td>
+</tr>
+<tr>
+<td>When the agent touches matching files</td>
+<td><code>.claude/rules/*.md</code> with <code>paths:</code> in the frontmatter, and <code>CLAUDE.md</code> files in subfolders</td>
+<td>Conventions for one language or one part of the codebase</td>
+</tr>
+<tr>
+<td>When the task calls for it</td>
+<td>Skills: the name and description are always loaded, <code>SKILL.md</code> loads when the skill is used, and bundled files load when they&rsquo;re read</td>
+<td>Procedures you need sometimes, such as deploying, releasing or running the performance tests</td>
+</tr>
+<tr>
+<td>When the agent decides to look</td>
+<td>A pointer in plain words: &ldquo;Before changing the deploy script, read <code>docs/deploy.md</code>.&rdquo;</td>
+<td>Reference material the agent needs now and then. Say when to read it, because the agent decides whether to open it.</td>
+</tr>
+<tr>
+<td>Never, in this window</td>
+<td>Subagents, which read in their own window and return a summary</td>
+<td>Wide searches and exploration</td>
+</tr>
+</tbody>
+</table></div>
+<p>A path-scoped rule is an ordinary Markdown file with a <code>paths:</code> list at the top:</p>
+<pre><code class="language-markdown">---
+paths:
+  - &quot;src/**/*.py&quot;
+---
+
+# Python conventions
+
+- Type hints on every public function.
+- Tests go in tests/, named test_&lt;module&gt;.py.
+</code></pre>
+<p>The more you move down that table, the less every session has to carry. To see it done to a real project, with measured numbers, try the <a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/claude-md-split">before-and-after demo</a>.</p>
+<h2 id="signs-the-context-is-the-problem">Signs the context is the problem</h2>
+<ul>
+<li>It repeats a mistake you already corrected.</li>
+<li>It forgets a decision made earlier in the session.</li>
+<li>It&rsquo;s stuck in trial and error, trying variations of the same failing fix.</li>
+<li>Its answers drift away from your project&rsquo;s conventions.</li>
+</ul>
+<p>When you see these, don&rsquo;t push harder. Rewind past the bad turn, compact with a note about what matters, or clear and restart with a short summary.</p>
+<h2 id="writing-a-skill">Writing a skill</h2>
+<p>A skill is know-how in a folder, which the agent loads only when a task calls for it. It suits a procedure you need sometimes, not always: a release checklist, a report format, or the prompt you keep pasting.</p>
+<h3 id="whats-in-the-folder">What&rsquo;s in the folder</h3>
+<pre><code>.claude/skills/release/
+  SKILL.md      a name and a description at the top, the steps below
+  deploy.md     a runbook, read only when the steps send the agent to it
+  scripts/      optional: code the agent runs instead of reading
+</code></pre>
+<p>Put a project&rsquo;s skills in <code>.claude/skills/&lt;name&gt;/</code> and commit them. Put your own, for every project, in <code>~/.claude/skills/&lt;name&gt;/</code>.</p>
+<h3 id="it-loads-in-three-steps">It loads in three steps</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What loads</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>The name and description</td>
+<td>Every session. In the demo, about 50 tokens.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>The rest of <code>SKILL.md</code></td>
+<td>When a task matches the description, or when you type the skill&rsquo;s name, such as <code>/release</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Bundled files, such as <code>deploy.md</code></td>
+<td>Only when the steps send the agent to them</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keep <code>SKILL.md</code> short, under 500 lines, and move long reference material into files beside it.</p>
+<h3 id="write-the-description-as-a-trigger">Write the description as a trigger</h3>
+<p>The description is the only part the agent sees when it decides whether to use the skill. Write it like a trigger: what the skill does, then &ldquo;Use when...&rdquo; with the words people actually say.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Weak</th>
+<th>Strong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Release helper.</code></td>
+<td><code>Release a new version of Riverbend Reports, and deploy it to the reports server. Use when asked to release, tag, ship or deploy.</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Put the main use first.</strong> Long descriptions get cut short in the listing, and with many skills some lose their description altogether.</li>
+<li><strong>If it never triggers,</strong> add the words people use when they ask for it.</li>
+<li><strong>If it triggers too often,</strong> make it more specific.</li>
+<li><strong>If it has side effects,</strong> such as deploying or sending a message, add <code>disable-model-invocation: true</code>. Then it runs only when you type <code>/name</code>.</li>
+</ul>
+<h3 id="from-a-pasted-prompt-to-a-skill">From a pasted prompt to a skill</h3>
+<p>Say you paste this before every commit:</p>
+<blockquote>
+<p>Review my uncommitted changes. List bugs first, then style. Quote the line for each one. Don&rsquo;t edit anything.</p>
+</blockquote>
+<p>Save it as <code>.claude/skills/review-changes/SKILL.md</code>:</p>
+<pre><code class="language-markdown">---
+name: review-changes
+description: Review uncommitted changes for bugs, then style. Use when asked to review, check or look over changes before a commit.
+---
+
+# Review changes
+
+1. Run `git diff HEAD` to see the uncommitted changes.
+2. List bugs first, then style problems.
+3. For each one, quote the line and say why it matters.
+4. Don't edit any files. Suggest fixes only.
+</code></pre>
+<p>Now &ldquo;look over my changes before I commit&rdquo; loads it, and so does <code>/review-changes</code>. Until then, only its description is loaded. Type <code>/</code> to check that it&rsquo;s listed.</p>
+<p>To test a description more thoroughly, the <code>skill-creator</code> plugin writes requests that should and shouldn&rsquo;t trigger the skill, and measures how often it does.</p>
+<h3 id="a-skill-is-still-a-request">A skill is still a request</h3>
+<p><code>SKILL.md</code> is instructions, and the model weighs them like any other. It can skip a step. Two ways to firm that up:</p>
+<ul>
+<li><strong>Bundle a script.</strong> A script does the same thing every time. Have the steps say &ldquo;Run <code>python ${CLAUDE_SKILL_DIR}/scripts/check.py</code>.&rdquo; The variable keeps the path working wherever the skill is installed.</li>
+<li><strong>Make the rule a rule.</strong> If a step must never be skipped, it belongs in a hook. Session 4 covers hooks.</li>
+</ul>
+<p>One caution runs the other way: a skill can pre-approve tools for itself with an <code>allowed-tools</code> line. Read the top of a shared skill before you use it.</p>
+<p><code>SKILL.md</code> folders follow an open standard, <a href="https://agentskills.io">Agent Skills</a>. Codex, Cursor, Antigravity and Copilot read them too, each from its own folder. See the table in <a href="request-to-rule.html">request-to-rule.md</a>.</p>
+<p>Source, checked November 2026: <a href="https://code.claude.com/docs/en/skills">Claude Code skills</a>.</p>
+<h2 id="other-tools">Other tools</h2>
+<p>The habits carry over, though the commands differ:</p>
+<ul>
+<li>Codex and Copilot also use <code>/compact</code>.</li>
+<li>Cursor uses <code>/summarize</code>.</li>
+<li>Antigravity compacts on its own.</li>
+<li>Most tools start fresh with <code>/clear</code> or <code>/new</code>.</li>
+</ul>
+<p>See the table in <a href="request-to-rule.html">request-to-rule.md</a>.</p></div></main>
+<footer class="site"><div>
+Tech Talks @ ArCA, hosted by Arkansas Coding Academy and the University of Central Arkansas College of Business,
+Department of Computer Information Systems &amp; Analytics. Presented by Dr. Jeff Hill.
+The source for everything here is on <a href="https://github.com/ghill11/beyond-the-prompt">GitHub</a>.
+</div></footer></body></html>

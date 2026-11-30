@@ -1,0 +1,31 @@
+date,store,product,category,units,unit_price,payment,loyalty_member,notes
+2026-10-01,Main St,Latte,drink,2,4.75,card,yes,
+2026-10-01,Campus,Drip Coffee,drink,1,2.50,cash,no,
+2026-10-01,Riverside,Muffin,food,3,3.25,app,yes,
+2026-10-02,Main St,Cold Brew,drink,1,4.25,card,no,
+2026-10-02,Campus,Latte,drink,4,4.75,app,yes,"office order, picked up at 8"
+2026-10-02,Riverside,Bagel,food,2,2.95,card,no,
+2026-10-03,Main St,Chai,drink,1,4.50,card,yes,
+2026-10-03,Campus,Drip Coffee,drink,,2.50,cash,no,register down; count unknown
+2026-10-03,Riverside,Latte,drink,2,4.75,card,yes,
+2026-10-04,Main St,Muffin,food,6,3.25,app,yes,
+2026-10-04,Campus,Cold Brew,drink,2,4.25,card,no,
+2026-10-04,Riverside,Drip Coffee,drink,1,2.50,cash,no,
+2026-10-05,Main St,Latte,drink,1,4.75,card,yes,
+2026-10-05,Campus,Bagel,food,2,n/a,cash,no,price missing on receipt
+2026-10-05,Riverside,Chai,drink,3,4.50,app,yes,
+2026-10-06,Main St,Drip Coffee,drink,2,2.50,card,no,
+2026-10-06,Campus,Latte,drink,1,4.75,app,yes,
+2026-10-06,Riverside,Muffin,food,2,3.25,card,no,
+2026-10-07,Main St,Cold Brew,drink,3,4.25,card,yes,
+2026-10-07,Campus,Chai,drink,1,4.50,cash,no,
+2026-10-07,Riverside,Latte,drink,,4.75,card,yes,
+2026-10-08,Main St,Bagel,food,1,2.95,cash,no,
+2026-10-08,Campus,Drip Coffee,drink,5,2.50,app,yes,"team meeting, extra cups"
+2026-10-08,Riverside,Cold Brew,drink,2,4.25,card,no,
+2026-10-09,Main St,Latte,drink,2,4.75,app,yes,
+2026-10-09,Campus,Muffin,food,1,3.25,card,no,
+2026-10-09,Riverside,Drip Coffee,drink,3,2.50,cash,yes,
+2026-10-10,Main St,Chai,drink,2,4.50,card,no,
+2026-10-10,Campus,Latte,drink,3,4.75,card,yes,
+2026-10-10,Riverside,Bagel,food,1,2.95,app,no,

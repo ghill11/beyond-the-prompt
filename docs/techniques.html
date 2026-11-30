@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Techniques · Beyond the Prompt</title>
+<meta name="description" content="Materials for Beyond the Prompt: Context, Instructions, and Tools, a Tech Talks @ ArCA session.">
+<link rel="icon" href="assets/qr.png">
+<style>@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Oswald:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:wght@600;700&display=swap');
+:root {
+  --purple: #582c83; --purple-deep: #3b245e; --purple-tint: #a897c0; --wash: #eeeaf3;
+  --gray: #7c878e; --green: #9cc760; --green-text: #5d7a39; --teal: #0d746e;
+  --ink: #1c1720; --ink-2: #3d3745; --ink-3: #6b6670;
+  --line: #e3e1e6; --line-strong: #cfcbd4; --paper: #faf8f5; --panel: #f1eee9; --white: #ffffff;
+  --code-bg: #1c1720; --code-fg: #ececec;
+  --serif: 'Source Serif 4', 'Source Serif Pro', Georgia, serif;
+  --sans: 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', system-ui, sans-serif;
+  --display: 'Oswald', 'Source Sans 3', 'Arial Narrow', sans-serif;
+  --mono: 'JetBrains Mono', Consolas, ui-monospace, monospace;
+}
+
+.content h1 { font-family: var(--serif); font-weight: 700; color: var(--purple); line-height: 1.1; letter-spacing: -0.01em; }
+.content h2 { font-family: var(--serif); font-weight: 700; color: var(--purple-deep); line-height: 1.2; }
+.content h3 { font-family: var(--serif); font-weight: 600; color: var(--purple-deep); line-height: 1.25; }
+.content a { color: var(--purple); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.content a:hover { color: var(--purple-deep); }
+.content code { font-family: var(--mono); font-size: 0.88em; background: var(--wash); color: var(--purple-deep); padding: 0.05em 0.3em; border-radius: 3px; }
+.content pre { background: var(--code-bg); color: var(--code-fg); padding: 0.9em 1.1em; overflow-x: auto; border-radius: 4px; line-height: 1.45; }
+.content pre code { background: none; color: inherit; padding: 0; font-size: 0.85em; }
+.content .table-wrap { overflow-x: auto; }
+.content table { border-collapse: collapse; width: 100%; }
+.content thead th { font-family: var(--display); font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); text-align: left; border-bottom: 2px solid var(--purple); vertical-align: bottom; }
+.content tbody td { border-bottom: 1px solid var(--line); vertical-align: top; }
+.content blockquote { margin: 1em 0; padding: 0.2em 1em; background: var(--wash); border-radius: 4px; color: var(--ink-2); }
+.content hr { border: 0; border-top: 1px solid var(--line); }
+.content strong { color: var(--ink); }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 18px; line-height: 1.6; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 8px; background: var(--white); padding: 6px 10px; z-index: 5; }
+header.site { background: var(--white); border-bottom: 1px solid var(--line); }
+.bar { max-width: 1080px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.bar img.cisa { height: 36px; } .bar .sep { width: 1px; height: 30px; background: var(--line-strong); } .bar img.arca { height: 26px; }
+.bar .series { margin-left: auto; font-family: var(--display); font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); }
+nav.pages { max-width: 1080px; margin: 0 auto; padding: 0 24px 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+nav.pages a { font-size: 15px; text-decoration: none; color: var(--purple-deep); background: var(--wash); padding: 6px 12px; border-radius: 999px; min-height: 36px; display: inline-flex; align-items: center; }
+nav.pages a[aria-current="page"] { background: var(--purple); color: var(--white); }
+nav.pages a:hover { background: #e2dcec; } nav.pages a[aria-current="page"]:hover { background: var(--purple-deep); }
+main { max-width: 880px; margin: 0 auto; padding: 32px 24px 56px; }
+.hero { padding: 8px 0 24px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+.hero .eyebrow { font-family: var(--display); font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--purple); }
+.hero h1 { font-family: var(--serif); font-weight: 700; color: var(--purple); font-size: clamp(36px, 7vw, 60px); line-height: 1.05; margin: 8px 0 4px; letter-spacing: -0.015em; }
+.hero .sub { font-size: clamp(20px, 3vw, 26px); color: var(--ink-2); margin: 0; }
+.hero .rule { width: 160px; height: 4px; background: var(--purple); margin: 20px 0; }
+.hero .when { color: var(--ink-3); margin: 0 0 20px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 16px; }
+.btn.primary { background: var(--purple); color: var(--white); } .btn.primary:hover { background: var(--purple-deep); }
+.btn.secondary { background: var(--wash); color: var(--purple-deep); } .btn.secondary:hover { background: #e2dcec; }
+.content h1 { font-size: clamp(32px, 6vw, 46px); margin: 0 0 18px; }
+.content h2 { font-size: 28px; margin: 40px 0 12px; }
+.content h3 { font-size: 22px; margin: 28px 0 8px; }
+.content table { font-size: 16px; margin: 12px 0 20px; }
+.content thead th { font-size: 13px; padding: 8px 14px 8px 0; }
+.content tbody td { padding: 10px 14px 10px 0; }
+.content pre { font-size: 15px; }
+.content { overflow-wrap: break-word; } .content code { overflow-wrap: anywhere; } .content pre code { overflow-wrap: normal; }
+footer.site { border-top: 1px solid var(--line); background: var(--white); }
+footer.site div { max-width: 880px; margin: 0 auto; padding: 20px 24px 28px; font-size: 14px; color: var(--ink-3); }
+footer.site a { color: var(--purple); }
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .bar { padding: 12px 16px; gap: 12px; } .bar img.cisa { height: 28px; } .bar img.arca { height: 20px; }
+  .bar .series { margin-left: 0; width: 100%; }
+  nav.pages { padding: 0 16px 10px; } main { padding: 24px 16px 40px; }
+}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar">
+<img class="cisa" src="assets/cisa-horiz-full.png" alt="University of Central Arkansas, Computer Information Systems and Analytics">
+<span class="sep" aria-hidden="true"></span>
+<img class="arca" src="assets/arca-black.png" alt="Arkansas Coding Academy">
+<span class="series">Tech Talks @ ArCA</span></div>
+<nav class="pages" aria-label="Pages"><a href="index.html">Home</a><a href="context-habits.html">Context habits</a><a href="mcp-basics.html">MCP basics</a><a href="request-to-rule.html">From request to rule</a><a href="techniques.html" aria-current="page">Techniques</a><a href="quick-reference.html">Quick reference</a></nav></header>
+<main id="main"><div class="content"><h1 id="techniques">Techniques</h1>
+<p>The live session shows a few habits inside its demos. These are the rest: what each one is, and when to reach for it.</p>
+<p>Every example uses Claude Code, either in the desktop app&rsquo;s Code tab or in a terminal. Where the two differ, both ways are given. Desktop shortcuts are for Windows; on a Mac, press Cmd where they say Ctrl.</p>
+<h2 id="plan-and-steer">Plan and steer</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>What it is, and when</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plan mode</td>
+<td>Claude explores and proposes a plan, and edits nothing until you approve. Use it before any larger change: fixing a plan is cheaper than fixing code.</td>
+<td><strong>Desktop:</strong> choose Plan in the mode menu under the prompt box (Ctrl+Shift+M). Shift+Tab doesn&rsquo;t cycle modes there. <strong>Terminal:</strong> Shift+Tab until it shows <code>plan mode on</code>, or start the prompt with <code>/plan</code>.</td>
+</tr>
+<tr>
+<td>Edit the plan</td>
+<td>Change the plan itself, before any code is written. Use it when the plan is close but not right.</td>
+<td><strong>Terminal:</strong> Ctrl+G opens the plan in your text editor. Or choose &ldquo;No, keep planning&rdquo; and say what to change. <strong>Desktop:</strong> say what to change before you approve.</td>
+</tr>
+<tr>
+<td>&ldquo;Interview me&rdquo;</td>
+<td>Claude asks you questions until the task is clear, then writes it down. Use it when you know what you want, but not every detail.</td>
+<td><strong>Either:</strong> &ldquo;Interview me about this feature until nothing is ambiguous, then write the spec to SPEC.md.&rdquo; Then build from <code>SPEC.md</code> in a fresh session.</td>
+</tr>
+<tr>
+<td><code>/goal</code></td>
+<td>You set a finish line, and Claude keeps working, turn after turn, until a second model judges it reached. Use it for long work with an end you can check.</td>
+<td><strong>Either:</strong> <code>/goal all tests in tests/ pass, or stop after 20 turns</code>. The judge reads only the conversation, not your files, so say how Claude should prove it. Judging costs extra tokens. <code>/goal clear</code> stops it.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="think-harder-or-less">Think harder, or less</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>What it is, and when</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Effort</td>
+<td>How much reasoning Claude spends on each step. Lower is faster and cheaper. Higher is for hard problems.</td>
+<td><strong>Desktop:</strong> the effort menu (Ctrl+Shift+E), or the model picker. <strong>Terminal:</strong> <code>/effort</code> followed by <code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code> or <code>max</code>. The levels on offer depend on the model.</td>
+</tr>
+<tr>
+<td><code>ultrathink</code></td>
+<td>One word anywhere in a prompt asks for deeper reasoning on that turn only. Use it for one hard question, without changing the session&rsquo;s effort.</td>
+<td><strong>Either.</strong> In recent versions it also raises that one turn to <code>xhigh</code> effort. Phrases such as &ldquo;think hard&rdquo; are now plain text, not keywords.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="watch-the-budget">Watch the budget</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>What it is, and when</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A status line</td>
+<td>A line at the bottom of the terminal showing what you choose, such as the model and how full the context is. Set it once.</td>
+<td><strong>Terminal:</strong> <code>/statusline show the model and the context percentage</code>. <strong>Desktop:</strong> the Context card (next row) already shows the percentage.</td>
+</tr>
+<tr>
+<td>The session details panel</td>
+<td>Cards beside the chat. <strong>Environment:</strong> where the session runs, and its Remote Control switch. <strong>Changes:</strong> what the session changed. <strong>Context:</strong> how full the window is. Open it for the breakdown.</td>
+<td><strong>Desktop</strong> only. In the terminal, <code>/context</code> gives the breakdown.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="undo-or-ask-on-the-side">Undo, or ask on the side</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>What it is, and when</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rewind</td>
+<td>Go back to before a turn: the code, the conversation, or both. You can also summarize from a point to free space. Use it when an approach failed.</td>
+<td><strong>Terminal:</strong> Esc twice with an empty prompt, or <code>/rewind</code>. <strong>Desktop:</strong> the desktop docs don&rsquo;t cover rewind, so commit before a risky step. Rewind doesn&rsquo;t undo what shell commands did to files Claude never edited, so it&rsquo;s no substitute for git.</td>
+</tr>
+<tr>
+<td><code>/btw</code></td>
+<td>A side question about the session that doesn&rsquo;t join the main conversation. Use it for a quick &ldquo;wait, what does this function do?&rdquo;</td>
+<td><strong>Desktop:</strong> Ctrl+; opens a side chat, or type <code>/btw</code>. <strong>Terminal:</strong> <code>/btw</code> followed by the question.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="work-in-parallel">Work in parallel</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>What it is, and when</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parallel sessions</td>
+<td>Several sessions at once, each on its own task.</td>
+<td><strong>Desktop:</strong> + New in the sidebar (Ctrl+N). Alt+click a session to see two side by side. <strong>Terminal:</strong> open another terminal.</td>
+</tr>
+<tr>
+<td>Worktrees</td>
+<td>A separate checkout of the repository for each session, so their edits can&rsquo;t collide. Needs git.</td>
+<td><strong>Desktop:</strong> turn on Worktree before you start the session. <strong>Terminal:</strong> <code>claude -w fix-report</code> works in <code>.claude/worktrees/fix-report/</code>, on a new branch. Add <code>.claude/worktrees/</code> to <code>.gitignore</code>. A fresh checkout has no <code>.env</code> and no installed packages.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="check-the-result">Check the result</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>What it is, and when</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The built-in browser</td>
+<td>A browser pane inside the app, with a clean profile and none of your saved logins. Claude can start your dev server there and check its own change.</td>
+<td><strong>Desktop:</strong> Ctrl+Shift+B. <strong>Terminal:</strong> none built in. A browser MCP server, such as Playwright&rsquo;s, gives Claude one.</td>
+</tr>
+<tr>
+<td>The diff pane</td>
+<td>Every change in the session, line by line. Use it to review before you commit.</td>
+<td><strong>Desktop:</strong> Ctrl+Shift+D, or click the line counts (such as +12 -1) in the Changes card. Click the + beside a line to comment, then Ctrl+Enter sends all your comments. <strong>Terminal:</strong> <code>/diff</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="script-it-or-leave-the-desk">Script it, or leave the desk</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>What it is, and when</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Headless <code>claude -p</code></td>
+<td>Runs one prompt, prints the answer, and exits. Use it in scripts, git hooks and CI.</td>
+<td><strong>Terminal</strong> only: <code>claude -p "Summarize the changes since yesterday"</code>. Pipe input in: <code>git diff \| claude -p "list any typos"</code>. A <code>-p</code> run shows no trust dialog and no MCP approval prompt, so use it only in folders you trust. <strong>Desktop:</strong> not available.</td>
+</tr>
+<tr>
+<td>Remote control</td>
+<td>Continue a session from your phone or another browser. It still runs on your computer, which has to stay on.</td>
+<td><strong>Desktop:</strong> the Remote Control switch in the Environment card, or <code>/remote-control</code>. <strong>Terminal:</strong> <code>/remote-control</code> (or <code>/rc</code>). Run it again for the link and a QR code. Open it in the Claude app or at claude.ai/code. Needs a Pro, Max, Ultra, Team or Enterprise plan, not an API key. On Team and Enterprise, an Owner turns it on first.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="other-tools">Other tools</h2>
+<p>Codex and Copilot have their own versions of several of these:</p>
+<ul>
+<li><strong>Codex:</strong> <code>/plan</code>, <code>/goal</code> and <code>/side</code> (a side chat) in the app, and <code>codex exec</code> to run one prompt from a script.</li>
+<li><strong>Copilot CLI:</strong> Shift+Tab cycles between standard, plan and autopilot modes.</li>
+</ul>
+<p>Sources, all checked November 2026:</p>
+<ul>
+<li><strong>Claude Code:</strong> <a href="https://code.claude.com/docs/en/desktop">desktop app</a>, <a href="https://code.claude.com/docs/en/permission-modes">permission modes</a>, <a href="https://code.claude.com/docs/en/best-practices">best practices</a>, <a href="https://code.claude.com/docs/en/model-config">effort and ultrathink</a>, <a href="https://code.claude.com/docs/en/goal">/goal</a>, <a href="https://code.claude.com/docs/en/statusline">status line</a>, <a href="https://code.claude.com/docs/en/checkpointing">rewind</a>, <a href="https://code.claude.com/docs/en/worktrees">worktrees</a>, <a href="https://code.claude.com/docs/en/headless">claude -p</a>, <a href="https://code.claude.com/docs/en/remote-control">remote control</a>, <a href="https://code.claude.com/docs/en/commands">commands</a></li>
+<li><strong>Codex:</strong> <a href="https://learn.chatgpt.com/codex/reference/slash-commands">slash commands</a>, <a href="https://learn.chatgpt.com/codex/non-interactive-mode">non-interactive mode</a></li>
+<li><strong>Copilot:</strong> <a href="https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference">CLI command reference</a></li>
+</ul>
+<hr>
+<p>Checked against each tool&rsquo;s docs in November 2026. These tools change monthly, so check each tool&rsquo;s docs for your version.</p></div></main>
+<footer class="site"><div>
+Tech Talks @ ArCA, hosted by Arkansas Coding Academy and the University of Central Arkansas College of Business,
+Department of Computer Information Systems &amp; Analytics. Presented by Dr. Jeff Hill.
+The source for everything here is on <a href="https://github.com/ghill11/beyond-the-prompt">GitHub</a>.
+</div></footer></body></html>

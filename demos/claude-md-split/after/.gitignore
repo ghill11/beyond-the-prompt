@@ -1,0 +1,4 @@
+# Was a line in CLAUDE.md ("never commit a database file"). As a .gitignore entry, it's a rule.
+*.db
+*.sqlite
+__pycache__/

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the Prompt: Quick Reference · Beyond the Prompt</title>
+<meta name="description" content="Materials for Beyond the Prompt: Context, Instructions, and Tools, a Tech Talks @ ArCA session.">
+<link rel="icon" href="assets/qr.png">
+<style>@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Oswald:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:wght@600;700&display=swap');
+:root {
+  --purple: #582c83; --purple-deep: #3b245e; --purple-tint: #a897c0; --wash: #eeeaf3;
+  --gray: #7c878e; --green: #9cc760; --green-text: #5d7a39; --teal: #0d746e;
+  --ink: #1c1720; --ink-2: #3d3745; --ink-3: #6b6670;
+  --line: #e3e1e6; --line-strong: #cfcbd4; --paper: #faf8f5; --panel: #f1eee9; --white: #ffffff;
+  --code-bg: #1c1720; --code-fg: #ececec;
+  --serif: 'Source Serif 4', 'Source Serif Pro', Georgia, serif;
+  --sans: 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', system-ui, sans-serif;
+  --display: 'Oswald', 'Source Sans 3', 'Arial Narrow', sans-serif;
+  --mono: 'JetBrains Mono', Consolas, ui-monospace, monospace;
+}
+
+.content h1 { font-family: var(--serif); font-weight: 700; color: var(--purple); line-height: 1.1; letter-spacing: -0.01em; }
+.content h2 { font-family: var(--serif); font-weight: 700; color: var(--purple-deep); line-height: 1.2; }
+.content h3 { font-family: var(--serif); font-weight: 600; color: var(--purple-deep); line-height: 1.25; }
+.content a { color: var(--purple); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.content a:hover { color: var(--purple-deep); }
+.content code { font-family: var(--mono); font-size: 0.88em; background: var(--wash); color: var(--purple-deep); padding: 0.05em 0.3em; border-radius: 3px; }
+.content pre { background: var(--code-bg); color: var(--code-fg); padding: 0.9em 1.1em; overflow-x: auto; border-radius: 4px; line-height: 1.45; }
+.content pre code { background: none; color: inherit; padding: 0; font-size: 0.85em; }
+.content .table-wrap { overflow-x: auto; }
+.content table { border-collapse: collapse; width: 100%; }
+.content thead th { font-family: var(--display); font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); text-align: left; border-bottom: 2px solid var(--purple); vertical-align: bottom; }
+.content tbody td { border-bottom: 1px solid var(--line); vertical-align: top; }
+.content blockquote { margin: 1em 0; padding: 0.2em 1em; background: var(--wash); border-radius: 4px; color: var(--ink-2); }
+.content hr { border: 0; border-top: 1px solid var(--line); }
+.content strong { color: var(--ink); }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 18px; line-height: 1.6; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 8px; background: var(--white); padding: 6px 10px; z-index: 5; }
+header.site { background: var(--white); border-bottom: 1px solid var(--line); }
+.bar { max-width: 1080px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.bar img.cisa { height: 36px; } .bar .sep { width: 1px; height: 30px; background: var(--line-strong); } .bar img.arca { height: 26px; }
+.bar .series { margin-left: auto; font-family: var(--display); font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); }
+nav.pages { max-width: 1080px; margin: 0 auto; padding: 0 24px 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+nav.pages a { font-size: 15px; text-decoration: none; color: var(--purple-deep); background: var(--wash); padding: 6px 12px; border-radius: 999px; min-height: 36px; display: inline-flex; align-items: center; }
+nav.pages a[aria-current="page"] { background: var(--purple); color: var(--white); }
+nav.pages a:hover { background: #e2dcec; } nav.pages a[aria-current="page"]:hover { background: var(--purple-deep); }
+main { max-width: 880px; margin: 0 auto; padding: 32px 24px 56px; }
+.hero { padding: 8px 0 24px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+.hero .eyebrow { font-family: var(--display); font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--purple); }
+.hero h1 { font-family: var(--serif); font-weight: 700; color: var(--purple); font-size: clamp(36px, 7vw, 60px); line-height: 1.05; margin: 8px 0 4px; letter-spacing: -0.015em; }
+.hero .sub { font-size: clamp(20px, 3vw, 26px); color: var(--ink-2); margin: 0; }
+.hero .rule { width: 160px; height: 4px; background: var(--purple); margin: 20px 0; }
+.hero .when { color: var(--ink-3); margin: 0 0 20px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 16px; }
+.btn.primary { background: var(--purple); color: var(--white); } .btn.primary:hover { background: var(--purple-deep); }
+.btn.secondary { background: var(--wash); color: var(--purple-deep); } .btn.secondary:hover { background: #e2dcec; }
+.content h1 { font-size: clamp(32px, 6vw, 46px); margin: 0 0 18px; }
+.content h2 { font-size: 28px; margin: 40px 0 12px; }
+.content h3 { font-size: 22px; margin: 28px 0 8px; }
+.content table { font-size: 16px; margin: 12px 0 20px; }
+.content thead th { font-size: 13px; padding: 8px 14px 8px 0; }
+.content tbody td { padding: 10px 14px 10px 0; }
+.content pre { font-size: 15px; }
+.content { overflow-wrap: break-word; } .content code { overflow-wrap: anywhere; } .content pre code { overflow-wrap: normal; }
+footer.site { border-top: 1px solid var(--line); background: var(--white); }
+footer.site div { max-width: 880px; margin: 0 auto; padding: 20px 24px 28px; font-size: 14px; color: var(--ink-3); }
+footer.site a { color: var(--purple); }
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .bar { padding: 12px 16px; gap: 12px; } .bar img.cisa { height: 28px; } .bar img.arca { height: 20px; }
+  .bar .series { margin-left: 0; width: 100%; }
+  nav.pages { padding: 0 16px 10px; } main { padding: 24px 16px 40px; }
+}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar">
+<img class="cisa" src="assets/cisa-horiz-full.png" alt="University of Central Arkansas, Computer Information Systems and Analytics">
+<span class="sep" aria-hidden="true"></span>
+<img class="arca" src="assets/arca-black.png" alt="Arkansas Coding Academy">
+<span class="series">Tech Talks @ ArCA</span></div>
+<nav class="pages" aria-label="Pages"><a href="index.html">Home</a><a href="context-habits.html">Context habits</a><a href="mcp-basics.html">MCP basics</a><a href="request-to-rule.html">From request to rule</a><a href="techniques.html">Techniques</a><a href="quick-reference.html" aria-current="page">Quick reference</a></nav></header>
+<main id="main"><div class="content"><p><a class="btn secondary" href="files/quick-reference.pdf">Print the one-page PDF</a></p><h1 id="beyond-the-prompt-quick-reference">Beyond the Prompt: Quick Reference</h1>
+<p>Prompting is what you say. Context is everything the model sees. This page is the short version of session 3; the other handouts carry the detail.</p>
+<h2 id="chat-or-agent">Chat or agent</h2>
+<p>A chat answers. An agent acts: it reads your files, runs commands and uses tools. So what it sees matters more, and what it&rsquo;s allowed to do matters at all.</p>
+<h2 id="context-is-a-budget">Context is a budget</h2>
+<p>Before you type a word, the window already holds the system prompt, every tool&rsquo;s definition, your instruction files, every skill&rsquo;s description, and saved memory. Then every message, file read and command output adds to it. Models use a crowded window less well.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Habit</th>
+<th>How</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Check the budget</td>
+<td>The desktop app&rsquo;s context view, or <code>/context</code></td>
+<td>At the start, and when answers slip</td>
+</tr>
+<tr>
+<td>Start clean</td>
+<td><code>/clear</code></td>
+<td>Between unrelated tasks</td>
+</tr>
+<tr>
+<td>Summarize on purpose</td>
+<td><code>/compact</code></td>
+<td>At a milestone</td>
+</tr>
+<tr>
+<td>Back out of a dead end</td>
+<td><code>/rewind</code>, or Esc twice</td>
+<td>When an approach failed</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="where-instruction-files-live">Where instruction files live</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Applies to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>~/.claude/CLAUDE.md</code></td>
+<td>You, in every project</td>
+</tr>
+<tr>
+<td><code>CLAUDE.md</code> in the project</td>
+<td>Everyone on the project (commit it)</td>
+</tr>
+<tr>
+<td><code>CLAUDE.local.md</code></td>
+<td>You, in this project (don&rsquo;t commit it)</td>
+</tr>
+<tr>
+<td><code>AGENTS.md</code></td>
+<td>Codex and many other tools</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keep each under 200 lines. An <code>@path</code> import gives one source of truth, but the imported file still loads at launch.</p>
+<h2 id="load-it-when-its-needed">Load it when it&rsquo;s needed</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>When it loads</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every session</td>
+<td>The root <code>CLAUDE.md</code>: a short index</td>
+</tr>
+<tr>
+<td>When matching files are touched</td>
+<td><code>.claude/rules/*.md</code> with <code>paths:</code></td>
+</tr>
+<tr>
+<td>When the task calls for it</td>
+<td>Skills</td>
+</tr>
+<tr>
+<td>When the agent decides to look</td>
+<td>A pointer that says when to read the file</td>
+</tr>
+<tr>
+<td>Never, in this window</td>
+<td>Subagents return only a summary</td>
+</tr>
+</tbody>
+</table></div>
+<p>The demo project went from 4,300 tokens at launch to about 600, with nothing lost.</p>
+<h2 id="skills">Skills</h2>
+<p>A skill is a folder with a <code>SKILL.md</code>: a name and description at the top, the steps below, files beside it. The description is always loaded (about 50 tokens), the steps load when the task matches or you call <code>/name</code>, and bundled files load only when the steps point to them. Write the description like a trigger: what it does, then &ldquo;Use when...&rdquo;</p>
+<h2 id="request-or-rule">Request or rule?</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Requests: the model weighs them</th>
+<th>Rules: the tool enforces them</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A prompt, instruction files, skills, agent files</td>
+<td>Permissions, hooks, an agent&rsquo;s <code>tools</code> line</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-json">{ &quot;permissions&quot;: { &quot;deny&quot;: [&quot;Read(/.env)&quot;] } }
+</code></pre>
+<p>A deny rule holds however the agent is asked. It&rsquo;s a guardrail, not a vault: keep real secrets out of the project.</p>
+<h2 id="mcp">MCP</h2>
+<p>The Model Context Protocol plugs tools and data into an agent; the same server works across tools. Put the token in an environment variable, never in the file. Share <code>.mcp.json</code> with the team. A server is code running with your access, so allow or deny its tools like any other.</p>
+<h2 id="three-things-to-try">Three things to try</h2>
+<ol>
+<li>Find your biggest row in the context view.</li>
+<li>Move one section of your instruction file, or a prompt you keep pasting, into a rule or a skill.</li>
+<li>Turn one &ldquo;never do X&rdquo; sentence into a deny rule.</li>
+</ol></div></main>
+<footer class="site"><div>
+Tech Talks @ ArCA, hosted by Arkansas Coding Academy and the University of Central Arkansas College of Business,
+Department of Computer Information Systems &amp; Analytics. Presented by Dr. Jeff Hill.
+The source for everything here is on <a href="https://github.com/ghill11/beyond-the-prompt">GitHub</a>.
+</div></footer></body></html>
