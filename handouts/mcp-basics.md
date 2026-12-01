@@ -128,6 +128,8 @@ GitHub runs an official remote server. Its tools read and write issues, pull req
 3. **Add the entry above to `.mcp.json`.** The desktop app shows that file read-only, so edit it in another editor. Start a new session, approve the server, and run `/mcp`.
 4. **Ask a question that needs both sides:** "Which open issue is about the weekly report, and which file would fix it?" The agent reads the issue through MCP and the code from your folder.
 
+The session asked that question twice: once in the project with no connection, and once with this entry added. Both runs are in the GitHub demo's [sample runs](../demos/mcp-github/sample-runs/1-before.md), step by step.
+
 To narrow the server itself, add two headers to the entry: `"X-MCP-Toolsets": "issues,repos"` and `"X-MCP-Readonly": "true"`. The server then offers only read tools for issues and code.
 
 Every token can also read all public repositories. Least privilege narrows what it can reach, but never to zero.

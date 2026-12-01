@@ -6,7 +6,9 @@ In the session, an agent answered a question that needs two very different datab
 
 The sales live in SQL Server, as tables and rows. The customer reviews live in MongoDB, as documents. The agent read monthly sales through one MCP server and the reviews through another, then answered in plain English: Riverside, down about a third, and its customers were complaining about a broken espresso machine and long waits.
 
-The point wasn't the answer. It was what the agent **couldn't** do. The data is made up, and so are the people in it.
+In the session, this was a glimpse of what's possible: two vendors' databases answering one business question, with the same kind of connection as the [GitHub demo](../mcp-github/). This page is the detail behind it, and [sample-run/two-databases.md](sample-run/two-databases.md) shows every step the agent took.
+
+What made it safe is what the agent **couldn't** do. The data is made up, and so are the people in it.
 
 ## Three layers, and the model controls none of them
 
@@ -29,6 +31,7 @@ The MCP servers' own read-only switches are a second fence. The database login i
 | [`setup/make_data.py`](setup/make_data.py) | Makes the two setup scripts. You don't need to run it. |
 | [`dab-config.json`](dab-config.json) | The SQL Server MCP server's config: one entity, the view, read-only |
 | [`.mcp.json`](.mcp.json) | Both servers, for Claude Code |
+| [`sample-run/two-databases.md`](sample-run/two-databases.md) | The question, every tool call the agent made, and its answer |
 
 ## Set it up yourself
 

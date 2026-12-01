@@ -6,10 +6,11 @@ Prompting is what you say. Context is everything the model sees. This repo cover
 
 - what fills an agent's context window
 - how to write instructions it reads every session
+- how a setting turns a "never" into a rule the agent can't talk its way around
 - how to load details only when they're needed, including skills
-- how to connect the agent to your tools and data with MCP, and keep that safe: read-only access, keys outside your files, and views instead of tables
+- how to connect the agent to your tools with MCP, starting with GitHub, and keep that safe: read-only access, keys outside your files, and views instead of tables
 
-For self-study, it also covers which settings an agent can't talk its way around, which the hour had no room for: see [From request to rule](handouts/request-to-rule.md) and the [Deny a secret](demos/deny-a-secret/) demo.
+For more on settings that block actions, see [From request to rule](handouts/request-to-rule.md) and the [Deny a secret](demos/deny-a-secret/) demo.
 
 The examples use Claude Code, run in its desktop app. The ideas apply to any agentic tool, and the handouts map them to Codex, Cursor, Antigravity and Copilot.
 
@@ -27,10 +28,10 @@ The examples use Claude Code, run in its desktop app. The ideas apply to any age
 
 | Demo | What it shows |
 | --- | --- |
-| [Splitting an overgrown CLAUDE.md](demos/claude-md-split/) | The same project before and after progressive disclosure, with a skill. Measured in Claude Code: over 80% less loaded at launch, with nothing lost. |
+| [Splitting an overgrown CLAUDE.md](demos/claude-md-split/) | The same project before and after progressive disclosure, with a skill, and a "never" made into a deny rule. Measured in Claude Code: over 80% less loaded at launch, with nothing lost. |
+| [GitHub through MCP](demos/mcp-github/) | The same question before and after connecting GitHub, with both runs step by step, and how to set it up on a repository of your own |
+| [Two databases through MCP](demos/mcp-databases/) | One question answered from SQL Server and MongoDB, behind read-only logins, keys in environment variables, and a view instead of the tables. Made-up data, setup scripts and a sample run included. |
 | [Deny a secret](demos/deny-a-secret/) | For self-study: a fake `.env` file, and the one setting that keeps an agent from reading it, however it's asked |
-| [GitHub through MCP](demos/mcp-github/) | An agent that reads GitHub issues and local code together, and how to set it up on a repository of your own |
-| [Two databases through MCP](demos/mcp-databases/) | One question answered from SQL Server and MongoDB, behind three layers: read-only logins, keys in environment variables, and a view instead of the tables. Made-up data and setup scripts included. |
 
 ## What you need
 

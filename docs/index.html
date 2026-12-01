@@ -96,10 +96,11 @@ footer.site a { color: var(--purple); }
 <ul>
 <li>what fills an agent&rsquo;s context window</li>
 <li>how to write instructions it reads every session</li>
+<li>how a setting turns a &ldquo;never&rdquo; into a rule the agent can&rsquo;t talk its way around</li>
 <li>how to load details only when they&rsquo;re needed, including skills</li>
-<li>how to connect the agent to your tools and data with MCP, and keep that safe: read-only access, keys outside your files, and views instead of tables</li>
+<li>how to connect the agent to your tools with MCP, starting with GitHub, and keep that safe: read-only access, keys outside your files, and views instead of tables</li>
 </ul>
-<p>For self-study, it also covers which settings an agent can&rsquo;t talk its way around, which the hour had no room for: see <a href="request-to-rule.html">From request to rule</a> and the <a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/deny-a-secret">Deny a secret</a> demo.</p>
+<p>For more on settings that block actions, see <a href="request-to-rule.html">From request to rule</a> and the <a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/deny-a-secret">Deny a secret</a> demo.</p>
 <p>The examples use Claude Code, run in its desktop app. The ideas apply to any agentic tool, and the handouts map them to Codex, Cursor, Antigravity and Copilot.</p>
 <h2 id="handouts">Handouts</h2>
 <div class="table-wrap"><table>
@@ -143,19 +144,19 @@ footer.site a { color: var(--purple); }
 <tbody>
 <tr>
 <td><a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/claude-md-split">Splitting an overgrown CLAUDE.md</a></td>
-<td>The same project before and after progressive disclosure, with a skill. Measured in Claude Code: over 80% less loaded at launch, with nothing lost.</td>
+<td>The same project before and after progressive disclosure, with a skill, and a &ldquo;never&rdquo; made into a deny rule. Measured in Claude Code: over 80% less loaded at launch, with nothing lost.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/mcp-github">GitHub through MCP</a></td>
+<td>The same question before and after connecting GitHub, with both runs step by step, and how to set it up on a repository of your own</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/mcp-databases">Two databases through MCP</a></td>
+<td>One question answered from SQL Server and MongoDB, behind read-only logins, keys in environment variables, and a view instead of the tables. Made-up data, setup scripts and a sample run included.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/deny-a-secret">Deny a secret</a></td>
 <td>For self-study: a fake <code>.env</code> file, and the one setting that keeps an agent from reading it, however it&rsquo;s asked</td>
-</tr>
-<tr>
-<td><a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/mcp-github">GitHub through MCP</a></td>
-<td>An agent that reads GitHub issues and local code together, and how to set it up on a repository of your own</td>
-</tr>
-<tr>
-<td><a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/mcp-databases">Two databases through MCP</a></td>
-<td>One question answered from SQL Server and MongoDB, behind three layers: read-only logins, keys in environment variables, and a view instead of the tables. Made-up data and setup scripts included.</td>
 </tr>
 </tbody>
 </table></div>

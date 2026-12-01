@@ -59,7 +59,13 @@ Share `.mcp.json` with the team: it holds names, not secrets.
 
 ## Request or rule?
 
-Everything you write down for an agent (a prompt, instruction files, skills) is a request: the model weighs it. Settings the tool enforces, such as permissions and hooks, are rules. More in "From request to rule," and in session 4.
+Everything you write down for an agent (a prompt, instruction files, skills) is a request: the model weighs it. Settings the tool enforces, such as permissions and hooks, are rules. One line turns a "never" into a rule:
+
+```json
+{ "permissions": { "deny": ["Edit(/data/sales.csv)"] } }
+```
+
+It holds even when someone talks the model out of the instruction. More in "From request to rule," and in session 4.
 
 ## Three things to try
 

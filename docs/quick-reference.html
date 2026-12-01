@@ -216,7 +216,10 @@ footer.site a { color: var(--purple); }
 </table></div>
 <p>Share <code>.mcp.json</code> with the team: it holds names, not secrets.</p>
 <h2 id="request-or-rule">Request or rule?</h2>
-<p>Everything you write down for an agent (a prompt, instruction files, skills) is a request: the model weighs it. Settings the tool enforces, such as permissions and hooks, are rules. More in &ldquo;From request to rule,&rdquo; and in session 4.</p>
+<p>Everything you write down for an agent (a prompt, instruction files, skills) is a request: the model weighs it. Settings the tool enforces, such as permissions and hooks, are rules. One line turns a &ldquo;never&rdquo; into a rule:</p>
+<pre><code class="language-json">{ &quot;permissions&quot;: { &quot;deny&quot;: [&quot;Edit(/data/sales.csv)&quot;] } }
+</code></pre>
+<p>It holds even when someone talks the model out of the instruction. More in &ldquo;From request to rule,&rdquo; and in session 4.</p>
 <h2 id="three-things-to-try">Three things to try</h2>
 <ol>
 <li>Find your biggest row in the context view.</li>

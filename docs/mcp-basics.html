@@ -240,6 +240,7 @@ footer.site a { color: var(--purple); }
 <li><strong>Add the entry above to <code>.mcp.json</code>.</strong> The desktop app shows that file read-only, so edit it in another editor. Start a new session, approve the server, and run <code>/mcp</code>.</li>
 <li><strong>Ask a question that needs both sides:</strong> &ldquo;Which open issue is about the weekly report, and which file would fix it?&rdquo; The agent reads the issue through MCP and the code from your folder.</li>
 </ol>
+<p>The session asked that question twice: once in the project with no connection, and once with this entry added. Both runs are in the GitHub demo&rsquo;s <a href="https://github.com/ghill11/beyond-the-prompt/blob/main/demos/mcp-github/sample-runs/1-before.md">sample runs</a>, step by step.</p>
 <p>To narrow the server itself, add two headers to the entry: <code>"X-MCP-Toolsets": "issues,repos"</code> and <code>"X-MCP-Readonly": "true"</code>. The server then offers only read tools for issues and code.</p>
 <p>Every token can also read all public repositories. Least privilege narrows what it can reach, but never to zero.</p>
 <h3 id="2-two-databases-with-security-in-layers-shown-live">2. Two databases, with security in layers (shown live)</h3>
