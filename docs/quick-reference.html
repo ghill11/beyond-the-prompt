@@ -181,31 +181,47 @@ footer.site a { color: var(--purple); }
 <p>The demo project went from 4,300 tokens at launch to about 600, with nothing lost.</p>
 <h2 id="skills">Skills</h2>
 <p>A skill is a folder with a <code>SKILL.md</code>: a name and description at the top, the steps below, files beside it. The description is always loaded (about 50 tokens), the steps load when the task matches or you call <code>/name</code>, and bundled files load only when the steps point to them. Write the description like a trigger: what it does, then &ldquo;Use when...&rdquo;</p>
-<h2 id="request-or-rule">Request or rule?</h2>
+<h2 id="mcp-safely">MCP, safely</h2>
+<p>The Model Context Protocol plugs tools and data into an agent; the same server works across tools. A server acts with your access, so give it the least it needs:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Requests: the model weighs them</th>
-<th>Rules: the tool enforces them</th>
+<th>Layer</th>
+<th>How</th>
+<th>Enforced by</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>A prompt, instruction files, skills, agent files</td>
-<td>Permissions, hooks, an agent&rsquo;s <code>tools</code> line</td>
+<td>Read-only access</td>
+<td>A login or token that can only read</td>
+<td>The database or service</td>
+</tr>
+<tr>
+<td>Keys outside files</td>
+<td><code>${NAME}</code> in <code>.mcp.json</code>, the value in an environment variable</td>
+<td>Your computer</td>
+</tr>
+<tr>
+<td>Views, not tables</td>
+<td>Expose a view: only the columns and rows you choose</td>
+<td>The database, and the server&rsquo;s config</td>
+</tr>
+<tr>
+<td>Fewer tools</td>
+<td>Switch off the tools the task doesn&rsquo;t need</td>
+<td>The server&rsquo;s config</td>
 </tr>
 </tbody>
 </table></div>
-<pre><code class="language-json">{ &quot;permissions&quot;: { &quot;deny&quot;: [&quot;Read(/.env)&quot;] } }
-</code></pre>
-<p>A deny rule holds however the agent is asked. It&rsquo;s a guardrail, not a vault: keep real secrets out of the project.</p>
-<h2 id="mcp">MCP</h2>
-<p>The Model Context Protocol plugs tools and data into an agent; the same server works across tools. Put the token in an environment variable, never in the file. Share <code>.mcp.json</code> with the team. A server is code running with your access, so allow or deny its tools like any other.</p>
+<p>Share <code>.mcp.json</code> with the team: it holds names, not secrets.</p>
+<h2 id="request-or-rule">Request or rule?</h2>
+<p>Everything you write down for an agent (a prompt, instruction files, skills) is a request: the model weighs it. Settings the tool enforces, such as permissions and hooks, are rules. More in &ldquo;From request to rule,&rdquo; and in session 4.</p>
 <h2 id="three-things-to-try">Three things to try</h2>
 <ol>
 <li>Find your biggest row in the context view.</li>
 <li>Move one section of your instruction file, or a prompt you keep pasting, into a rule or a skill.</li>
-<li>Turn one &ldquo;never do X&rdquo; sentence into a deny rule.</li>
+<li>Connect one tool: add one MCP server to a project, with a key that can read only what the task needs.</li>
 </ol></div></main>
 <footer class="site"><div>
 Tech Talks @ ArCA, hosted by Arkansas Coding Academy and the University of Central Arkansas College of Business,

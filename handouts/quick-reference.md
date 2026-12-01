@@ -44,24 +44,25 @@ The demo project went from 4,300 tokens at launch to about 600, with nothing los
 
 A skill is a folder with a `SKILL.md`: a name and description at the top, the steps below, files beside it. The description is always loaded (about 50 tokens), the steps load when the task matches or you call `/name`, and bundled files load only when the steps point to them. Write the description like a trigger: what it does, then "Use when..."
 
+## MCP, safely
+
+The Model Context Protocol plugs tools and data into an agent; the same server works across tools. A server acts with your access, so give it the least it needs:
+
+| Layer | How | Enforced by |
+| --- | --- | --- |
+| Read-only access | A login or token that can only read | The database or service |
+| Keys outside files | `${NAME}` in `.mcp.json`, the value in an environment variable | Your computer |
+| Views, not tables | Expose a view: only the columns and rows you choose | The database, and the server's config |
+| Fewer tools | Switch off the tools the task doesn't need | The server's config |
+
+Share `.mcp.json` with the team: it holds names, not secrets.
+
 ## Request or rule?
 
-| Requests: the model weighs them | Rules: the tool enforces them |
-| --- | --- |
-| A prompt, instruction files, skills, agent files | Permissions, hooks, an agent's `tools` line |
-
-```json
-{ "permissions": { "deny": ["Read(/.env)"] } }
-```
-
-A deny rule holds however the agent is asked. It's a guardrail, not a vault: keep real secrets out of the project.
-
-## MCP
-
-The Model Context Protocol plugs tools and data into an agent; the same server works across tools. Put the token in an environment variable, never in the file. Share `.mcp.json` with the team. A server is code running with your access, so allow or deny its tools like any other.
+Everything you write down for an agent (a prompt, instruction files, skills) is a request: the model weighs it. Settings the tool enforces, such as permissions and hooks, are rules. More in "From request to rule," and in session 4.
 
 ## Three things to try
 
 1. Find your biggest row in the context view.
 2. Move one section of your instruction file, or a prompt you keep pasting, into a rule or a skill.
-3. Turn one "never do X" sentence into a deny rule.
+3. Connect one tool: add one MCP server to a project, with a key that can read only what the task needs.

@@ -1,0 +1,32 @@
+{
+  "mcpServers": {
+    "sqlserver": {
+      "command": "dab",
+      "args": [
+        "start",
+        "--mcp-stdio",
+        "role:anonymous",
+        "--config",
+        "dab-config.json",
+        "--log-level",
+        "error"
+      ],
+      "env": {
+        "RIVERBEND_SQL": "${RIVERBEND_SQL}"
+      }
+    },
+    "mongodb": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mongodb-mcp-server@3.4.0",
+        "--readOnly"
+      ],
+      "env": {
+        "MDB_MCP_CONNECTION_STRING": "${RIVERBEND_MONGO}",
+        "MDB_MCP_TELEMETRY": "disabled",
+        "MDB_MCP_DISABLED_TOOLS": "connect,disconnect,export,search-knowledge,list-knowledge-sources,atlas-local-list-deployments,atlas-local-connect-deployment,mongodb-logs"
+      }
+    }
+  }
+}

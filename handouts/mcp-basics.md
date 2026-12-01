@@ -101,9 +101,20 @@ So adding a server is cheap, but not free:
 }
 ```
 
-`mcp__github__*` matches every tool from the `github` server. `/mcp` shows each tool's full name. This is the request-to-rule table again: a deny rule holds however the agent is asked.
+`mcp__github__*` matches every tool from the `github` server, and `mcp__github` on its own does too. `/mcp` shows each tool's full name. This is the request-to-rule table again: a deny rule holds however the agent is asked.
 
-## Three examples
+- **Approve servers in a file your team reviews,** when you'd approve them anyway. `enabledMcpjsonServers` in the project's `.claude/settings.json` approves the named servers from `.mcp.json`, and allow rules let their read tools run without asking:
+
+```json
+{
+  "enabledMcpjsonServers": ["github", "sqlserver", "mongodb"],
+  "permissions": { "allow": ["mcp__github", "mcp__sqlserver", "mcp__mongodb"] }
+}
+```
+
+That's how the live demo ran without a prompt. It's safe only because each of those servers was already narrowed to read-only tools.
+
+## Examples
 
 ### 1. GitHub (shown live)
 
@@ -121,7 +132,26 @@ To narrow the server itself, add two headers to the entry: `"X-MCP-Toolsets": "i
 
 Every token can also read all public repositories. Least privilege narrows what it can reach, but never to zero.
 
-### 2. A documentation server, with no sign-in
+### 2. Two databases, with security in layers (shown live)
+
+The session asked one question that needs two very different databases: "Which store's sales dropped the most in November, and what are its customers complaining about?" Sales live in SQL Server, as tables and rows. Customer reviews live in MongoDB, as documents. Each has its own MCP server, and the agent used both in one answer.
+
+What made it safe wasn't the model. It was four layers, each enforced by something else:
+
+| Layer | SQL Server | MongoDB |
+| --- | --- | --- |
+| Read-only access | A login that can `SELECT` from one view and nothing else. The tables with personal data are denied outright. | A user with the built-in `read` role, on one database only |
+| Keys outside the files | `@env('RIVERBEND_SQL')` in the server's config | `${RIVERBEND_MONGO}` in `.mcp.json` |
+| A view instead of the tables | The server exposes one view. It joins the sales tables and leaves out every column with personal data. | Not needed here: the reviews hold no personal data. MongoDB has views too, for when they do. |
+| Fewer tools | Microsoft's server offers three tools: describe, read and total. Create, update and delete are off. | `--readOnly` removes the writes, and `MDB_MCP_DISABLED_TOOLS` removes the rest the task doesn't need, such as connecting to another server |
+
+- **SQL Server:** Microsoft's SQL MCP Server is part of [Data API builder](https://learn.microsoft.com/azure/data-api-builder/mcp/overview). It never runs SQL the model writes, and it can't join tables, which is exactly why the view exists. It needs the .NET 10 SDK, then `dotnet tool install --global Microsoft.DataApiBuilder`.
+- **MongoDB:** the official [MongoDB MCP server](https://github.com/mongodb-js/mongodb-mcp-server) runs with `npx`. It sends usage data to MongoDB unless `MDB_MCP_TELEMETRY` is `disabled`. It wraps every result in a warning not to follow instructions found in the data, a reminder that data can carry text written by a stranger.
+- **Pin versions** (`mongodb-mcp-server@3.4.0`), so a rehearsal and the real thing run the same code.
+
+Asked for the loyalty members' email addresses, the agent gets nothing: the server has no such entity, and the login has no permission. The demo's [README](../demos/mcp-databases/README.md) has the made-up data, the setup scripts and the configs, to repeat it on your own servers.
+
+### 3. A documentation server, with no sign-in
 
 Anthropic hosts a server that searches the Claude Code docs. It needs no account and no token:
 
@@ -131,7 +161,7 @@ claude mcp add --transport http claude-code-docs https://code.claude.com/docs/mc
 
 Then ask: "Use the claude-code-docs server to find out what ENABLE_TOOL_SEARCH does." The answer comes from today's docs, not from what the model remembers. Microsoft runs a similar server for its own docs, at `https://learn.microsoft.com/api/mcp`, also with no sign-in.
 
-### 3. A notes vault, through a community server
+### 4. A notes vault, through a community server
 
 Community servers connect an agent to an Obsidian vault. One of them, `mcp-obsidian`, talks to Obsidian through the Local REST API community plugin:
 
@@ -166,9 +196,9 @@ A few things worth knowing:
 
 ## The next question
 
-Once an agent can reach your data, the hard questions change. What may it see? Who decides, and where is that written down? The answers start with least privilege: the narrowest token, the fewest tools, read-only by default. And anything a server fetches, such as an issue, a web page or a note, can carry instructions written by a stranger. Session 4 closes on these questions.
+Once an agent can reach your data, the hard questions change. What may it see? Who decides, and where is that written down? The answers start with least privilege: the narrowest token, the fewest tools, read-only by default, and a view instead of the tables. And anything a server fetches, such as an issue, a web page, a note or a customer review, can carry instructions written by a stranger. Session 4 closes on these questions.
 
-Sources, all checked November 2026:
+Sources, checked November 2026, and the databases December 2026:
 
 - **MCP:** [what MCP is](https://modelcontextprotocol.io/docs/getting-started/intro), [architecture](https://modelcontextprotocol.io/docs/learn/architecture)
 - **Claude Code:** [connect to MCP servers](https://code.claude.com/docs/en/mcp-quickstart), [MCP reference](https://code.claude.com/docs/en/mcp), [permissions](https://code.claude.com/docs/en/permissions), [security](https://code.claude.com/docs/en/security), [desktop app](https://code.claude.com/docs/en/desktop)
@@ -177,6 +207,7 @@ Sources, all checked November 2026:
 - **Cursor:** [MCP](https://docs.grok.com/build/agents-window/mcp)
 - **Antigravity:** [MCP](https://antigravity.google/docs/mcp)
 - **Copilot:** [CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers), [VS Code](https://code.visualstudio.com/docs/agents/reference/mcp-configuration)
+- **Databases:** [SQL MCP Server (Data API builder)](https://learn.microsoft.com/en-us/azure/data-api-builder/mcp/overview), [its read and write tools](https://learn.microsoft.com/en-us/azure/data-api-builder/mcp/data-manipulation-language-tools), [MongoDB MCP server](https://github.com/mongodb-js/mongodb-mcp-server), [its security practices](https://www.mongodb.com/docs/mcp-server/local-mcp/security-best-practices/)
 - **Examples:** [Microsoft Learn MCP server](https://learn.microsoft.com/en-us/training/support/mcp), [mcp-obsidian](https://github.com/MarkusPfundstein/mcp-obsidian)
 
 ---

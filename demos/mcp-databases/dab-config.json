@@ -1,0 +1,109 @@
+{
+  "$schema": "https://github.com/Azure/data-api-builder/releases/download/v2.1.7/dab.draft.schema.json",
+  "data-source": {
+    "database-type": "mssql",
+    "connection-string": "@env('RIVERBEND_SQL')"
+  },
+  "runtime": {
+    "rest": {
+      "enabled": false,
+      "path": "/api",
+      "request-body-strict": false
+    },
+    "graphql": {
+      "enabled": false,
+      "path": "/graphql",
+      "allow-introspection": true
+    },
+    "mcp": {
+      "enabled": true,
+      "path": "/mcp",
+      "dml-tools": {
+        "describe-entities": true,
+        "create-record": false,
+        "read-records": true,
+        "update-record": false,
+        "delete-record": false,
+        "execute-entity": false,
+        "aggregate-records": true
+      },
+      "description": "Riverbend coffee shops: monthly sales by store and product. Read-only."
+    },
+    "host": {
+      "cors": {
+        "origins": [],
+        "allow-credentials": false
+      },
+      "authentication": {
+        "provider": "Unauthenticated"
+      },
+      "mode": "production"
+    },
+    "health": {
+      "enabled": true,
+      "roles": []
+    }
+  },
+  "autoentities": {},
+  "entities": {
+    "StoreSalesMonthly": {
+      "description": "Riverbend coffee shops: units sold and revenue for each store and product in each month. September to November 2026.",
+      "source": {
+        "object": "dbo.v_store_sales_monthly",
+        "type": "view"
+      },
+      "fields": [
+        {
+          "name": "store",
+          "description": "Store name: Main St or Campus or Riverside",
+          "primary-key": true
+        },
+        {
+          "name": "sales_month",
+          "description": "Month as YYYY-MM for example 2026-11",
+          "primary-key": true
+        },
+        {
+          "name": "product",
+          "description": "Product name",
+          "primary-key": true
+        },
+        {
+          "name": "category",
+          "description": "Product category",
+          "primary-key": false
+        },
+        {
+          "name": "units",
+          "description": "Units sold that month",
+          "primary-key": false
+        },
+        {
+          "name": "revenue",
+          "description": "Revenue that month in US dollars",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": false,
+        "type": {
+          "singular": "StoreSalesMonthly",
+          "plural": "StoreSalesMonthlies"
+        }
+      },
+      "rest": {
+        "enabled": false
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "read"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
