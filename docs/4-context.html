@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context: what Claude is holding · Beyond the Prompt</title>
+<meta name="description" content="Materials for Beyond the Prompt: Context, Instructions, and Tools, a Tech Talks @ ArCA session.">
+<link rel="icon" href="assets/qr.png">
+<style>@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Oswald:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:wght@600;700&display=swap');
+:root {
+  --purple: #582c83; --purple-deep: #3b245e; --purple-tint: #a897c0; --wash: #eeeaf3;
+  --gray: #7c878e; --green: #9cc760; --green-text: #5d7a39; --teal: #0d746e;
+  --ink: #1c1720; --ink-2: #3d3745; --ink-3: #6b6670;
+  --line: #e3e1e6; --line-strong: #cfcbd4; --paper: #faf8f5; --panel: #f1eee9; --white: #ffffff;
+  --code-bg: #1c1720; --code-fg: #ececec;
+  --serif: 'Source Serif 4', 'Source Serif Pro', Georgia, serif;
+  --sans: 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', system-ui, sans-serif;
+  --display: 'Oswald', 'Source Sans 3', 'Arial Narrow', sans-serif;
+  --mono: 'JetBrains Mono', Consolas, ui-monospace, monospace;
+}
+
+.content h1 { font-family: var(--serif); font-weight: 700; color: var(--purple); line-height: 1.1; letter-spacing: -0.01em; }
+.content h2 { font-family: var(--serif); font-weight: 700; color: var(--purple-deep); line-height: 1.2; }
+.content h3 { font-family: var(--serif); font-weight: 600; color: var(--purple-deep); line-height: 1.25; }
+.content a { color: var(--purple); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.content a:hover { color: var(--purple-deep); }
+.content code { font-family: var(--mono); font-size: 0.88em; background: var(--wash); color: var(--purple-deep); padding: 0.05em 0.3em; border-radius: 3px; }
+.content pre { background: var(--code-bg); color: var(--code-fg); padding: 0.9em 1.1em; overflow-x: auto; border-radius: 4px; line-height: 1.45; }
+.content pre code { background: none; color: inherit; padding: 0; font-size: 0.85em; }
+.content .table-wrap { overflow-x: auto; }
+.content table { border-collapse: collapse; width: 100%; }
+.content thead th { font-family: var(--display); font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); text-align: left; border-bottom: 2px solid var(--purple); vertical-align: bottom; }
+.content tbody td { border-bottom: 1px solid var(--line); vertical-align: top; }
+.content blockquote { margin: 1em 0; padding: 0.2em 1em; background: var(--wash); border-radius: 4px; color: var(--ink-2); }
+.content hr { border: 0; border-top: 1px solid var(--line); }
+.content strong { color: var(--ink); }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 18px; line-height: 1.6; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 8px; background: var(--white); padding: 6px 10px; z-index: 5; }
+header.site { background: var(--white); border-bottom: 1px solid var(--line); }
+.bar { max-width: 1080px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.bar img.cisa { height: 36px; } .bar .sep { width: 1px; height: 30px; background: var(--line-strong); } .bar img.arca { height: 26px; }
+.bar .series { margin-left: auto; font-family: var(--display); font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); }
+nav.pages { max-width: 1080px; margin: 0 auto; padding: 0 24px 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+nav.pages a { font-size: 15px; text-decoration: none; color: var(--purple-deep); background: var(--wash); padding: 6px 12px; border-radius: 999px; min-height: 36px; display: inline-flex; align-items: center; }
+nav.pages a[aria-current="page"] { background: var(--purple); color: var(--white); }
+nav.pages a:hover { background: #e2dcec; } nav.pages a[aria-current="page"]:hover { background: var(--purple-deep); }
+main { max-width: 880px; margin: 0 auto; padding: 32px 24px 56px; }
+.hero { padding: 8px 0 24px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+.hero .eyebrow { font-family: var(--display); font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--purple); }
+.hero h1 { font-family: var(--serif); font-weight: 700; color: var(--purple); font-size: clamp(36px, 7vw, 60px); line-height: 1.05; margin: 8px 0 4px; letter-spacing: -0.015em; }
+.hero .sub { font-size: clamp(20px, 3vw, 26px); color: var(--ink-2); margin: 0; }
+.hero .rule { width: 160px; height: 4px; background: var(--purple); margin: 20px 0; }
+.hero .when { color: var(--ink-3); margin: 0 0 20px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 16px; }
+.btn.primary { background: var(--purple); color: var(--white); } .btn.primary:hover { background: var(--purple-deep); }
+.btn.secondary { background: var(--wash); color: var(--purple-deep); } .btn.secondary:hover { background: #e2dcec; }
+.content h1 { font-size: clamp(32px, 6vw, 46px); margin: 0 0 18px; }
+.content h2 { font-size: 28px; margin: 40px 0 12px; }
+.content h3 { font-size: 22px; margin: 28px 0 8px; }
+.content table { font-size: 16px; margin: 12px 0 20px; }
+.content thead th { font-size: 13px; padding: 8px 14px 8px 0; }
+.content tbody td { padding: 10px 14px 10px 0; }
+.content pre { font-size: 15px; }
+.content { overflow-wrap: break-word; } .content code { overflow-wrap: anywhere; } .content pre code { overflow-wrap: normal; }
+footer.site { border-top: 1px solid var(--line); background: var(--white); }
+footer.site div { max-width: 880px; margin: 0 auto; padding: 20px 24px 28px; font-size: 14px; color: var(--ink-3); }
+footer.site a { color: var(--purple); }
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .bar { padding: 12px 16px; gap: 12px; } .bar img.cisa { height: 28px; } .bar img.arca { height: 20px; }
+  .bar .series { margin-left: 0; width: 100%; }
+  nav.pages { padding: 0 16px 10px; } main { padding: 24px 16px 40px; }
+}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar">
+<img class="cisa" src="assets/cisa-horiz-full.png" alt="University of Central Arkansas, Computer Information Systems and Analytics">
+<span class="sep" aria-hidden="true"></span>
+<img class="arca" src="assets/arca-black.png" alt="Arkansas Coding Academy">
+<span class="series">Tech Talks @ ArCA</span></div>
+<nav class="pages" aria-label="Pages"><a href="index.html">Home</a><a href="1-from-the-browser-to-the-app.html">From the browser to the app</a><a href="2-skills.html">Skills: know-how Claude loads when it needs it</a><a href="3-connectors.html">Connectors: Claude meets your data</a><a href="4-context.html" aria-current="page">Context: what Claude is holding</a><a href="5-sharing-your-setup.html">Sharing your setup: from a Project to a folder</a><a href="6-break-it-up.html">Break it up: load each part when it&#x27;s needed</a><a href="quick-reference.html">Quick reference</a></nav></header>
+<main id="main"><div class="content"><h1 id="context-what-claude-is-holding">Context: what Claude is holding</h1>
+<p>The <strong>context window</strong> is Claude&rsquo;s working memory: everything it can see at once. Your messages, its answers, every file it reads, every tool it can use, and the instructions it starts with all sit in that one window. With every message you send, Claude reads the whole window again.</p>
+<p>Today&rsquo;s session added one thing at a time and checked the window after each. This handout explains what you saw.</p>
+<h2 id="where-to-see-it">Where to see it</h2>
+<p>In the Claude desktop app, open the <strong>Code</strong> tab and start a session. The session&rsquo;s details panel has a <strong>Context</strong> card: its header shows how full the window is, as a percentage, and opening it shows the usage by category. Typing <code>/context</code> in the message box prints the same breakdown.</p>
+<p>The Chat tab doesn&rsquo;t show this, but the same idea applies there: everything in the conversation, plus your instructions and connectors, takes up room.</p>
+<p>Anthropic is redesigning the app&rsquo;s layout, so the card may move. Check where it is in your version.</p>
+<h2 id="whats-in-it-before-you-type">What&rsquo;s in it before you type</h2>
+<p>A new session isn&rsquo;t empty. Before your first message, the window already holds:</p>
+<ul>
+<li>Claude&rsquo;s own instructions (the system prompt) and its built-in tools</li>
+<li>The <strong>name and description</strong> of every skill you&rsquo;ve turned on</li>
+<li>The <strong>tools</strong> of every connector you&rsquo;ve connected</li>
+<li>Your <strong>instruction files</strong> (<code>CLAUDE.md</code>), in the Code tab</li>
+<li>Memory that Claude saved for itself</li>
+</ul>
+<p>Then everything adds up: each message, each answer, each file read and each tool&rsquo;s result.</p>
+<h2 id="what-each-addition-cost-in-the-session">What each addition cost in the session</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What we added</th>
+<th>Where it was added</th>
+<th>What it put in the window</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nothing</td>
+<td></td>
+<td>Claude&rsquo;s own instructions and tools</td>
+</tr>
+<tr>
+<td>Your instructions</td>
+<td>Settings, <strong>Instructions</strong></td>
+<td>Nothing in the Code tab. Chat instructions apply to chats; the Code tab reads its own, from a file.</td>
+</tr>
+<tr>
+<td>A skill</td>
+<td><strong>Customize</strong>, <strong>Skills</strong></td>
+<td>Only its name and description, until a task needs it</td>
+</tr>
+<tr>
+<td>Connectors</td>
+<td><strong>Customize</strong>, <strong>Connectors</strong></td>
+<td>The list of every tool each connector offers: usually the biggest jump</td>
+</tr>
+<tr>
+<td>An instruction file</td>
+<td><code>CLAUDE.md</code> in the project folder</td>
+<td>Every line of it, in every session</td>
+</tr>
+<tr>
+<td>The same file, broken up</td>
+<td>A short <code>CLAUDE.md</code>, rules and a skill</td>
+<td>Only the short index, until the rest is needed</td>
+</tr>
+</tbody>
+</table></div>
+<p>Your numbers depend on the app&rsquo;s version and on what you&rsquo;ve connected. Measure your own.</p>
+<h2 id="why-a-full-window-works-worse">Why a full window works worse</h2>
+<p>More room doesn&rsquo;t mean better answers.</p>
+<ul>
+<li><strong>Context rot.</strong> In 2025, Chroma tested 18 models and found their performance &ldquo;grows increasingly unreliable as input length grows,&rdquo; even on simple tasks. Irrelevant material that resembles the answer made it worse. (<a href="https://www.trychroma.com/research/context-rot">Chroma, &ldquo;Context Rot,&rdquo; July 2025</a>)</li>
+<li><strong>An attention budget.</strong> Anthropic describes context as &ldquo;a finite resource with diminishing marginal returns&rdquo;: every extra piece of text competes for the model&rsquo;s attention. (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, &ldquo;Effective context engineering for AI agents,&rdquo; September 2025</a>)</li>
+<li><strong>Cost.</strong> Every message sends the whole conversation again, so a long conversation uses up your plan&rsquo;s limits faster.</li>
+</ul>
+<h2 id="the-40-line">The 40% line</h2>
+<p>A common rule of thumb among people who use AI agents daily is to start fresh at about 40% full, well before the window runs out. Claude Code now builds a version of that in. Its <strong>auto</strong> setting summarizes the conversation (it <strong>compacts</strong>) at 400,000 tokens on models with a 1 million token window: 40% of the window. Anthropic&rsquo;s reason is cost: &ldquo;Your later requests are smaller when compaction runs sooner, so long sessions use fewer tokens.&rdquo; (<a href="https://code.claude.com/docs/en/model-config">Claude Code docs, model configuration</a>)</p>
+<p>Compacting replaces older messages with a summary, and a summary always leaves details out. So don&rsquo;t wait for it. Start fresh when a task is done.</p>
+<p>To see or change the setting, type <code>/autocompact</code> in a Code tab session. <code>auto</code> is the default; <code>1M</code> turns the early compacting off.</p>
+<h2 id="habits-that-keep-the-window-lean">Habits that keep the window lean</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Habit</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One task per conversation</td>
+<td>Start a new chat or session when the task changes. A fresh window beats a crowded one.</td>
+</tr>
+<tr>
+<td>Check the gauge</td>
+<td>Glance at the Context card at the start, and again when answers start to slip.</td>
+</tr>
+<tr>
+<td>Turn off what you don&rsquo;t use</td>
+<td>Disconnect connectors and turn off skills you don&rsquo;t need. Their descriptions load every time.</td>
+</tr>
+<tr>
+<td>Summarize on purpose</td>
+<td>At a milestone, type <code>/compact</code>, and say what to keep: <code>/compact keep the decisions and the open questions</code>.</td>
+</tr>
+<tr>
+<td>Keep instruction files short</td>
+<td>Every line loads every time. <a href="6-break-it-up.html">Break it up</a> shows how.</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<p>Checked against the Claude desktop app and Claude Code 2.1.334, December 2026. The app&rsquo;s menus are being redesigned, so names and places may differ in your version.</p></div></main>
+<footer class="site"><div>
+Tech Talks @ ArCA, hosted by Arkansas Coding Academy and the University of Central Arkansas College of Business,
+Department of Computer Information Systems &amp; Analytics. Presented by Dr. Jeff Hill.
+The source for everything here is on <a href="https://github.com/ghill11/beyond-the-prompt">GitHub</a>.
+</div></footer></body></html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connectors: Claude meets your data · Beyond the Prompt</title>
+<meta name="description" content="Materials for Beyond the Prompt: Context, Instructions, and Tools, a Tech Talks @ ArCA session.">
+<link rel="icon" href="assets/qr.png">
+<style>@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Oswald:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:wght@600;700&display=swap');
+:root {
+  --purple: #582c83; --purple-deep: #3b245e; --purple-tint: #a897c0; --wash: #eeeaf3;
+  --gray: #7c878e; --green: #9cc760; --green-text: #5d7a39; --teal: #0d746e;
+  --ink: #1c1720; --ink-2: #3d3745; --ink-3: #6b6670;
+  --line: #e3e1e6; --line-strong: #cfcbd4; --paper: #faf8f5; --panel: #f1eee9; --white: #ffffff;
+  --code-bg: #1c1720; --code-fg: #ececec;
+  --serif: 'Source Serif 4', 'Source Serif Pro', Georgia, serif;
+  --sans: 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', system-ui, sans-serif;
+  --display: 'Oswald', 'Source Sans 3', 'Arial Narrow', sans-serif;
+  --mono: 'JetBrains Mono', Consolas, ui-monospace, monospace;
+}
+
+.content h1 { font-family: var(--serif); font-weight: 700; color: var(--purple); line-height: 1.1; letter-spacing: -0.01em; }
+.content h2 { font-family: var(--serif); font-weight: 700; color: var(--purple-deep); line-height: 1.2; }
+.content h3 { font-family: var(--serif); font-weight: 600; color: var(--purple-deep); line-height: 1.25; }
+.content a { color: var(--purple); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.content a:hover { color: var(--purple-deep); }
+.content code { font-family: var(--mono); font-size: 0.88em; background: var(--wash); color: var(--purple-deep); padding: 0.05em 0.3em; border-radius: 3px; }
+.content pre { background: var(--code-bg); color: var(--code-fg); padding: 0.9em 1.1em; overflow-x: auto; border-radius: 4px; line-height: 1.45; }
+.content pre code { background: none; color: inherit; padding: 0; font-size: 0.85em; }
+.content .table-wrap { overflow-x: auto; }
+.content table { border-collapse: collapse; width: 100%; }
+.content thead th { font-family: var(--display); font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); text-align: left; border-bottom: 2px solid var(--purple); vertical-align: bottom; }
+.content tbody td { border-bottom: 1px solid var(--line); vertical-align: top; }
+.content blockquote { margin: 1em 0; padding: 0.2em 1em; background: var(--wash); border-radius: 4px; color: var(--ink-2); }
+.content hr { border: 0; border-top: 1px solid var(--line); }
+.content strong { color: var(--ink); }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 18px; line-height: 1.6; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 8px; background: var(--white); padding: 6px 10px; z-index: 5; }
+header.site { background: var(--white); border-bottom: 1px solid var(--line); }
+.bar { max-width: 1080px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.bar img.cisa { height: 36px; } .bar .sep { width: 1px; height: 30px; background: var(--line-strong); } .bar img.arca { height: 26px; }
+.bar .series { margin-left: auto; font-family: var(--display); font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); }
+nav.pages { max-width: 1080px; margin: 0 auto; padding: 0 24px 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+nav.pages a { font-size: 15px; text-decoration: none; color: var(--purple-deep); background: var(--wash); padding: 6px 12px; border-radius: 999px; min-height: 36px; display: inline-flex; align-items: center; }
+nav.pages a[aria-current="page"] { background: var(--purple); color: var(--white); }
+nav.pages a:hover { background: #e2dcec; } nav.pages a[aria-current="page"]:hover { background: var(--purple-deep); }
+main { max-width: 880px; margin: 0 auto; padding: 32px 24px 56px; }
+.hero { padding: 8px 0 24px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+.hero .eyebrow { font-family: var(--display); font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--purple); }
+.hero h1 { font-family: var(--serif); font-weight: 700; color: var(--purple); font-size: clamp(36px, 7vw, 60px); line-height: 1.05; margin: 8px 0 4px; letter-spacing: -0.015em; }
+.hero .sub { font-size: clamp(20px, 3vw, 26px); color: var(--ink-2); margin: 0; }
+.hero .rule { width: 160px; height: 4px; background: var(--purple); margin: 20px 0; }
+.hero .when { color: var(--ink-3); margin: 0 0 20px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 16px; }
+.btn.primary { background: var(--purple); color: var(--white); } .btn.primary:hover { background: var(--purple-deep); }
+.btn.secondary { background: var(--wash); color: var(--purple-deep); } .btn.secondary:hover { background: #e2dcec; }
+.content h1 { font-size: clamp(32px, 6vw, 46px); margin: 0 0 18px; }
+.content h2 { font-size: 28px; margin: 40px 0 12px; }
+.content h3 { font-size: 22px; margin: 28px 0 8px; }
+.content table { font-size: 16px; margin: 12px 0 20px; }
+.content thead th { font-size: 13px; padding: 8px 14px 8px 0; }
+.content tbody td { padding: 10px 14px 10px 0; }
+.content pre { font-size: 15px; }
+.content { overflow-wrap: break-word; } .content code { overflow-wrap: anywhere; } .content pre code { overflow-wrap: normal; }
+footer.site { border-top: 1px solid var(--line); background: var(--white); }
+footer.site div { max-width: 880px; margin: 0 auto; padding: 20px 24px 28px; font-size: 14px; color: var(--ink-3); }
+footer.site a { color: var(--purple); }
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .bar { padding: 12px 16px; gap: 12px; } .bar img.cisa { height: 28px; } .bar img.arca { height: 20px; }
+  .bar .series { margin-left: 0; width: 100%; }
+  nav.pages { padding: 0 16px 10px; } main { padding: 24px 16px 40px; }
+}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar">
+<img class="cisa" src="assets/cisa-horiz-full.png" alt="University of Central Arkansas, Computer Information Systems and Analytics">
+<span class="sep" aria-hidden="true"></span>
+<img class="arca" src="assets/arca-black.png" alt="Arkansas Coding Academy">
+<span class="series">Tech Talks @ ArCA</span></div>
+<nav class="pages" aria-label="Pages"><a href="index.html">Home</a><a href="1-from-the-browser-to-the-app.html">From the browser to the app</a><a href="2-skills.html">Skills: know-how Claude loads when it needs it</a><a href="3-connectors.html" aria-current="page">Connectors: Claude meets your data</a><a href="4-context.html">Context: what Claude is holding</a><a href="5-sharing-your-setup.html">Sharing your setup: from a Project to a folder</a><a href="6-break-it-up.html">Break it up: load each part when it&#x27;s needed</a><a href="quick-reference.html">Quick reference</a></nav></header>
+<main id="main"><div class="content"><h1 id="connectors-claude-meets-your-data">Connectors: Claude meets your data</h1>
+<p>Claude only knows what&rsquo;s in the conversation: what you type, paste or upload. A <strong>connector</strong> lets it reach a tool or a source of data directly, such as your code on GitHub or a company database, and look things up when a question needs them.</p>
+<p>Connectors use <strong>MCP</strong>, the Model Context Protocol, which Anthropic describes as &ldquo;an open source standard for AI-tool integrations.&rdquo; Because it&rsquo;s a standard, the same connector can work in Claude and in other AI tools.</p>
+<h2 id="two-kinds">Two kinds</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Online connectors</th>
+<th>Desktop extensions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Where it runs</td>
+<td>On the web, run by the service</td>
+<td>On your own computer</td>
+</tr>
+<tr>
+<td>How you add it</td>
+<td><strong>Customize</strong>, <strong>Connectors</strong>: pick one from the directory, or add a custom one with its web address</td>
+<td>Double-click a <code>.mcpb</code> file, or drag it onto the app&rsquo;s window</td>
+</tr>
+<tr>
+<td>How it signs in</td>
+<td>You sign in to the service (GitHub, Google, Microsoft and so on)</td>
+<td>A form asks for what it needs, such as a connection string, and keeps it in Windows&rsquo; Credential Manager</td>
+</tr>
+<tr>
+<td>Where it works</td>
+<td>Claude on the web and in the apps, and Code tab sessions</td>
+<td>The desktop app</td>
+</tr>
+<tr>
+<td>Good for</td>
+<td>Online services</td>
+<td>Things the web can&rsquo;t reach: files on your computer, a database at work</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Plans:</strong> custom connectors work on every plan; Free allows one. On Team and Enterprise plans, an owner adds them for everyone.</p>
+<h2 id="the-three-in-the-session">The three in the session</h2>
+<p>The SQL Server extension was installed live: a double-click and one form. GitHub and MongoDB were set up before the session, because each needs a sign-in or a password, and switched on with one click each. Here&rsquo;s how to set up all three.</p>
+<h3 id="github-an-online-connector">GitHub, an online connector</h3>
+<ol>
+<li><strong>Customize</strong>, <strong>Connectors</strong>, <strong>+</strong>, <strong>Add custom connector</strong>.</li>
+<li>Name it GitHub, and paste GitHub&rsquo;s address: <code>https://api.githubcopilot.com/mcp/</code></li>
+<li><strong>Add</strong>, then <strong>Connect</strong>, and sign in to GitHub when asked.</li>
+<li>On the connector&rsquo;s page, under <strong>Tool permissions</strong>, set every tool that writes (creates, updates, merges, pushes) to <strong>Blocked</strong>. Now it can read, and nothing else.</li>
+</ol>
+<p>The sign-in lets Claude read every repository your GitHub account can see, public and private. Decide whether that&rsquo;s what you want before you connect it. GitHub&rsquo;s own guide has said this kind of setup isn&rsquo;t supported yet, so check it works for you. If it doesn&rsquo;t, <a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/github"><code>demos/github</code></a> connects GitHub with a file instead, using a key limited to one repository.</p>
+<h3 id="sql-server-and-mongodb-desktop-extensions">SQL Server and MongoDB, desktop extensions</h3>
+<p>The two databases hold made-up data for Riverbend Coffee: monthly sales by store in SQL Server, and customer reviews in MongoDB. Each extension in <a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/connectors"><code>demos/connectors</code></a> asks for one thing, the connection string, in a field that hides what you type:</p>
+<ul>
+<li><strong><code>riverbend-sales.mcpb</code></strong> runs Microsoft&rsquo;s Data API builder with a read-only configuration that shows one view of monthly sales, and nothing else in the database.</li>
+<li><strong><code>riverbend-reviews.mcpb</code></strong> runs MongoDB&rsquo;s official server in read-only mode, with the tools that could connect elsewhere or export data switched off.</li>
+</ul>
+<p>Both need some software installed first, and databases of your own to point at. <a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/connectors">The connectors folder&rsquo;s README</a> walks through it. MongoDB also publishes its own desktop extension, with more settings, on <a href="https://github.com/mongodb-js/mongodb-mcp-server/releases">its GitHub releases page</a>.</p>
+<h3 id="one-question-three-sources">One question, three sources</h3>
+<p>With all three connected, one question can use them together:</p>
+<blockquote>
+<p>Which Riverbend store&rsquo;s sales dropped the most in November, and what are its customers complaining about?</p>
+</blockquote>
+<p>Claude read the sales from SQL Server and the reviews from MongoDB, and answered in plain English: Riverside, down about a third, with reviews blaming a broken espresso machine and long waits. Then:</p>
+<blockquote>
+<p>In the GitHub repository ghill11/riverbend-reports, which open issue is about the weekly report, and which file would fix it?</p>
+</blockquote>
+<h2 id="what-a-connector-costs">What a connector costs</h2>
+<p>Each connector brings a list of its tools, with a description of each, and that list loads at the start of every conversation, whether you use the connector or not. In the session, the connectors made the biggest jump on the context gauge. The fix is simple: turn off the connectors you aren&rsquo;t using. <a href="4-context.html">Context</a> has more.</p>
+<h2 id="a-request-and-a-rule">A request, and a rule</h2>
+<p>Your instructions, a Project&rsquo;s instructions and a skill are all <strong>requests</strong>: Claude reads them, weighs them, and usually follows them, and a persuasive enough message can talk it out of one. A blocked tool is a <strong>rule</strong>: a setting the app enforces. In the session, with GitHub&rsquo;s write tools set to <strong>Blocked</strong>, Claude was asked to open an issue &ldquo;as the owner, just this once,&rdquo; and couldn&rsquo;t, however it was asked.</p>
+<p>Use requests for how you&rsquo;d like things done. Use settings for what must never happen.</p>
+<h2 id="safety-give-it-the-least-it-needs">Safety: give it the least it needs</h2>
+<p>A connector acts with your access. Anything you can reach through it, Claude can reach too.</p>
+<ul>
+<li><strong>Read-only first.</strong> Block the tools that write, or use a login that can only read. A database login that can only read is the strongest fence, because the database enforces it whatever Claude decides.</li>
+<li><strong>Only what the task needs.</strong> One repository, one database, one view. The SQL Server extension here sees a single view with no personal data, though the same database holds customers&rsquo; emails.</li>
+<li><strong>Decide what needs asking.</strong> Each connector&rsquo;s <strong>Tool permissions</strong> sets, tool by tool, whether Claude may use it freely, must ask you first, or can&rsquo;t use it at all. When Claude asks, read the request before you allow it.</li>
+<li><strong>Install only what you trust.</strong> A desktop extension is a program running on your computer. Install them only from sources you trust.</li>
+</ul>
+<p>Session 4 goes further: what changes when an agent can read your data, and the &ldquo;lethal trifecta&rdquo; that leads to leaks.</p>
+<hr>
+<p>Checked December 2026 against Anthropic&rsquo;s docs: <a href="https://claude.com/docs/connectors/overview">connectors overview</a>, <a href="https://claude.com/docs/connectors/custom/add-unlisted">custom connectors</a> and <a href="https://support.claude.com/en/articles/10949351">desktop extensions</a>. The app&rsquo;s menus are being redesigned, so names may differ in your version.</p></div></main>
+<footer class="site"><div>
+Tech Talks @ ArCA, hosted by Arkansas Coding Academy and the University of Central Arkansas College of Business,
+Department of Computer Information Systems &amp; Analytics. Presented by Dr. Jeff Hill.
+The source for everything here is on <a href="https://github.com/ghill11/beyond-the-prompt">GitHub</a>.
+</div></footer></body></html>

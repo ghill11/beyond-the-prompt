@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Break it up: load each part when it&#x27;s needed · Beyond the Prompt</title>
+<meta name="description" content="Materials for Beyond the Prompt: Context, Instructions, and Tools, a Tech Talks @ ArCA session.">
+<link rel="icon" href="assets/qr.png">
+<style>@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Oswald:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:wght@600;700&display=swap');
+:root {
+  --purple: #582c83; --purple-deep: #3b245e; --purple-tint: #a897c0; --wash: #eeeaf3;
+  --gray: #7c878e; --green: #9cc760; --green-text: #5d7a39; --teal: #0d746e;
+  --ink: #1c1720; --ink-2: #3d3745; --ink-3: #6b6670;
+  --line: #e3e1e6; --line-strong: #cfcbd4; --paper: #faf8f5; --panel: #f1eee9; --white: #ffffff;
+  --code-bg: #1c1720; --code-fg: #ececec;
+  --serif: 'Source Serif 4', 'Source Serif Pro', Georgia, serif;
+  --sans: 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', system-ui, sans-serif;
+  --display: 'Oswald', 'Source Sans 3', 'Arial Narrow', sans-serif;
+  --mono: 'JetBrains Mono', Consolas, ui-monospace, monospace;
+}
+
+.content h1 { font-family: var(--serif); font-weight: 700; color: var(--purple); line-height: 1.1; letter-spacing: -0.01em; }
+.content h2 { font-family: var(--serif); font-weight: 700; color: var(--purple-deep); line-height: 1.2; }
+.content h3 { font-family: var(--serif); font-weight: 600; color: var(--purple-deep); line-height: 1.25; }
+.content a { color: var(--purple); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.content a:hover { color: var(--purple-deep); }
+.content code { font-family: var(--mono); font-size: 0.88em; background: var(--wash); color: var(--purple-deep); padding: 0.05em 0.3em; border-radius: 3px; }
+.content pre { background: var(--code-bg); color: var(--code-fg); padding: 0.9em 1.1em; overflow-x: auto; border-radius: 4px; line-height: 1.45; }
+.content pre code { background: none; color: inherit; padding: 0; font-size: 0.85em; }
+.content .table-wrap { overflow-x: auto; }
+.content table { border-collapse: collapse; width: 100%; }
+.content thead th { font-family: var(--display); font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); text-align: left; border-bottom: 2px solid var(--purple); vertical-align: bottom; }
+.content tbody td { border-bottom: 1px solid var(--line); vertical-align: top; }
+.content blockquote { margin: 1em 0; padding: 0.2em 1em; background: var(--wash); border-radius: 4px; color: var(--ink-2); }
+.content hr { border: 0; border-top: 1px solid var(--line); }
+.content strong { color: var(--ink); }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 18px; line-height: 1.6; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 8px; background: var(--white); padding: 6px 10px; z-index: 5; }
+header.site { background: var(--white); border-bottom: 1px solid var(--line); }
+.bar { max-width: 1080px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.bar img.cisa { height: 36px; } .bar .sep { width: 1px; height: 30px; background: var(--line-strong); } .bar img.arca { height: 26px; }
+.bar .series { margin-left: auto; font-family: var(--display); font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); }
+nav.pages { max-width: 1080px; margin: 0 auto; padding: 0 24px 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+nav.pages a { font-size: 15px; text-decoration: none; color: var(--purple-deep); background: var(--wash); padding: 6px 12px; border-radius: 999px; min-height: 36px; display: inline-flex; align-items: center; }
+nav.pages a[aria-current="page"] { background: var(--purple); color: var(--white); }
+nav.pages a:hover { background: #e2dcec; } nav.pages a[aria-current="page"]:hover { background: var(--purple-deep); }
+main { max-width: 880px; margin: 0 auto; padding: 32px 24px 56px; }
+.hero { padding: 8px 0 24px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+.hero .eyebrow { font-family: var(--display); font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--purple); }
+.hero h1 { font-family: var(--serif); font-weight: 700; color: var(--purple); font-size: clamp(36px, 7vw, 60px); line-height: 1.05; margin: 8px 0 4px; letter-spacing: -0.015em; }
+.hero .sub { font-size: clamp(20px, 3vw, 26px); color: var(--ink-2); margin: 0; }
+.hero .rule { width: 160px; height: 4px; background: var(--purple); margin: 20px 0; }
+.hero .when { color: var(--ink-3); margin: 0 0 20px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 16px; }
+.btn.primary { background: var(--purple); color: var(--white); } .btn.primary:hover { background: var(--purple-deep); }
+.btn.secondary { background: var(--wash); color: var(--purple-deep); } .btn.secondary:hover { background: #e2dcec; }
+.content h1 { font-size: clamp(32px, 6vw, 46px); margin: 0 0 18px; }
+.content h2 { font-size: 28px; margin: 40px 0 12px; }
+.content h3 { font-size: 22px; margin: 28px 0 8px; }
+.content table { font-size: 16px; margin: 12px 0 20px; }
+.content thead th { font-size: 13px; padding: 8px 14px 8px 0; }
+.content tbody td { padding: 10px 14px 10px 0; }
+.content pre { font-size: 15px; }
+.content { overflow-wrap: break-word; } .content code { overflow-wrap: anywhere; } .content pre code { overflow-wrap: normal; }
+footer.site { border-top: 1px solid var(--line); background: var(--white); }
+footer.site div { max-width: 880px; margin: 0 auto; padding: 20px 24px 28px; font-size: 14px; color: var(--ink-3); }
+footer.site a { color: var(--purple); }
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .bar { padding: 12px 16px; gap: 12px; } .bar img.cisa { height: 28px; } .bar img.arca { height: 20px; }
+  .bar .series { margin-left: 0; width: 100%; }
+  nav.pages { padding: 0 16px 10px; } main { padding: 24px 16px 40px; }
+}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar">
+<img class="cisa" src="assets/cisa-horiz-full.png" alt="University of Central Arkansas, Computer Information Systems and Analytics">
+<span class="sep" aria-hidden="true"></span>
+<img class="arca" src="assets/arca-black.png" alt="Arkansas Coding Academy">
+<span class="series">Tech Talks @ ArCA</span></div>
+<nav class="pages" aria-label="Pages"><a href="index.html">Home</a><a href="1-from-the-browser-to-the-app.html">From the browser to the app</a><a href="2-skills.html">Skills: know-how Claude loads when it needs it</a><a href="3-connectors.html">Connectors: Claude meets your data</a><a href="4-context.html">Context: what Claude is holding</a><a href="5-sharing-your-setup.html">Sharing your setup: from a Project to a folder</a><a href="6-break-it-up.html" aria-current="page">Break it up: load each part when it&#x27;s needed</a><a href="quick-reference.html">Quick reference</a></nav></header>
+<main id="main"><div class="content"><h1 id="break-it-up-load-each-part-when-its-needed">Break it up: load each part when it&rsquo;s needed</h1>
+<p>An instruction file loads into every session, all of it, whatever the task. As a project grows, so does the file, and every line costs room in the window every time. The fix has a name from interface design, <strong>progressive disclosure</strong>: show only what&rsquo;s needed now, and bring in the rest when it&rsquo;s needed.</p>
+<h2 id="what-the-session-measured">What the session measured</h2>
+<p>The same Riverbend project, in a new Code tab session each time, before typing anything:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Instructions</th>
+<th>Tokens at the start</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1-start</code></td>
+<td>None</td>
+<td>The baseline</td>
+</tr>
+<tr>
+<td><code>2-one-file</code></td>
+<td>One <code>CLAUDE.md</code>, 230 lines</td>
+<td>About 4,300 more (Claude Code 2.1.312)</td>
+</tr>
+<tr>
+<td><code>3-split</code></td>
+<td>A 21-line <code>CLAUDE.md</code>, two rule files and a skill</td>
+<td>About 600 more: roughly 86% less, with nothing lost</td>
+</tr>
+</tbody>
+</table></div>
+<p>The folders are in <a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/riverbend"><code>demos/riverbend</code></a>, with a table of where each part of the big file went.</p>
+<h2 id="five-ways-to-load-less">Five ways to load less</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>When it loads</th>
+<th>How</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every session</td>
+<td>A short <code>CLAUDE.md</code>: an index</td>
+<td>What the project is, the few rules for every task, and where to find the rest</td>
+</tr>
+<tr>
+<td>When Claude works on matching files</td>
+<td>A rule file in <code>.claude/rules/</code>, with a <code>paths:</code> list at the top</td>
+<td>Conventions for one kind of file, such as SQL or Python</td>
+</tr>
+<tr>
+<td>When a task calls for it</td>
+<td>A skill: its name and description wait in the window; the steps load when they&rsquo;re used</td>
+<td>Procedures you need sometimes, such as releasing or writing an announcement</td>
+</tr>
+<tr>
+<td>When Claude decides to look</td>
+<td>A plain-words pointer: &ldquo;Before changing the report, read <code>docs/report-format.md</code>.&rdquo;</td>
+<td>Reference material. Say <em>when</em> to read it, because Claude decides whether to open it.</td>
+</tr>
+<tr>
+<td>Never, in this window</td>
+<td>A helper agent reads in its own window and hands back a summary</td>
+<td>Wide searches. Session 4 builds a team of these.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A rule file is ordinary text with a short header that says which files it applies to:</p>
+<pre><code class="language-markdown">---
+paths:
+  - &quot;sql/**/*.sql&quot;
+---
+
+# SQL conventions
+
+- Keywords in UPPER CASE, identifiers in lower_snake_case.
+</code></pre>
+<h2 id="three-things-that-go-wrong-in-a-big-file">Three things that go wrong in a big file</h2>
+<ul>
+<li><strong>Drift.</strong> The demo&rsquo;s big file said Python 3.9; the README said 3.11. Two copies of a fact drift apart, and Claude can&rsquo;t tell which is right. Keep one copy, and point to it.</li>
+<li><strong>Shouting.</strong> Its last section repeated six rules in capitals. A rule that has to be shouted isn&rsquo;t working; session 4 shows how to make it a rule the tool enforces.</li>
+<li><strong>Imports don&rsquo;t shrink anything.</strong> <code>@README.md</code> in a <code>CLAUDE.md</code> pulls the README in without copying it, which stops drift. But the imported file still loads at the start. Anthropic&rsquo;s guidance is to keep each <code>CLAUDE.md</code> under 200 lines.</li>
+</ul>
+<h2 id="who-else-does-this">Who else does this</h2>
+<p>Rules that load only for some files existed in several tools before skills did. Skills, the form you saw today, started with Anthropic&rsquo;s <strong>Agent Skills</strong>, and they&rsquo;re now an open standard that other tools use too:</p>
+<ul>
+<li><strong>October 16, 2025:</strong> Anthropic launched Agent Skills. (<a href="https://claude.com/blog/skills">Anthropic</a>)</li>
+<li><strong>December 18, 2025:</strong> Anthropic published the format as an open standard, at <a href="https://agentskills.io">agentskills.io</a>. GitHub Copilot added support the same day. (<a href="https://github.blog/changelog/2025-12-18-github-copilot-now-supports-agent-skills/">GitHub</a>)</li>
+<li><strong>Since then:</strong> OpenAI&rsquo;s Codex says its skills &ldquo;build on the open agent skills standard&rdquo; (<a href="https://learn.chatgpt.com/docs/build-skills">OpenAI</a>), Cursor added skills in version 2.4 in January 2026 (<a href="https://cursor.com/changelog/2-4">Cursor</a>), and Gemini CLI and Google&rsquo;s Antigravity read the same <code>SKILL.md</code> folders.</li>
+<li><strong>October 22, 2026:</strong> Anthropic donated Agent Skills to the Agentic AI Foundation, part of the Linux Foundation. Anthropic counts over 70 platforms using it. (<a href="https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation">Anthropic</a>)</li>
+</ul>
+<p>So Anthropic introduced skills, and the field adopted them. The practical upshot: a skill you write once works in several tools.</p>
+<p>Each tool also has its own way to load rules only for some files. The file names differ:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Claude Code</th>
+<th>OpenAI Codex</th>
+<th>Cursor</th>
+<th>Google Antigravity</th>
+<th>GitHub Copilot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project instructions</td>
+<td><code>CLAUDE.md</code></td>
+<td><code>AGENTS.md</code></td>
+<td><code>.cursor/rules/*.mdc</code>, <code>AGENTS.md</code></td>
+<td><code>AGENTS.md</code>, <code>GEMINI.md</code></td>
+<td><code>.github/copilot-instructions.md</code>, <code>AGENTS.md</code></td>
+</tr>
+<tr>
+<td>Rules for some files only</td>
+<td><code>.claude/rules/*.md</code> with <code>paths:</code></td>
+<td>A nested <code>AGENTS.md</code> in that folder</td>
+<td><code>.mdc</code> rules with <code>globs:</code></td>
+<td><code>.agents/rules/*.md</code> with <code>globs:</code></td>
+<td><code>.github/instructions/*.instructions.md</code> with <code>applyTo:</code></td>
+</tr>
+<tr>
+<td>Skills</td>
+<td><code>.claude/skills/</code></td>
+<td><code>.agents/skills/</code></td>
+<td><code>.cursor/skills/</code>, <code>.agents/skills/</code></td>
+<td><code>.agents/skills/</code></td>
+<td><code>.github/skills/</code>, <code>.agents/skills/</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Sources for the table, checked November 2026: <a href="https://code.claude.com/docs/en/memory">Claude Code</a>, <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex</a>, <a href="https://cursor.com/docs/context/rules">Cursor</a>, <a href="https://antigravity.google/docs/rules">Antigravity</a>, <a href="https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions">Copilot</a>.</p>
+<h2 id="let-claude-do-the-splitting">Let Claude do the splitting</h2>
+<p>You don&rsquo;t have to split a file by hand. Open a session in the project and ask: &ldquo;Read CLAUDE.md. Suggest how to split it so that only what every task needs loads at the start: which parts become rule files, which become skills, and which can be deleted because you can read them from the code.&rdquo; Then review what it proposes before you accept it.</p>
+<hr>
+<p>Checked December 2026. These tools change monthly, so check each one&rsquo;s docs for your version.</p></div></main>
+<footer class="site"><div>
+Tech Talks @ ArCA, hosted by Arkansas Coding Academy and the University of Central Arkansas College of Business,
+Department of Computer Information Systems &amp; Analytics. Presented by Dr. Jeff Hill.
+The source for everything here is on <a href="https://github.com/ghill11/beyond-the-prompt">GitHub</a>.
+</div></footer></body></html>

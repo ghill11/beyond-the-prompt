@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills: know-how Claude loads when it needs it · Beyond the Prompt</title>
+<meta name="description" content="Materials for Beyond the Prompt: Context, Instructions, and Tools, a Tech Talks @ ArCA session.">
+<link rel="icon" href="assets/qr.png">
+<style>@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Oswald:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:wght@600;700&display=swap');
+:root {
+  --purple: #582c83; --purple-deep: #3b245e; --purple-tint: #a897c0; --wash: #eeeaf3;
+  --gray: #7c878e; --green: #9cc760; --green-text: #5d7a39; --teal: #0d746e;
+  --ink: #1c1720; --ink-2: #3d3745; --ink-3: #6b6670;
+  --line: #e3e1e6; --line-strong: #cfcbd4; --paper: #faf8f5; --panel: #f1eee9; --white: #ffffff;
+  --code-bg: #1c1720; --code-fg: #ececec;
+  --serif: 'Source Serif 4', 'Source Serif Pro', Georgia, serif;
+  --sans: 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', system-ui, sans-serif;
+  --display: 'Oswald', 'Source Sans 3', 'Arial Narrow', sans-serif;
+  --mono: 'JetBrains Mono', Consolas, ui-monospace, monospace;
+}
+
+.content h1 { font-family: var(--serif); font-weight: 700; color: var(--purple); line-height: 1.1; letter-spacing: -0.01em; }
+.content h2 { font-family: var(--serif); font-weight: 700; color: var(--purple-deep); line-height: 1.2; }
+.content h3 { font-family: var(--serif); font-weight: 600; color: var(--purple-deep); line-height: 1.25; }
+.content a { color: var(--purple); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.content a:hover { color: var(--purple-deep); }
+.content code { font-family: var(--mono); font-size: 0.88em; background: var(--wash); color: var(--purple-deep); padding: 0.05em 0.3em; border-radius: 3px; }
+.content pre { background: var(--code-bg); color: var(--code-fg); padding: 0.9em 1.1em; overflow-x: auto; border-radius: 4px; line-height: 1.45; }
+.content pre code { background: none; color: inherit; padding: 0; font-size: 0.85em; }
+.content .table-wrap { overflow-x: auto; }
+.content table { border-collapse: collapse; width: 100%; }
+.content thead th { font-family: var(--display); font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); text-align: left; border-bottom: 2px solid var(--purple); vertical-align: bottom; }
+.content tbody td { border-bottom: 1px solid var(--line); vertical-align: top; }
+.content blockquote { margin: 1em 0; padding: 0.2em 1em; background: var(--wash); border-radius: 4px; color: var(--ink-2); }
+.content hr { border: 0; border-top: 1px solid var(--line); }
+.content strong { color: var(--ink); }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 18px; line-height: 1.6; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 8px; background: var(--white); padding: 6px 10px; z-index: 5; }
+header.site { background: var(--white); border-bottom: 1px solid var(--line); }
+.bar { max-width: 1080px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.bar img.cisa { height: 36px; } .bar .sep { width: 1px; height: 30px; background: var(--line-strong); } .bar img.arca { height: 26px; }
+.bar .series { margin-left: auto; font-family: var(--display); font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); }
+nav.pages { max-width: 1080px; margin: 0 auto; padding: 0 24px 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+nav.pages a { font-size: 15px; text-decoration: none; color: var(--purple-deep); background: var(--wash); padding: 6px 12px; border-radius: 999px; min-height: 36px; display: inline-flex; align-items: center; }
+nav.pages a[aria-current="page"] { background: var(--purple); color: var(--white); }
+nav.pages a:hover { background: #e2dcec; } nav.pages a[aria-current="page"]:hover { background: var(--purple-deep); }
+main { max-width: 880px; margin: 0 auto; padding: 32px 24px 56px; }
+.hero { padding: 8px 0 24px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+.hero .eyebrow { font-family: var(--display); font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--purple); }
+.hero h1 { font-family: var(--serif); font-weight: 700; color: var(--purple); font-size: clamp(36px, 7vw, 60px); line-height: 1.05; margin: 8px 0 4px; letter-spacing: -0.015em; }
+.hero .sub { font-size: clamp(20px, 3vw, 26px); color: var(--ink-2); margin: 0; }
+.hero .rule { width: 160px; height: 4px; background: var(--purple); margin: 20px 0; }
+.hero .when { color: var(--ink-3); margin: 0 0 20px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 16px; }
+.btn.primary { background: var(--purple); color: var(--white); } .btn.primary:hover { background: var(--purple-deep); }
+.btn.secondary { background: var(--wash); color: var(--purple-deep); } .btn.secondary:hover { background: #e2dcec; }
+.content h1 { font-size: clamp(32px, 6vw, 46px); margin: 0 0 18px; }
+.content h2 { font-size: 28px; margin: 40px 0 12px; }
+.content h3 { font-size: 22px; margin: 28px 0 8px; }
+.content table { font-size: 16px; margin: 12px 0 20px; }
+.content thead th { font-size: 13px; padding: 8px 14px 8px 0; }
+.content tbody td { padding: 10px 14px 10px 0; }
+.content pre { font-size: 15px; }
+.content { overflow-wrap: break-word; } .content code { overflow-wrap: anywhere; } .content pre code { overflow-wrap: normal; }
+footer.site { border-top: 1px solid var(--line); background: var(--white); }
+footer.site div { max-width: 880px; margin: 0 auto; padding: 20px 24px 28px; font-size: 14px; color: var(--ink-3); }
+footer.site a { color: var(--purple); }
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .bar { padding: 12px 16px; gap: 12px; } .bar img.cisa { height: 28px; } .bar img.arca { height: 20px; }
+  .bar .series { margin-left: 0; width: 100%; }
+  nav.pages { padding: 0 16px 10px; } main { padding: 24px 16px 40px; }
+}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar">
+<img class="cisa" src="assets/cisa-horiz-full.png" alt="University of Central Arkansas, Computer Information Systems and Analytics">
+<span class="sep" aria-hidden="true"></span>
+<img class="arca" src="assets/arca-black.png" alt="Arkansas Coding Academy">
+<span class="series">Tech Talks @ ArCA</span></div>
+<nav class="pages" aria-label="Pages"><a href="index.html">Home</a><a href="1-from-the-browser-to-the-app.html">From the browser to the app</a><a href="2-skills.html" aria-current="page">Skills: know-how Claude loads when it needs it</a><a href="3-connectors.html">Connectors: Claude meets your data</a><a href="4-context.html">Context: what Claude is holding</a><a href="5-sharing-your-setup.html">Sharing your setup: from a Project to a folder</a><a href="6-break-it-up.html">Break it up: load each part when it&#x27;s needed</a><a href="quick-reference.html">Quick reference</a></nav></header>
+<main id="main"><div class="content"><h1 id="skills-know-how-claude-loads-when-it-needs-it">Skills: know-how Claude loads when it needs it</h1>
+<p>Some instructions matter only for one kind of task: how your team writes a customer notice, how a report is laid out, the checklist for a monthly close. Put them in your instructions and they take up room in every chat, even when you&rsquo;re asking about lunch. Paste them in each time and you&rsquo;ll forget a step.</p>
+<p>A <strong>skill</strong> is a small package of instructions for one task. Claude keeps only its name and a one-line description in mind. When a task matches the description, it opens the skill and follows it.</p>
+<h2 id="turn-one-on">Turn one on</h2>
+<p>In the Claude desktop app (or on the web), open <strong>Customize</strong>, then <strong>Skills</strong>.</p>
+<ul>
+<li><strong>Anthropic&rsquo;s skills</strong> create and edit Word documents, Excel spreadsheets, PowerPoint decks and PDFs. Turn one on with its switch.</li>
+<li><strong>Your own:</strong> choose <strong>+</strong>, <strong>Create skill</strong>, <strong>Upload a skill</strong>, and pick a ZIP file (below).</li>
+</ul>
+<p>Skills need code execution, so check that it&rsquo;s on in <strong>Settings</strong>, <strong>Capabilities</strong> (&ldquo;Code execution and file creation,&rdquo; or &ldquo;Create and edit files&rdquo; in newer layouts). On Team and Enterprise plans, an owner may need to allow skills first.</p>
+<h2 id="the-skill-from-the-session">The skill from the session</h2>
+<p><a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/skills/riverbend-announcement"><code>demos/skills/riverbend-announcement</code></a> writes customer announcements for Riverbend Coffee, a fictional coffee chain, in a fixed house style. Download <a href="https://github.com/ghill11/beyond-the-prompt/blob/main/demos/skills/riverbend-announcement.zip"><code>riverbend-announcement.zip</code></a>, upload it, and ask:</p>
+<blockquote>
+<p>Write a short announcement that the Riverside store&rsquo;s espresso machine is fixed and espresso drinks are back.</p>
+</blockquote>
+<p>You&rsquo;ll see Claude use the skill, and the announcement will end with the house sign-off: &ldquo;See you at the counter. The Riverbend crew.&rdquo; Ask the same thing with the skill turned off, and you get a generic announcement.</p>
+<h2 id="whats-inside">What&rsquo;s inside</h2>
+<p>A skill is a folder with one text file in it, <code>SKILL.md</code>. The top of the file is the part Claude always sees:</p>
+<pre><code class="language-markdown">---
+name: riverbend-announcement
+description: Writes Riverbend Coffee customer announcements in the house style. Use when asked to write or draft an announcement, notice or update for Riverbend customers.
+---
+</code></pre>
+<p>Below that come the instructions, in plain words: the shape of an announcement, the voice, the sign-off. A skill can also hold other files, such as a template or a script, which Claude opens only when the instructions point to them.</p>
+<p>To upload a skill, put its folder in a ZIP file. On Windows 11, right-click the folder and choose <strong>Compress to</strong>, <strong>ZIP File</strong> (on Windows 10, <strong>Send to</strong>, <strong>Compressed (zipped) folder</strong>). On a Mac, right-click it and choose <strong>Compress</strong>. The folder&rsquo;s name must match the skill&rsquo;s <code>name</code>.</p>
+<h2 id="it-loads-in-three-steps">It loads in three steps</h2>
+<ol>
+<li><strong>Always:</strong> only the name and description. That&rsquo;s why a skill barely moves the context gauge.</li>
+<li><strong>When a task matches:</strong> the rest of <code>SKILL.md</code>.</li>
+<li><strong>When the instructions point to them:</strong> any other files in the folder.</li>
+</ol>
+<p>This is <strong>progressive disclosure</strong>: Claude holds a short index and brings in the rest when it&rsquo;s needed. <a href="6-break-it-up.html">Break it up</a> uses the same idea for instruction files.</p>
+<h2 id="write-the-description-like-a-trigger">Write the description like a trigger</h2>
+<p>Claude decides whether to use a skill from its description alone, so the description has to say what the skill does and when to use it. A good pattern: one sentence on what it does, then &ldquo;Use when...&rdquo;</p>
+<ul>
+<li>Weak: &ldquo;Announcement helper.&rdquo;</li>
+<li>Better: &ldquo;Writes Riverbend Coffee customer announcements in the house style. Use when asked to write or draft an announcement, notice or update for Riverbend customers.&rdquo;</li>
+</ul>
+<p>The name can be up to 64 characters and the description up to 200.</p>
+<h2 id="from-a-prompt-you-keep-pasting-to-a-skill">From a prompt you keep pasting to a skill</h2>
+<p>If you paste the same long prompt again and again, that&rsquo;s a skill waiting to happen. The easiest way to make one is to ask Claude: &ldquo;Turn this prompt into a skill, as a ZIP I can upload, with a name and a description that says when to use it.&rdquo; Read what it wrote, then upload it.</p>
+<h2 id="skills-go-further-than-chat">Skills go further than chat</h2>
+<ul>
+<li><strong>In the Code tab,</strong> your skills come along: a Code tab session loads the skills you&rsquo;ve turned on.</li>
+<li><strong>In a project folder,</strong> a skill can live in <code>.claude/skills/</code>, so everyone who uses the folder gets it. <a href="5-sharing-your-setup.html">Sharing your setup</a> covers that.</li>
+<li><strong>In other tools:</strong> skills are an open standard, and OpenAI&rsquo;s Codex, Cursor, GitHub Copilot and others read the same <code>SKILL.md</code> folders.</li>
+</ul>
+<p>A skill is still a request: Claude can skip a step. For steps that must always happen, session 4 shows rules the tool enforces.</p>
+<hr>
+<p>Checked December 2026 against Anthropic&rsquo;s help center: <a href="https://support.claude.com/en/articles/12512180">Use skills in Claude</a> and <a href="https://support.claude.com/en/articles/12512198">How to create custom skills</a>.</p></div></main>
+<footer class="site"><div>
+Tech Talks @ ArCA, hosted by Arkansas Coding Academy and the University of Central Arkansas College of Business,
+Department of Computer Information Systems &amp; Analytics. Presented by Dr. Jeff Hill.
+The source for everything here is on <a href="https://github.com/ghill11/beyond-the-prompt">GitHub</a>.
+</div></footer></body></html>

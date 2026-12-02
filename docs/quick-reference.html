@@ -81,150 +81,111 @@ footer.site a { color: var(--purple); }
 <span class="sep" aria-hidden="true"></span>
 <img class="arca" src="assets/arca-black.png" alt="Arkansas Coding Academy">
 <span class="series">Tech Talks @ ArCA</span></div>
-<nav class="pages" aria-label="Pages"><a href="index.html">Home</a><a href="context-habits.html">Context habits</a><a href="mcp-basics.html">MCP basics</a><a href="request-to-rule.html">From request to rule</a><a href="techniques.html">Techniques</a><a href="quick-reference.html" aria-current="page">Quick reference</a></nav></header>
+<nav class="pages" aria-label="Pages"><a href="index.html">Home</a><a href="1-from-the-browser-to-the-app.html">From the browser to the app</a><a href="2-skills.html">Skills: know-how Claude loads when it needs it</a><a href="3-connectors.html">Connectors: Claude meets your data</a><a href="4-context.html">Context: what Claude is holding</a><a href="5-sharing-your-setup.html">Sharing your setup: from a Project to a folder</a><a href="6-break-it-up.html">Break it up: load each part when it&#x27;s needed</a><a href="quick-reference.html" aria-current="page">Quick reference</a></nav></header>
 <main id="main"><div class="content"><p><a class="btn secondary" href="files/quick-reference.pdf">Print the one-page PDF</a></p><h1 id="beyond-the-prompt-quick-reference">Beyond the Prompt: Quick Reference</h1>
-<p>Prompting is what you say. Context is everything the model sees. This page is the short version of session 3; the other handouts carry the detail.</p>
-<h2 id="chat-or-agent">Chat or agent</h2>
-<p>A chat answers. An agent acts: it reads your files, runs commands and uses tools. So what it sees matters more, and what it&rsquo;s allowed to do matters at all.</p>
-<h2 id="context-is-a-budget">Context is a budget</h2>
-<p>Before you type a word, the window already holds the system prompt, every tool&rsquo;s definition, your instruction files, every skill&rsquo;s description, and saved memory. Then every message, file read and command output adds to it. Models use a crowded window less well.</p>
+<p>Everything you learned in the browser works in the Claude desktop app. The app adds your computer, and a gauge that shows what Claude is holding.</p>
+<h2 id="where-things-are-in-the-app">Where things are in the app</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Habit</th>
-<th>How</th>
-<th>When</th>
+<th>What</th>
+<th>Where</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Check the budget</td>
-<td>The desktop app&rsquo;s context view, or <code>/context</code></td>
-<td>At the start, and when answers slip</td>
+<td>Instructions for every chat</td>
+<td><strong>Settings</strong>, <strong>Your Claude</strong>, <strong>Instructions</strong></td>
 </tr>
 <tr>
-<td>Start clean</td>
-<td><code>/clear</code></td>
-<td>Between unrelated tasks</td>
-</tr>
-<tr>
-<td>Summarize on purpose</td>
-<td><code>/compact</code></td>
-<td>At a milestone</td>
-</tr>
-<tr>
-<td>Back out of a dead end</td>
-<td><code>/rewind</code>, or Esc twice</td>
-<td>When an approach failed</td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="where-instruction-files-live">Where instruction files live</h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>File</th>
-<th>Applies to</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>~/.claude/CLAUDE.md</code></td>
-<td>You, in every project</td>
-</tr>
-<tr>
-<td><code>CLAUDE.md</code> in the project</td>
-<td>Everyone on the project (commit it)</td>
-</tr>
-<tr>
-<td><code>CLAUDE.local.md</code></td>
-<td>You, in this project (don&rsquo;t commit it)</td>
-</tr>
-<tr>
-<td><code>AGENTS.md</code></td>
-<td>Codex and many other tools</td>
-</tr>
-</tbody>
-</table></div>
-<p>Keep each under 200 lines. An <code>@path</code> import gives one source of truth, but the imported file still loads at launch.</p>
-<h2 id="load-it-when-its-needed">Load it when it&rsquo;s needed</h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>When it loads</th>
-<th>How</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Every session</td>
-<td>The root <code>CLAUDE.md</code>: a short index</td>
-</tr>
-<tr>
-<td>When matching files are touched</td>
-<td><code>.claude/rules/*.md</code> with <code>paths:</code></td>
-</tr>
-<tr>
-<td>When the task calls for it</td>
 <td>Skills</td>
+<td><strong>Customize</strong>, <strong>Skills</strong></td>
 </tr>
 <tr>
-<td>When the agent decides to look</td>
-<td>A pointer that says when to read the file</td>
+<td>Online connectors</td>
+<td><strong>Customize</strong>, <strong>Connectors</strong></td>
 </tr>
 <tr>
-<td>Never, in this window</td>
-<td>Subagents return only a summary</td>
+<td>Desktop extensions</td>
+<td>Double-click a <code>.mcpb</code> file</td>
+</tr>
+<tr>
+<td>The gauge</td>
+<td><strong>Code</strong> tab: a session&rsquo;s <strong>Context</strong> card, or <code>/context</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>The demo project went from 4,300 tokens at launch to about 600, with nothing lost.</p>
-<h2 id="skills">Skills</h2>
-<p>A skill is a folder with a <code>SKILL.md</code>: a name and description at the top, the steps below, files beside it. The description is always loaded (about 50 tokens), the steps load when the task matches or you call <code>/name</code>, and bundled files load only when the steps point to them. Write the description like a trigger: what it does, then &ldquo;Use when...&rdquo;</p>
-<h2 id="mcp-safely">MCP, safely</h2>
-<p>The Model Context Protocol plugs tools and data into an agent; the same server works across tools. A server acts with your access, so give it the least it needs:</p>
+<p>Anthropic is redesigning the app, so a few names may differ in your version.</p>
+<h2 id="what-each-addition-costs">What each addition costs</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Layer</th>
-<th>How</th>
-<th>Enforced by</th>
+<th>You add</th>
+<th>It loads</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Read-only access</td>
-<td>A login or token that can only read</td>
-<td>The database or service</td>
+<td>Instructions</td>
+<td>Into every chat. Not into the Code tab.</td>
 </tr>
 <tr>
-<td>Keys outside files</td>
-<td><code>${NAME}</code> in <code>.mcp.json</code>, the value in an environment variable</td>
-<td>Your computer</td>
+<td>A skill</td>
+<td>Its name and description; the rest when needed</td>
 </tr>
 <tr>
-<td>Views, not tables</td>
-<td>Expose a view: only the columns and rows you choose</td>
-<td>The database, and the server&rsquo;s config</td>
+<td>A connector</td>
+<td>Every tool&rsquo;s description, every time</td>
 </tr>
 <tr>
-<td>Fewer tools</td>
-<td>Switch off the tools the task doesn&rsquo;t need</td>
-<td>The server&rsquo;s config</td>
+<td><code>CLAUDE.md</code></td>
+<td>Every line, every Code tab session</td>
+</tr>
+<tr>
+<td>A split <code>CLAUDE.md</code></td>
+<td>A short index; the rest when needed</td>
 </tr>
 </tbody>
 </table></div>
-<p>Share <code>.mcp.json</code> with the team: it holds names, not secrets.</p>
-<h2 id="request-or-rule">Request or rule?</h2>
-<p>Everything you write down for an agent (a prompt, instruction files, skills) is a request: the model weighs it. Settings the tool enforces, such as permissions and hooks, are rules. One line turns a &ldquo;never&rdquo; into a rule:</p>
-<pre><code class="language-json">{ &quot;permissions&quot;: { &quot;deny&quot;: [&quot;Edit(/data/sales.csv)&quot;] } }
-</code></pre>
-<p>It holds even when someone talks the model out of the instruction. More in &ldquo;From request to rule,&rdquo; and in session 4.</p>
+<h2 id="skills">Skills</h2>
+<p>A folder with a <code>SKILL.md</code>: a name, a description that says what it does and when to use it (&ldquo;Use when...&rdquo;), then the steps. Upload it as a ZIP. Skills are an open standard: other AI tools read them too.</p>
+<h2 id="connectors-safely">Connectors, safely</h2>
+<p>Connectors use MCP, an open standard. Give each one the least it needs: block the tools that write, use logins that can only read, and connect one repository or one view, not everything. Turn off the ones you aren&rsquo;t using.</p>
+<p><strong>A request or a rule?</strong> Instructions and skills are requests: Claude weighs them. A blocked tool is a rule: Claude can&rsquo;t use it, however it&rsquo;s asked.</p>
+<h2 id="a-full-window-works-worse">A full window works worse</h2>
+<p>Answers grow less reliable as the window fills (context rot), and long chats cost more. Claude Code&rsquo;s auto setting summarizes at 400K tokens on a 1M window: 40%. One task per conversation; start fresh when it&rsquo;s done.</p>
+<h2 id="sharing-your-setup">Sharing your setup</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>A shared Project</th>
+<th>A folder on GitHub</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plans</td>
+<td>Team and Enterprise</td>
+<td>Any</td>
+</tr>
+<tr>
+<td>History of changes</td>
+<td>No</td>
+<td>Every change, who and when</td>
+</tr>
+<tr>
+<td>Setup lives in</td>
+<td>Your organization&rsquo;s account</td>
+<td><code>CLAUDE.md</code>, <code>.claude/skills</code>, <code>.mcp.json</code></td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="three-things-to-try">Three things to try</h2>
 <ol>
-<li>Find your biggest row in the context view.</li>
-<li>Move one section of your instruction file, or a prompt you keep pasting, into a rule or a skill.</li>
-<li>Connect one tool: add one MCP server to a project, with a key that can read only what the task needs.</li>
+<li>Open the Code tab and read your own gauge.</li>
+<li>Turn a prompt you keep pasting into a skill.</li>
+<li>Turn off a connector you don&rsquo;t use, and check the gauge again.</li>
 </ol></div></main>
 <footer class="site"><div>
 Tech Talks @ ArCA, hosted by Arkansas Coding Academy and the University of Central Arkansas College of Business,

@@ -81,7 +81,7 @@ footer.site a { color: var(--purple); }
 <span class="sep" aria-hidden="true"></span>
 <img class="arca" src="assets/arca-black.png" alt="Arkansas Coding Academy">
 <span class="series">Tech Talks @ ArCA</span></div>
-<nav class="pages" aria-label="Pages"><a href="index.html" aria-current="page">Home</a><a href="context-habits.html">Context habits</a><a href="mcp-basics.html">MCP basics</a><a href="request-to-rule.html">From request to rule</a><a href="techniques.html">Techniques</a><a href="quick-reference.html">Quick reference</a></nav></header>
+<nav class="pages" aria-label="Pages"><a href="index.html" aria-current="page">Home</a><a href="1-from-the-browser-to-the-app.html">From the browser to the app</a><a href="2-skills.html">Skills: know-how Claude loads when it needs it</a><a href="3-connectors.html">Connectors: Claude meets your data</a><a href="4-context.html">Context: what Claude is holding</a><a href="5-sharing-your-setup.html">Sharing your setup: from a Project to a folder</a><a href="6-break-it-up.html">Break it up: load each part when it&#x27;s needed</a><a href="quick-reference.html">Quick reference</a></nav></header>
 <main id="main"><div class="hero">
 <div class="eyebrow">Tech Talks @ ArCA &middot; Session 3 of 4</div>
 <h1>Beyond the Prompt</h1><p class="sub">Context, Instructions, and Tools</p>
@@ -92,16 +92,18 @@ footer.site a { color: var(--purple); }
 <a class="btn secondary" href="files/quick-reference.pdf">Quick reference (PDF)</a>
 <a class="btn secondary" href="https://github.com/ghill11/beyond-the-prompt">View on GitHub</a>
 </div></div><div class="content"><p>Materials for <strong>Beyond the Prompt: Context, Instructions, and Tools</strong>, a one-hour webinar on Tuesday, December 8, 2026. It&rsquo;s session 3 of Tech Talks @ ArCA, a four-part series hosted by Arkansas Coding Academy and the University of Central Arkansas College of Business, Department of Computer Information Systems &amp; Analytics.</p>
-<p>Prompting is what you say. Context is everything the model sees. This repo covers the second part:</p>
-<ul>
-<li>what fills an agent&rsquo;s context window</li>
-<li>how to write instructions it reads every session</li>
-<li>how a setting turns a &ldquo;never&rdquo; into a rule the agent can&rsquo;t talk its way around</li>
-<li>how to load details only when they&rsquo;re needed, including skills</li>
-<li>how to connect the agent to your tools with MCP, starting with GitHub, and keep that safe: read-only access, keys outside your files, and views instead of tables</li>
-</ul>
-<p>For more on settings that block actions, see <a href="request-to-rule.html">From request to rule</a> and the <a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/deny-a-secret">Deny a secret</a> demo.</p>
-<p>The examples use Claude Code, run in its desktop app. The ideas apply to any agentic tool, and the handouts map them to Codex, Cursor, Antigravity and Copilot.</p>
+<p>Sessions 1 and 2 used Claude in a web browser. This session moves into the <strong>Claude desktop app</strong>, where everything you learned in the browser works exactly the same, and shows what the app adds. It runs on one habit: add one thing, then check how much Claude is holding.</p>
+<ol>
+<li><strong>Start with nothing,</strong> and read the context gauge.</li>
+<li><strong>Your instructions:</strong> rules Claude reads in every chat.</li>
+<li><strong>A skill:</strong> know-how Claude loads only when a task needs it.</li>
+<li><strong>Connectors:</strong> GitHub, SQL Server and MongoDB, added by clicking.</li>
+<li><strong>What a full window costs,</strong> and the 40% line.</li>
+<li><strong>Sharing your setup:</strong> from a Project to a folder on GitHub.</li>
+<li><strong>An instruction file,</strong> <code>CLAUDE.md</code>, for the app&rsquo;s Code tab.</li>
+<li><strong>Break it up,</strong> so each part loads only when it&rsquo;s needed.</li>
+</ol>
+<p>You don&rsquo;t need to be a programmer, and you don&rsquo;t need anything installed to read the handouts.</p>
 <h2 id="handouts">Handouts</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -116,59 +118,68 @@ footer.site a { color: var(--purple); }
 <td>The whole session on one page. Also <a href="https://ghill11.github.io/beyond-the-prompt/files/quick-reference.pdf">as a PDF</a> to print.</td>
 </tr>
 <tr>
-<td><a href="context-habits.html">Context habits</a></td>
-<td>What fills the context window, why it matters, habits that keep it clean, <code>@</code> imports, progressive disclosure, and writing a skill</td>
+<td><a href="1-from-the-browser-to-the-app.html">From the browser to the app</a></td>
+<td>What carries over from the web, where everything is in the app, your instructions, and what the app adds</td>
 </tr>
 <tr>
-<td><a href="request-to-rule.html">From request to rule</a></td>
-<td>Every place you can put an instruction for an agent, how long each one lasts, and which ones are enforced. Includes the equivalents in other tools.</td>
+<td><a href="2-skills.html">Skills</a></td>
+<td>Turning skills on, uploading your own, writing the description, and how a skill loads</td>
 </tr>
 <tr>
-<td><a href="mcp-basics.html">MCP basics</a></td>
-<td>What MCP is, where each tool keeps its config, keeping keys out of files, least privilege, trust, and four examples, two of them shown live</td>
+<td><a href="3-connectors.html">Connectors</a></td>
+<td>Online connectors and desktop extensions, the three from the session, and keeping them safe</td>
 </tr>
 <tr>
-<td><a href="techniques.html">Techniques</a></td>
-<td>The habits the session had no time for: plan mode, effort, rewind, parallel sessions, worktrees, remote control and more, in the desktop app and the terminal</td>
+<td><a href="4-context.html">Context</a></td>
+<td>The context window, what fills it, why a full window works worse, the 40% line, and habits that keep it lean</td>
+</tr>
+<tr>
+<td><a href="5-sharing-your-setup.html">Sharing your setup</a></td>
+<td>Sharing a Project, sharing a folder on GitHub, and what goes in each file</td>
+</tr>
+<tr>
+<td><a href="6-break-it-up.html">Break it up</a></td>
+<td>Progressive disclosure for instruction files, what the session measured, and which other tools do the same</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="demos">Demos</h2>
+<h2 id="demo-files">Demo files</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Demo</th>
-<th>What it shows</th>
+<th>Folder</th>
+<th>What&rsquo;s in it</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/claude-md-split">Splitting an overgrown CLAUDE.md</a></td>
-<td>The same project before and after progressive disclosure, with a skill, and a &ldquo;never&rdquo; made into a deny rule. Measured in Claude Code: over 80% less loaded at launch, with nothing lost.</td>
+<td><a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/skills"><code>demos/skills</code></a></td>
+<td>The Riverbend announcement skill, and <a href="https://github.com/ghill11/beyond-the-prompt/blob/main/demos/skills/riverbend-announcement.zip">its ZIP</a>, ready to upload</td>
 </tr>
 <tr>
-<td><a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/mcp-github">GitHub through MCP</a></td>
-<td>The same question before and after connecting GitHub, with both runs step by step, and how to set it up on a repository of your own</td>
+<td><a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/connectors"><code>demos/connectors</code></a></td>
+<td>Two desktop extensions to double-click, for SQL Server and MongoDB, with the scripts that set up the made-up databases</td>
 </tr>
 <tr>
-<td><a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/mcp-databases">Two databases through MCP</a></td>
-<td>One question answered from SQL Server and MongoDB, behind read-only logins, keys in environment variables, and a view instead of the tables. Made-up data, setup scripts and a sample run included.</td>
+<td><a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/github"><code>demos/github</code></a></td>
+<td>GitHub connected through a file in the project, with a key that can read one repository</td>
 </tr>
 <tr>
-<td><a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/deny-a-secret">Deny a secret</a></td>
-<td>For self-study: a fake <code>.env</code> file, and the one setting that keeps an agent from reading it, however it&rsquo;s asked</td>
+<td><a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/riverbend"><code>demos/riverbend</code></a></td>
+<td>One small project in three stages: no instructions, one big <code>CLAUDE.md</code>, and the same file split up</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="what-you-need">What you need</h2>
-<ul>
-<li><a href="https://code.claude.com/docs">Claude Code</a>, in the desktop app or the terminal, to run the demos. You don&rsquo;t need it to read the handouts.</li>
-<li>Python 3.11 or later, only if you want to run the sample project&rsquo;s code.</li>
-</ul>
-<p>The first time you open a demo folder in Claude Code, it asks whether you trust the folder. Read the folder&rsquo;s <code>.claude/</code> settings first, then say yes.</p>
-<p>To get everything at once, use <strong>Code, Download ZIP</strong> on GitHub, or the download button on <a href="https://ghill11.github.io/beyond-the-prompt/">the session&rsquo;s site</a>.</p>
+<p>Riverbend Coffee, its stores, its sales and its customers are all made up.</p>
+<h2 id="try-it-yourself">Try it yourself</h2>
+<ol>
+<li>Get the Claude desktop app from <a href="https://claude.com/download">claude.com/download</a>, and sign in with your usual account.</li>
+<li>Download this repository: the green <strong>Code</strong> button on GitHub, then <strong>Download ZIP</strong>, or the download button on <a href="https://ghill11.github.io/beyond-the-prompt/">the session&rsquo;s site</a>. Unzip it.</li>
+<li>Follow the handouts in order. Each one says what it needs.</li>
+</ol>
+<p>The first time you open one of the demo folders in the app&rsquo;s Code tab, the app asks whether you trust it. Read what&rsquo;s in the folder&rsquo;s <code>.claude</code> folder first, then say yes.</p>
 <h2 id="next-session">Next session</h2>
-<p>Session 4, <strong>From Agent to Team: Workflows, Harnesses, and Guardrails</strong> (Wednesday, December 9, 2026), builds a small team of AI agents and the rules that keep it in line. It has <a href="https://github.com/ghill11/from-agent-to-team">its own repo</a>, and you don&rsquo;t need this one to follow it.</p></div></main>
+<p>Session 4, <strong>From Agent to Team: Workflows, Harnesses, and Guardrails</strong> (Wednesday, December 9, 2026), starts where this one ends: a team of AI agents, each one a file in a GitHub repository, with rules they can&rsquo;t skip. It has <a href="https://github.com/ghill11/from-agent-to-team">its own repo</a>, and you don&rsquo;t need this one to follow it.</p></div></main>
 <footer class="site"><div>
 Tech Talks @ ArCA, hosted by Arkansas Coding Academy and the University of Central Arkansas College of Business,
 Department of Computer Information Systems &amp; Analytics. Presented by Dr. Jeff Hill.

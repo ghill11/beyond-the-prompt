@@ -2,46 +2,50 @@
 
 Materials for **Beyond the Prompt: Context, Instructions, and Tools**, a one-hour webinar on Tuesday, December 8, 2026. It's session 3 of Tech Talks @ ArCA, a four-part series hosted by Arkansas Coding Academy and the University of Central Arkansas College of Business, Department of Computer Information Systems & Analytics.
 
-Prompting is what you say. Context is everything the model sees. This repo covers the second part:
+Sessions 1 and 2 used Claude in a web browser. This session moves into the **Claude desktop app**, where everything you learned in the browser works exactly the same, and shows what the app adds. It runs on one habit: add one thing, then check how much Claude is holding.
 
-- what fills an agent's context window
-- how to write instructions it reads every session
-- how a setting turns a "never" into a rule the agent can't talk its way around
-- how to load details only when they're needed, including skills
-- how to connect the agent to your tools with MCP, starting with GitHub, and keep that safe: read-only access, keys outside your files, and views instead of tables
+1. **Start with nothing,** and read the context gauge.
+2. **Your instructions:** rules Claude reads in every chat.
+3. **A skill:** know-how Claude loads only when a task needs it.
+4. **Connectors:** GitHub, SQL Server and MongoDB, added by clicking.
+5. **What a full window costs,** and the 40% line.
+6. **Sharing your setup:** from a Project to a folder on GitHub.
+7. **An instruction file,** `CLAUDE.md`, for the app's Code tab.
+8. **Break it up,** so each part loads only when it's needed.
 
-For more on settings that block actions, see [From request to rule](handouts/request-to-rule.md) and the [Deny a secret](demos/deny-a-secret/) demo.
-
-The examples use Claude Code, run in its desktop app. The ideas apply to any agentic tool, and the handouts map them to Codex, Cursor, Antigravity and Copilot.
+You don't need to be a programmer, and you don't need anything installed to read the handouts.
 
 ## Handouts
 
 | Handout | What's in it |
 | --- | --- |
 | [Quick reference](handouts/quick-reference.md) | The whole session on one page. Also [as a PDF](https://ghill11.github.io/beyond-the-prompt/files/quick-reference.pdf) to print. |
-| [Context habits](handouts/context-habits.md) | What fills the context window, why it matters, habits that keep it clean, `@` imports, progressive disclosure, and writing a skill |
-| [From request to rule](handouts/request-to-rule.md) | Every place you can put an instruction for an agent, how long each one lasts, and which ones are enforced. Includes the equivalents in other tools. |
-| [MCP basics](handouts/mcp-basics.md) | What MCP is, where each tool keeps its config, keeping keys out of files, least privilege, trust, and four examples, two of them shown live |
-| [Techniques](handouts/techniques.md) | The habits the session had no time for: plan mode, effort, rewind, parallel sessions, worktrees, remote control and more, in the desktop app and the terminal |
+| [From the browser to the app](handouts/1-from-the-browser-to-the-app.md) | What carries over from the web, where everything is in the app, your instructions, and what the app adds |
+| [Skills](handouts/2-skills.md) | Turning skills on, uploading your own, writing the description, and how a skill loads |
+| [Connectors](handouts/3-connectors.md) | Online connectors and desktop extensions, the three from the session, and keeping them safe |
+| [Context](handouts/4-context.md) | The context window, what fills it, why a full window works worse, the 40% line, and habits that keep it lean |
+| [Sharing your setup](handouts/5-sharing-your-setup.md) | Sharing a Project, sharing a folder on GitHub, and what goes in each file |
+| [Break it up](handouts/6-break-it-up.md) | Progressive disclosure for instruction files, what the session measured, and which other tools do the same |
 
-## Demos
+## Demo files
 
-| Demo | What it shows |
+| Folder | What's in it |
 | --- | --- |
-| [Splitting an overgrown CLAUDE.md](demos/claude-md-split/) | The same project before and after progressive disclosure, with a skill, and a "never" made into a deny rule. Measured in Claude Code: over 80% less loaded at launch, with nothing lost. |
-| [GitHub through MCP](demos/mcp-github/) | The same question before and after connecting GitHub, with both runs step by step, and how to set it up on a repository of your own |
-| [Two databases through MCP](demos/mcp-databases/) | One question answered from SQL Server and MongoDB, behind read-only logins, keys in environment variables, and a view instead of the tables. Made-up data, setup scripts and a sample run included. |
-| [Deny a secret](demos/deny-a-secret/) | For self-study: a fake `.env` file, and the one setting that keeps an agent from reading it, however it's asked |
+| [`demos/skills`](demos/skills/) | The Riverbend announcement skill, and [its ZIP](demos/skills/riverbend-announcement.zip), ready to upload |
+| [`demos/connectors`](demos/connectors/) | Two desktop extensions to double-click, for SQL Server and MongoDB, with the scripts that set up the made-up databases |
+| [`demos/github`](demos/github/) | GitHub connected through a file in the project, with a key that can read one repository |
+| [`demos/riverbend`](demos/riverbend/) | One small project in three stages: no instructions, one big `CLAUDE.md`, and the same file split up |
 
-## What you need
+Riverbend Coffee, its stores, its sales and its customers are all made up.
 
-- [Claude Code](https://code.claude.com/docs), in the desktop app or the terminal, to run the demos. You don't need it to read the handouts.
-- Python 3.11 or later, only if you want to run the sample project's code.
+## Try it yourself
 
-The first time you open a demo folder in Claude Code, it asks whether you trust the folder. Read the folder's `.claude/` settings first, then say yes.
+1. Get the Claude desktop app from [claude.com/download](https://claude.com/download), and sign in with your usual account.
+2. Download this repository: the green **Code** button on GitHub, then **Download ZIP**, or the download button on [the session's site](https://ghill11.github.io/beyond-the-prompt/). Unzip it.
+3. Follow the handouts in order. Each one says what it needs.
 
-To get everything at once, use **Code, Download ZIP** on GitHub, or the download button on [the session's site](https://ghill11.github.io/beyond-the-prompt/).
+The first time you open one of the demo folders in the app's Code tab, the app asks whether you trust it. Read what's in the folder's `.claude` folder first, then say yes.
 
 ## Next session
 
-Session 4, **From Agent to Team: Workflows, Harnesses, and Guardrails** (Wednesday, December 9, 2026), builds a small team of AI agents and the rules that keep it in line. It has [its own repo](https://github.com/ghill11/from-agent-to-team), and you don't need this one to follow it.
+Session 4, **From Agent to Team: Workflows, Harnesses, and Guardrails** (Wednesday, December 9, 2026), starts where this one ends: a team of AI agents, each one a file in a GitHub repository, with rules they can't skip. It has [its own repo](https://github.com/ghill11/from-agent-to-team), and you don't need this one to follow it.

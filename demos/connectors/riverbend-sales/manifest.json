@@ -1,0 +1,41 @@
+{
+  "manifest_version": "0.3",
+  "name": "riverbend-sales",
+  "display_name": "Riverbend sales (SQL Server)",
+  "version": "1.0.0",
+  "description": "Read-only access to Riverbend Coffee's monthly sales in SQL Server, through Microsoft's Data API builder.",
+  "long_description": "A demo connector for Tech Talks @ ArCA, session 3. It starts Microsoft's Data API builder on your computer with a bundled, read-only configuration that exposes one view of monthly sales by store and product, and nothing else. It needs the .NET SDK and Data API builder installed first (dotnet tool install --global Microsoft.DataApiBuilder). Riverbend Coffee and its data are made up.",
+  "author": {
+    "name": "Jeff Hill",
+    "url": "https://github.com/ghill11/beyond-the-prompt"
+  },
+  "homepage": "https://github.com/ghill11/beyond-the-prompt/tree/main/demos/connectors",
+  "license": "MIT",
+  "keywords": ["sql server", "data api builder", "demo", "read-only"],
+  "server": {
+    "type": "node",
+    "entry_point": "server/launch.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/launch.js"],
+      "env": {
+        "RIVERBEND_SQL": "${user_config.connection_string}"
+      }
+    }
+  },
+  "user_config": {
+    "connection_string": {
+      "type": "string",
+      "title": "SQL Server connection string",
+      "description": "For a login that can only read: Server=<server>;Database=riverbend_demo;User Id=riverbend_reader;Password=<password>;Encrypt=True",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "platforms": ["win32", "darwin", "linux"],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}
