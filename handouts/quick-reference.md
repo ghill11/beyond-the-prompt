@@ -7,6 +7,8 @@ Everything you learned in the browser works in the Claude desktop app. The app a
 | What | Where |
 | --- | --- |
 | Instructions for every chat | **Settings**, **Your Claude**, **Instructions** |
+| Memory between chats | **Settings**, **Your Claude**, **Memory** |
+| Letting Claude create files | **Settings**, **Capabilities** |
 | Skills | **Customize**, **Skills** |
 | Online connectors | **Customize**, **Connectors** |
 | Desktop extensions | Double-click a `.mcpb` file |

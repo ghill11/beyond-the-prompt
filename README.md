@@ -2,10 +2,10 @@
 
 Materials for **Beyond the Prompt: Context, Instructions, and Tools**, a one-hour webinar on Tuesday, December 8, 2026. It's session 3 of Tech Talks @ ArCA, a four-part series hosted by Arkansas Coding Academy and the University of Central Arkansas College of Business, Department of Computer Information Systems & Analytics.
 
-Sessions 1 and 2 used Claude in a web browser. This session moves into the **Claude desktop app**, where everything you learned in the browser works exactly the same, and shows what the app adds. It runs on one habit: add one thing, then check how much Claude is holding.
+Sessions 1 and 2 used Claude in a web browser. This session starts there, with the settings that tell Claude about you once (instructions, memory and capabilities), then moves into the **Claude desktop app**, where those settings are already waiting, and shows what the app adds. From there it runs on one habit: add one thing, then check how much Claude is holding.
 
 1. **Start with nothing,** and read the context gauge.
-2. **Your instructions:** rules Claude reads in every chat.
+2. **Your instructions:** they work in every chat. Do they reach the app's Code tab?
 3. **A skill:** know-how Claude loads only when a task needs it.
 4. **Connectors:** GitHub, SQL Server and MongoDB, added by clicking.
 5. **What a full window costs,** and the 40% line.

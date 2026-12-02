@@ -18,6 +18,18 @@ Download it from [claude.com/download](https://claude.com/download), for Windows
 
 Change something in one place and it changes everywhere you sign in. Anthropic is redesigning the app's layout, so a few of these names and places may differ in your version. Older layouts put instructions under **Settings**, **Account**, "Instructions for Claude."
 
+## Three settings worth knowing
+
+These live in **Settings**, on the web and in the app alike. Set them once, and they apply everywhere you sign in.
+
+| Setting | Where | What it does | Good for |
+| --- | --- | --- | --- |
+| **Instructions** | **Settings**, **Your Claude** | Rules Claude reads at the start of every chat | Who you are, how you like answers, what to avoid: anything you'd otherwise repeat |
+| **Memory** | **Settings**, **Your Claude** | Claude keeps what it learns about you from your chats, and uses it in later ones | Continuity between chats. You can see what it remembers, edit it, or switch "Generate memory from chats" off. |
+| **Capabilities** | **Settings**, **Capabilities** | What Claude may do, such as run code and create files | Getting documents, spreadsheets and slides back as files. Skills need "Code execution and file creation" on. |
+
+Memory is on by default for individual plans. On Team and Enterprise plans, the organization's owners decide.
+
 ## Your instructions: rules for every chat
 
 You probably repeat some things in every chat: who you are, how you like answers, what to avoid. Write them once, in **Settings**, **Your Claude**, **Instructions**, and Claude reads them at the start of every chat.
