@@ -6,7 +6,7 @@ Today's session added one thing at a time and checked the window after each. Thi
 
 ## Where to see it
 
-In the Claude desktop app, open the **Code** tab and start a session. The session's details panel has a **Context** card: its header shows how full the window is, as a percentage, and opening it shows the usage by category. Typing `/context` in the message box prints the same breakdown.
+In the Claude desktop app, open the **Code** tab, start a session and send a first message, even just "hi": the numbers appear once Claude answers. The session's details panel has a **Context** card: its header shows how full the window is, as a percentage, and opening it shows the usage by category. Typing `/context` in the message box prints the same breakdown.
 
 The Chat tab doesn't show this, but the same idea applies there: everything in the conversation, plus your instructions and connectors, takes up room.
 

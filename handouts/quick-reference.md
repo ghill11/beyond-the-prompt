@@ -12,7 +12,7 @@ Everything you learned in the browser works in the Claude desktop app. The app a
 | Skills | **Customize**, **Skills** |
 | Online connectors | **Customize**, **Connectors** |
 | Connectors on your computer | **Settings**, **Desktop app**, **Extensions**: drag the file in |
-| The gauge | **Code** tab: a session's **Context** card, or `/context` |
+| The gauge | **Code** tab: say hi, then open the **Context** card |
 
 Anthropic is redesigning the app, so a few names may differ in your version.
 

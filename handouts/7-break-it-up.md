@@ -4,7 +4,7 @@ An instruction file loads into every session, all of it, whatever the task. As a
 
 ## What the session measured
 
-The same Riverbend project, in a new Code tab session each time, before typing anything:
+The same Riverbend project, in a new Code tab session each time:
 
 | Folder | Instructions | Tokens at the start |
 | --- | --- | --- |
