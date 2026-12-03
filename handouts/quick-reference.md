@@ -26,6 +26,10 @@ Anthropic is redesigning the app, so a few names may differ in your version.
 | `CLAUDE.md` | Every line, every Code tab session |
 | A split `CLAUDE.md` | A short index; the rest when needed |
 
+## Make it repeatable
+
+Like a result? Ask Claude for a generator: a small program that makes it, the same way every time. Then change the program, not the result, and check the diff: one change asked for, one change made.
+
 ## Skills
 
 A folder with a `SKILL.md`: a name, a description that says what it does and when to use it ("Use when..."), then the steps. Upload it as a ZIP. Skills are an open standard: other AI tools read them too.

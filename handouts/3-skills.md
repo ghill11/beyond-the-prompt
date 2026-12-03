@@ -42,7 +42,7 @@ To upload a skill, put its folder in a ZIP file. On Windows 11, right-click the 
 2. **When a task matches:** the rest of `SKILL.md`.
 3. **When the instructions point to them:** any other files in the folder.
 
-This is **progressive disclosure**: Claude holds a short index and brings in the rest when it's needed. [Break it up](6-break-it-up.md) uses the same idea for instruction files.
+This is **progressive disclosure**: Claude holds a short index and brings in the rest when it's needed. [Break it up](7-break-it-up.md) uses the same idea for instruction files.
 
 ## Write the description like a trigger
 
@@ -60,7 +60,7 @@ If you paste the same long prompt again and again, that's a skill waiting to hap
 ## Skills go further than chat
 
 - **In the Code tab,** your skills come along: a Code tab session loads the skills you've turned on.
-- **In a project folder,** a skill can live in `.claude/skills/`, so everyone who uses the folder gets it. [Sharing your setup](5-sharing-your-setup.md) covers that.
+- **In a project folder,** a skill can live in `.claude/skills/`, so everyone who uses the folder gets it. [Sharing your setup](6-sharing-your-setup.md) covers that.
 - **In other tools:** skills are an open standard, and OpenAI's Codex, Cursor, GitHub Copilot and others read the same `SKILL.md` folders.
 
 A skill is still a request: Claude can skip a step. For steps that must always happen, session 4 shows rules the tool enforces.

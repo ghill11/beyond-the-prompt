@@ -48,12 +48,12 @@ Instructions are requests, not guarantees. Claude weighs them, and usually follo
 ## What the app adds
 
 - **The Code tab.** Here Claude works in a folder you choose: it can read the files there, change them, and run programs, asking you first. You don't need to be a programmer to use it, and tomorrow's session runs a whole team of AI agents in it.
-- **The context gauge.** A Code tab session shows how full Claude's working memory is, and what's filling it. [Context](4-context.md) explains it.
-- **Connectors on your computer.** Besides the online connectors you know from the web, the app can run connectors on your own computer, called **desktop extensions**, which can reach things the web can't. [Connectors](3-connectors.md) covers both.
+- **The context gauge.** A Code tab session shows how full Claude's working memory is, and what's filling it. [Context](5-context.md) explains it.
+- **Connectors on your computer.** Besides the online connectors you know from the web, the app can run connectors on your own computer, called **desktop extensions**, which can reach things the web can't. [Connectors](4-connectors.md) covers both.
 
 ## One thing doesn't carry over
 
-The Code tab doesn't read the instructions from your settings. Add a rule there and every chat follows it, but the Code tab's gauge doesn't move. The Code tab reads its own instructions, from a file in the project folder, called `CLAUDE.md`. That file is the second half of the session: see [Sharing your setup](5-sharing-your-setup.md) and [Break it up](6-break-it-up.md).
+The Code tab doesn't read the instructions from your settings. Add a rule there and every chat follows it, but the Code tab's gauge doesn't move. The Code tab reads its own instructions, from a file in the project folder, called `CLAUDE.md`. That file is the second half of the session: see [Sharing your setup](6-sharing-your-setup.md) and [Break it up](7-break-it-up.md).
 
 ## Which plan you need
 

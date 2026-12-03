@@ -61,7 +61,7 @@ To see or change the setting, type `/autocompact` in a Code tab session. `auto` 
 | Check the gauge | Glance at the Context card at the start, and again when answers start to slip. |
 | Turn off what you don't use | Disconnect connectors and turn off skills you don't need. Their descriptions load every time. |
 | Summarize on purpose | At a milestone, type `/compact`, and say what to keep: `/compact keep the decisions and the open questions`. |
-| Keep instruction files short | Every line loads every time. [Break it up](6-break-it-up.md) shows how. |
+| Keep instruction files short | Every line loads every time. [Break it up](7-break-it-up.md) shows how. |
 
 ---
 

@@ -8,7 +8,7 @@ The same small project three times: a weekly sales report for Riverbend Coffee, 
 | `2-one-file` | One `CLAUDE.md`, 230 lines | The kind of instruction file that grows over a year. Every line loads into every session, whatever the task. |
 | `3-split` | A 21-line `CLAUDE.md`, two rule files and a skill | The same instructions, nothing lost, split so each part loads only when it's needed |
 
-In the session, each folder was opened in the Claude desktop app's Code tab, in a new session, and the context view was read before typing anything. See [Context](../../handouts/4-context.md) for how to open it.
+In the session, each folder was opened in the Claude desktop app's Code tab, in a new session, and the context view was read before typing anything. See [Context](../../handouts/5-context.md) for how to open it.
 
 ## Try it
 

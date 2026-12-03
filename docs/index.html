@@ -81,7 +81,7 @@ footer.site a { color: var(--purple); }
 <span class="sep" aria-hidden="true"></span>
 <img class="arca" src="assets/arca-black.png" alt="Arkansas Coding Academy">
 <span class="series">Tech Talks @ ArCA</span></div>
-<nav class="pages" aria-label="Pages"><a href="index.html" aria-current="page">Home</a><a href="1-from-the-browser-to-the-app.html">From the browser to the app</a><a href="2-skills.html">Skills: know-how Claude loads when it needs it</a><a href="3-connectors.html">Connectors: Claude meets your data</a><a href="4-context.html">Context: what Claude is holding</a><a href="5-sharing-your-setup.html">Sharing your setup: from a Project to a folder</a><a href="6-break-it-up.html">Break it up: load each part when it&#x27;s needed</a><a href="quick-reference.html">Quick reference</a></nav></header>
+<nav class="pages" aria-label="Pages"><a href="index.html" aria-current="page">Home</a><a href="1-from-the-browser-to-the-app.html">From the browser to the app</a><a href="2-from-a-prompt-to-a-generator.html">From a prompt to a generator</a><a href="3-skills.html">Skills: know-how Claude loads when it needs it</a><a href="4-connectors.html">Connectors: Claude meets your data</a><a href="5-context.html">Context: what Claude is holding</a><a href="6-sharing-your-setup.html">Sharing your setup: from a Project to a folder</a><a href="7-break-it-up.html">Break it up: load each part when it&#x27;s needed</a><a href="quick-reference.html">Quick reference</a></nav></header>
 <main id="main"><div class="hero">
 <div class="eyebrow">Tech Talks @ ArCA &middot; Session 3 of 4</div>
 <h1>Beyond the Prompt</h1><p class="sub">Context, Instructions, and Tools</p>
@@ -96,6 +96,7 @@ footer.site a { color: var(--purple); }
 <ol>
 <li><strong>Start with nothing,</strong> and read the context gauge.</li>
 <li><strong>Your instructions:</strong> they work in every chat. Do they reach the app&rsquo;s Code tab?</li>
+<li><strong>Make it repeatable:</strong> have Claude write a small program that makes the result, then change the program and check the diff.</li>
 <li><strong>A skill:</strong> know-how Claude loads only when a task needs it.</li>
 <li><strong>Connectors:</strong> GitHub, SQL Server and MongoDB, added by clicking.</li>
 <li><strong>What a full window costs,</strong> and the 40% line.</li>
@@ -122,23 +123,27 @@ footer.site a { color: var(--purple); }
 <td>What carries over from the web, where everything is in the app, your instructions, and what the app adds</td>
 </tr>
 <tr>
-<td><a href="2-skills.html">Skills</a></td>
+<td><a href="2-from-a-prompt-to-a-generator.html">From a prompt to a generator</a></td>
+<td>Making a model&rsquo;s output repeatable: have it write a small program that makes the result, then change the program and check the diff</td>
+</tr>
+<tr>
+<td><a href="3-skills.html">Skills</a></td>
 <td>Turning skills on, uploading your own, writing the description, and how a skill loads</td>
 </tr>
 <tr>
-<td><a href="3-connectors.html">Connectors</a></td>
+<td><a href="4-connectors.html">Connectors</a></td>
 <td>Online connectors and desktop extensions, the three from the session, and keeping them safe</td>
 </tr>
 <tr>
-<td><a href="4-context.html">Context</a></td>
+<td><a href="5-context.html">Context</a></td>
 <td>The context window, what fills it, why a full window works worse, the 40% line, and habits that keep it lean</td>
 </tr>
 <tr>
-<td><a href="5-sharing-your-setup.html">Sharing your setup</a></td>
+<td><a href="6-sharing-your-setup.html">Sharing your setup</a></td>
 <td>Sharing a Project, sharing a folder on GitHub, and what goes in each file</td>
 </tr>
 <tr>
-<td><a href="6-break-it-up.html">Break it up</a></td>
+<td><a href="7-break-it-up.html">Break it up</a></td>
 <td>Progressive disclosure for instruction files, what the session measured, and which other tools do the same</td>
 </tr>
 </tbody>
@@ -152,6 +157,10 @@ footer.site a { color: var(--purple); }
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/generator"><code>demos/generator</code></a></td>
+<td>A Riverbend menu card and the small program that makes it, the same way every time</td>
+</tr>
 <tr>
 <td><a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/skills"><code>demos/skills</code></a></td>
 <td>The Riverbend announcement skill, and <a href="https://github.com/ghill11/beyond-the-prompt/blob/main/demos/skills/riverbend-announcement.zip">its ZIP</a>, ready to upload</td>

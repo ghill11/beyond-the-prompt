@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skills: know-how Claude loads when it needs it · Beyond the Prompt</title>
+<title>From a prompt to a generator · Beyond the Prompt</title>
 <meta name="description" content="Materials for Beyond the Prompt: Context, Instructions, and Tools, a Tech Talks @ ArCA session.">
 <link rel="icon" href="assets/qr.png">
 <style>@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Oswald:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:wght@600;700&display=swap');
@@ -81,57 +81,39 @@ footer.site a { color: var(--purple); }
 <span class="sep" aria-hidden="true"></span>
 <img class="arca" src="assets/arca-black.png" alt="Arkansas Coding Academy">
 <span class="series">Tech Talks @ ArCA</span></div>
-<nav class="pages" aria-label="Pages"><a href="index.html">Home</a><a href="1-from-the-browser-to-the-app.html">From the browser to the app</a><a href="2-skills.html" aria-current="page">Skills: know-how Claude loads when it needs it</a><a href="3-connectors.html">Connectors: Claude meets your data</a><a href="4-context.html">Context: what Claude is holding</a><a href="5-sharing-your-setup.html">Sharing your setup: from a Project to a folder</a><a href="6-break-it-up.html">Break it up: load each part when it&#x27;s needed</a><a href="quick-reference.html">Quick reference</a></nav></header>
-<main id="main"><div class="content"><h1 id="skills-know-how-claude-loads-when-it-needs-it">Skills: know-how Claude loads when it needs it</h1>
-<p>Some instructions matter only for one kind of task: how your team writes a customer notice, how a report is laid out, the checklist for a monthly close. Put them in your instructions and they take up room in every chat, even when you&rsquo;re asking about lunch. Paste them in each time and you&rsquo;ll forget a step.</p>
-<p>A <strong>skill</strong> is a small package of instructions for one task. Claude keeps only its name and a one-line description in mind. When a task matches the description, it opens the skill and follows it.</p>
-<h2 id="turn-one-on">Turn one on</h2>
-<p>In the Claude desktop app (or on the web), open <strong>Customize</strong>, then <strong>Skills</strong>.</p>
-<ul>
-<li><strong>Anthropic&rsquo;s skills</strong> create and edit Word documents, Excel spreadsheets, PowerPoint decks and PDFs. Turn one on with its switch.</li>
-<li><strong>Your own:</strong> choose <strong>+</strong>, <strong>Create skill</strong>, <strong>Upload a skill</strong>, and pick a ZIP file (below).</li>
-</ul>
-<p>Skills need code execution, so check that it&rsquo;s on in <strong>Settings</strong>, <strong>Capabilities</strong> (&ldquo;Code execution and file creation,&rdquo; or &ldquo;Create and edit files&rdquo; in newer layouts). On Team and Enterprise plans, an owner may need to allow skills first.</p>
-<h2 id="the-skill-from-the-session">The skill from the session</h2>
-<p><a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/skills/riverbend-announcement"><code>demos/skills/riverbend-announcement</code></a> writes customer announcements for Riverbend Coffee, a fictional coffee chain, in a fixed house style. Download <a href="https://github.com/ghill11/beyond-the-prompt/blob/main/demos/skills/riverbend-announcement.zip"><code>riverbend-announcement.zip</code></a>, upload it, and ask:</p>
-<blockquote>
-<p>Write a short announcement that the Riverside store&rsquo;s espresso machine is fixed and espresso drinks are back.</p>
-</blockquote>
-<p>You&rsquo;ll see Claude use the skill, and the announcement will end with the house sign-off: &ldquo;See you at the counter. The Riverbend crew.&rdquo; Ask the same thing with the skill turned off, and you get a generic announcement.</p>
-<h2 id="whats-inside">What&rsquo;s inside</h2>
-<p>A skill is a folder with one text file in it, <code>SKILL.md</code>. The top of the file is the part Claude always sees:</p>
-<pre><code class="language-markdown">---
-name: riverbend-announcement
-description: Writes Riverbend Coffee customer announcements in the house style. Use when asked to write or draft an announcement, notice or update for Riverbend customers.
----
-</code></pre>
-<p>Below that come the instructions, in plain words: the shape of an announcement, the voice, the sign-off. A skill can also hold other files, such as a template or a script, which Claude opens only when the instructions point to them.</p>
-<p>To upload a skill, put its folder in a ZIP file. On Windows 11, right-click the folder and choose <strong>Compress to</strong>, <strong>ZIP File</strong> (on Windows 10, <strong>Send to</strong>, <strong>Compressed (zipped) folder</strong>). On a Mac, right-click it and choose <strong>Compress</strong>. The folder&rsquo;s name must match the skill&rsquo;s <code>name</code>.</p>
-<h2 id="it-loads-in-three-steps">It loads in three steps</h2>
+<nav class="pages" aria-label="Pages"><a href="index.html">Home</a><a href="1-from-the-browser-to-the-app.html">From the browser to the app</a><a href="2-from-a-prompt-to-a-generator.html" aria-current="page">From a prompt to a generator</a><a href="3-skills.html">Skills: know-how Claude loads when it needs it</a><a href="4-connectors.html">Connectors: Claude meets your data</a><a href="5-context.html">Context: what Claude is holding</a><a href="6-sharing-your-setup.html">Sharing your setup: from a Project to a folder</a><a href="7-break-it-up.html">Break it up: load each part when it&#x27;s needed</a><a href="quick-reference.html">Quick reference</a></nav></header>
+<main id="main"><div class="content"><h1 id="from-a-prompt-to-a-generator">From a prompt to a generator</h1>
+<p>Ask an AI model to make something, and you get a slightly different result every time. That&rsquo;s fine while you&rsquo;re exploring. It stops being fine once you like what you have and want to change one small thing: a price, a date, a heading. Ask the model to edit the result, and every edit is a fresh roll of the dice. It may also reword a sentence, reorder a list or change a color. Adding &ldquo;don&rsquo;t change anything else&rdquo; helps, but it&rsquo;s a request: the model weighs it, and usually follows it.</p>
+<p>The fix is to stop asking the model for the result, and ask it once for a <strong>generator</strong>: a small program that makes the result. Then you change the generator, never the result, and run it again.</p>
+<h2 id="how-it-works">How it works</h2>
 <ol>
-<li><strong>Always:</strong> only the name and description. That&rsquo;s why a skill barely moves the context gauge.</li>
-<li><strong>When a task matches:</strong> the rest of <code>SKILL.md</code>.</li>
-<li><strong>When the instructions point to them:</strong> any other files in the folder.</li>
+<li><strong>Iterate in chat until you like the result.</strong> A report, a flyer, a menu, a slide deck, a spreadsheet: ask, look, adjust, as you would anyway.</li>
+<li><strong>Ask for a generator.</strong> For example: &ldquo;I like this. Write a Python program that produces exactly this, with the content in plain lists at the top. From now on, change the program, not the output.&rdquo;</li>
+<li><strong>Check it.</strong> Run it twice. The output should be identical, down to the last character.</li>
+<li><strong>From then on, ask for changes to the generator,</strong> and have Claude run it again.</li>
+<li><strong>Read the diff before you keep a change.</strong> A <strong>diff</strong> shows exactly which lines changed, and nothing else. If you asked for one price, you should see one line.</li>
 </ol>
-<p>This is <strong>progressive disclosure</strong>: Claude holds a short index and brings in the rest when it&rsquo;s needed. <a href="6-break-it-up.html">Break it up</a> uses the same idea for instruction files.</p>
-<h2 id="write-the-description-like-a-trigger">Write the description like a trigger</h2>
-<p>Claude decides whether to use a skill from its description alone, so the description has to say what the skill does and when to use it. A good pattern: one sentence on what it does, then &ldquo;Use when...&rdquo;</p>
+<p>The model still does the creative work, once. After that, the program does the same thing every time, so nothing changes unless you change it.</p>
+<h2 id="what-the-session-showed">What the session showed</h2>
+<p>The Riverbend Coffee menu card in <a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/generator"><code>demos/generator</code></a> comes with its generator, <code>make_menu.py</code>. The menu&rsquo;s content sits in plain lists at the top of the program: drinks, food, prices, hours. In a Code tab session in that folder, one request:</p>
+<blockquote>
+<p>Raise the latte to $4.95, then rebuild the menu.</p>
+</blockquote>
+<p>The app&rsquo;s diff view then showed two changes: one line in <code>make_menu.py</code>, and one line in <code>menu.html</code>, the latte&rsquo;s price. Every other word, color and space stayed exactly as it was. Checking that took one glance.</p>
+<h2 id="seeing-the-diff-in-the-app">Seeing the diff in the app</h2>
+<p>In the Claude desktop app&rsquo;s <strong>Code</strong> tab, Claude&rsquo;s changes to files show up in the session&rsquo;s diff view: each changed file, with removed lines in red and added lines in green. You don&rsquo;t need to read code to use it. Count the changed lines, and check they&rsquo;re the ones you asked for.</p>
+<p>The Code tab is what makes this work: Claude writes the generator into a folder on your computer and runs it there. In the browser, Claude can write the program, but you&rsquo;d have to save and run it yourself.</p>
+<h2 id="where-this-is-worth-it">Where this is worth it</h2>
 <ul>
-<li>Weak: &ldquo;Announcement helper.&rdquo;</li>
-<li>Better: &ldquo;Writes Riverbend Coffee customer announcements in the house style. Use when asked to write or draft an announcement, notice or update for Riverbend customers.&rdquo;</li>
+<li><strong>Anything you update again and again:</strong> a weekly report, a price list, a class schedule, a roster.</li>
+<li><strong>Anything with a fixed look:</strong> a branded flyer, a certificate, a slide template.</li>
+<li><strong>Anything others check:</strong> a diff is easy to review, and a saved generator shows how the result was made.</li>
 </ul>
-<p>The name can be up to 64 characters and the description up to 200.</p>
-<h2 id="from-a-prompt-you-keep-pasting-to-a-skill">From a prompt you keep pasting to a skill</h2>
-<p>If you paste the same long prompt again and again, that&rsquo;s a skill waiting to happen. The easiest way to make one is to ask Claude: &ldquo;Turn this prompt into a skill, as a ZIP I can upload, with a name and a description that says when to use it.&rdquo; Read what it wrote, then upload it.</p>
-<h2 id="skills-go-further-than-chat">Skills go further than chat</h2>
-<ul>
-<li><strong>In the Code tab,</strong> your skills come along: a Code tab session loads the skills you&rsquo;ve turned on.</li>
-<li><strong>In a project folder,</strong> a skill can live in <code>.claude/skills/</code>, so everyone who uses the folder gets it. <a href="5-sharing-your-setup.html">Sharing your setup</a> covers that.</li>
-<li><strong>In other tools:</strong> skills are an open standard, and OpenAI&rsquo;s Codex, Cursor, GitHub Copilot and others read the same <code>SKILL.md</code> folders.</li>
-</ul>
-<p>A skill is still a request: Claude can skip a step. For steps that must always happen, session 4 shows rules the tool enforces.</p>
-<hr>
-<p>Checked December 2026 against Anthropic&rsquo;s help center: <a href="https://support.claude.com/en/articles/12512180">Use skills in Claude</a> and <a href="https://support.claude.com/en/articles/12512198">How to create custom skills</a>.</p></div></main>
+<p>It&rsquo;s less worth it for one-off writing, where you&rsquo;d rather have the model&rsquo;s fresh take every time.</p>
+<h2 id="keep-the-generator-with-what-it-makes">Keep the generator with what it makes</h2>
+<p>Save the generator in the project folder next to its output, and better still in a GitHub repository (<a href="6-sharing-your-setup.html">Sharing your setup</a>). Every version is then kept, and you can see what changed between any two.</p>
+<p>The slides for this session are made the same way: a Python generator builds the PowerPoint deck. Changing one slide can&rsquo;t disturb the others, and the diff proves it.</p>
+<p>Session 4 takes the idea further. &ldquo;Prompting manages the odds; engineering makes the important parts certain.&rdquo; A generator is the first step: the model&rsquo;s output still varies, but what you keep doesn&rsquo;t.</p></div></main>
 <footer class="site"><div>
 Tech Talks @ ArCA, hosted by Arkansas Coding Academy and the University of Central Arkansas College of Business,
 Department of Computer Information Systems &amp; Analytics. Presented by Dr. Jeff Hill.

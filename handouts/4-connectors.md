@@ -50,7 +50,7 @@ Claude read the sales from SQL Server and the reviews from MongoDB, and answered
 
 ## What a connector costs
 
-Each connector brings a list of its tools, with a description of each, and that list loads at the start of every conversation, whether you use the connector or not. In the session, the connectors made the biggest jump on the context gauge. The fix is simple: turn off the connectors you aren't using. [Context](4-context.md) has more.
+Each connector brings a list of its tools, with a description of each, and that list loads at the start of every conversation, whether you use the connector or not. In the session, the connectors made the biggest jump on the context gauge. The fix is simple: turn off the connectors you aren't using. [Context](5-context.md) has more.
 
 ## A request, and a rule
 

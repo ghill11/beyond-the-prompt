@@ -29,7 +29,7 @@ What a folder in GitHub adds:
 - **Any plan.** A GitHub repository, public or private, costs nothing, and teammates can use whichever Claude plan they have.
 - **History.** Every change is saved with who made it, when, and why. You can see what the setup looked like last month, and undo a change that made things worse.
 - **Review.** A teammate can propose a change, and someone else approves it before it takes effect, just as with code.
-- **Other tools.** The same files work in several AI tools. Skills are an open standard (see [Break it up](6-break-it-up.md)).
+- **Other tools.** The same files work in several AI tools. Skills are an open standard (see [Break it up](7-break-it-up.md)).
 
 ## What the session showed
 
