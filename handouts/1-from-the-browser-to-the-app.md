@@ -51,6 +51,8 @@ Instructions are requests, not guarantees. Claude weighs them, and usually follo
 - **The context gauge.** A Code tab session shows how full Claude's working memory is, and what's filling it. [Context](5-context.md) explains it.
 - **Connectors on your computer.** Besides the online connectors you know from the web, the app can run connectors on your own computer, called **desktop extensions**, which can reach things the web can't. [Connectors](4-connectors.md) covers both.
 
+**Your files, two ways.** In Chat, Claude can't reach the files on your computer by itself: you upload them, or add a desktop extension that gives it the folders you choose. In the Code tab, working with the files in your folder is built in, with no connector needed. That's why the Code tab's gauge shows tools before you've added anything: some of them are the ones that read and write your files.
+
 ## One thing doesn't carry over
 
 The Code tab doesn't read the instructions from your settings. Add a rule there and every chat follows it, but the Code tab's gauge doesn't move. The Code tab reads its own instructions, from a file in the project folder, called `CLAUDE.md`. That file is the second half of the session: see [Sharing your setup](6-sharing-your-setup.md) and [Break it up](7-break-it-up.md).
