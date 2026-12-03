@@ -11,7 +11,7 @@ Everything you learned in the browser works in the Claude desktop app. The app a
 | Letting Claude create files | **Settings**, **Capabilities** |
 | Skills | **Customize**, **Skills** |
 | Online connectors | **Customize**, **Connectors** |
-| Desktop extensions | Double-click a `.mcpb` file |
+| Desktop extensions | **Settings**, **Extensions**, **Install Extension...** |
 | The gauge | **Code** tab: a session's **Context** card, or `/context` |
 
 Anthropic is redesigning the app, so a few names may differ in your version.

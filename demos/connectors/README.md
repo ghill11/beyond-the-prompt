@@ -1,6 +1,6 @@
 # Demo: two databases, connected by clicking
 
-Two desktop extensions for the Claude desktop app, each a `.mcpb` file you install with a double-click. They connect Claude to two databases of made-up data for Riverbend Coffee, a fictional coffee chain:
+Two desktop extensions for the Claude desktop app, each a `.mcpb` file you install from the app's settings. They connect Claude to two databases of made-up data for Riverbend Coffee, a fictional coffee chain:
 
 | File | Connects to | What Claude can see |
 | --- | --- | --- |
@@ -31,11 +31,11 @@ You need your own SQL Server and MongoDB servers to point at, set up as below. N
 1. **Install the software each one needs:**
    - For SQL Server: the [.NET SDK](https://dotnet.microsoft.com/download), then Microsoft's Data API builder, from a terminal: `dotnet tool install --global Microsoft.DataApiBuilder`
    - For MongoDB: [Node.js](https://nodejs.org/), version 22 or later
-2. **Double-click `riverbend-sales.mcpb`.** The Claude desktop app opens it and shows a form. Paste your SQL Server connection string (below) and choose **Install**.
-3. **Double-click `riverbend-reviews.mcpb`,** and do the same with your MongoDB connection string.
+2. **Install `riverbend-sales.mcpb`.** In the Claude desktop app, open **Settings**, **Extensions** (in newer layouts, **Settings**, **Desktop app**, then **Manage** beside **Extensions**), then **Advanced settings**, **Install Extension...**, and pick the file. A form asks for the connection string: paste your SQL Server one (below) and choose **Install**. On Windows, double-clicking the file may not open the app, so use this page.
+3. **Install `riverbend-reviews.mcpb`** the same way, with your MongoDB connection string.
 4. **Ask the question above** in a new chat.
 
-To change a connection string later, or to turn an extension off, open **Settings**, then **Extensions** (in newer layouts, **Settings**, **Desktop app**, **Manage**).
+To change a connection string later, or to turn an extension off, open the same **Extensions** page.
 
 ## Set up the databases
 

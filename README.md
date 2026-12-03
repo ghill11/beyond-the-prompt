@@ -35,7 +35,7 @@ You don't need to be a programmer, and you don't need anything installed to read
 | --- | --- |
 | [`demos/generator`](demos/generator/) | A Riverbend menu card and the small program that makes it, the same way every time |
 | [`demos/skills`](demos/skills/) | The Riverbend announcement skill, and [its ZIP](demos/skills/riverbend-announcement.zip), ready to upload |
-| [`demos/connectors`](demos/connectors/) | Two desktop extensions to double-click, for SQL Server and MongoDB, with the scripts that set up the made-up databases |
+| [`demos/connectors`](demos/connectors/) | Two desktop extensions to install in the app, for SQL Server and MongoDB, with the scripts that set up the made-up databases |
 | [`demos/github`](demos/github/) | GitHub connected through a file in the project, with a key that can read one repository |
 | [`demos/riverbend`](demos/riverbend/) | One small project in three stages: no instructions, one big `CLAUDE.md`, and the same file split up |
 

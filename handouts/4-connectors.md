@@ -9,16 +9,18 @@ Connectors use **MCP**, the Model Context Protocol, which Anthropic describes as
 | | Online connectors | Desktop extensions |
 | --- | --- | --- |
 | Where it runs | On the web, run by the service | On your own computer |
-| How you add it | **Customize**, **Connectors**: pick one from the directory, or add a custom one with its web address | Double-click a `.mcpb` file, or drag it onto the app's window |
+| How you add it | **Customize**, **Connectors**: pick one from the directory, or add a custom one with its web address | **Settings**, **Extensions**, **Advanced settings**, **Install Extension...**, then pick the `.mcpb` file |
 | How it signs in | You sign in to the service (GitHub, Google, Microsoft and so on) | A form asks for what it needs, such as a connection string, and keeps it in Windows' Credential Manager |
 | Where it works | Claude on the web and in the apps, and Code tab sessions | The desktop app |
 | Good for | Online services | Things the web can't reach: files on your computer, a database at work |
+
+In newer layouts, the extensions page is **Settings**, **Desktop app**, then **Manage** beside **Extensions**. On Windows, double-clicking a `.mcpb` file may not open the app, so install from that page.
 
 **Plans:** custom connectors work on every plan; Free allows one. On Team and Enterprise plans, an owner adds them for everyone.
 
 ## The three in the session
 
-The SQL Server extension was installed live: a double-click and one form. GitHub and MongoDB were set up before the session, because each needs a sign-in or a password, and switched on with one click each. Here's how to set up all three.
+The SQL Server extension was installed live: pick the file, fill in one form. GitHub and MongoDB were set up before the session, because each needs a sign-in or a password, and switched on with one click each. Here's how to set up all three.
 
 ### GitHub, an online connector
 

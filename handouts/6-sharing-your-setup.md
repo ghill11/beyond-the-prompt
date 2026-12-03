@@ -33,7 +33,7 @@ What a folder in GitHub adds:
 
 ## What the session showed
 
-`riverbend-reports` is a private GitHub repository for the fictional coffee chain. Its setup is all files: a short `CLAUDE.md`, two rule files, a skill, settings, and an `.mcp.json` that connects GitHub. Asked for the history of its setup files, Claude listed every change with its date and description:
+`riverbend-reports` is a private GitHub repository for the fictional coffee chain. Its setup is all files: a short `CLAUDE.md`, two rule files, a skill, settings, and an `.mcp.json` that connects GitHub and the two databases. Asked for the history of its setup files, Claude listed every change with its date and description:
 
 ```
 7f368bf Deny edits to data/sales.csv in settings
