@@ -11,7 +11,7 @@ Everything you learned in the browser works in the Claude desktop app. The app a
 | Letting Claude create files | **Settings**, **Capabilities** |
 | Skills | **Customize**, **Skills** |
 | Online connectors | **Customize**, **Connectors** |
-| Desktop extensions | **Settings**, **Extensions**, **Install Extension...** |
+| Connectors on your computer | **Settings**, **Desktop app**, **Extensions**: drag the file in |
 | The gauge | **Code** tab: a session's **Context** card, or `/context` |
 
 Anthropic is redesigning the app, so a few names may differ in your version.
@@ -22,7 +22,7 @@ Anthropic is redesigning the app, so a few names may differ in your version.
 | --- | --- |
 | Instructions | Into every chat. Not into the Code tab. |
 | A skill | Its name and description; the rest when needed |
-| A connector | Every tool's description, every time |
+| A connector | Its tools' names; descriptions when needed |
 | `CLAUDE.md` | Every line, every Code tab session |
 | A split `CLAUDE.md` | A short index; the rest when needed |
 
@@ -56,4 +56,4 @@ Answers grow less reliable as the window fills (context rot), and long chats cos
 
 1. Open the Code tab and read your own gauge.
 2. Turn a prompt you keep pasting into a skill.
-3. Turn off a connector you don't use, and check the gauge again.
+3. Find what your connectors bring: the gauge's **MCP tools (deferred)** row.

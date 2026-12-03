@@ -23,7 +23,7 @@
         "create-record": false,
         "read-records": true,
         "update-record": false,
-        "delete-record": false,
+        "delete-record": true,
         "execute-entity": false,
         "aggregate-records": true
       },

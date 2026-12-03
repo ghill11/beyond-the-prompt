@@ -4,10 +4,10 @@ Two desktop extensions for the Claude desktop app, each a `.mcpb` file you insta
 
 | File | Connects to | What Claude can see |
 | --- | --- | --- |
-| [`riverbend-sales.mcpb`](riverbend-sales.mcpb) | SQL Server | One view: units and revenue by store, product and month, September to November 2026. Read-only. |
+| [`riverbend-sales.mcpb`](riverbend-sales.mcpb) | SQL Server | One view: units and revenue by store, product and month, September to November 2026. It also offers one tool that deletes, so there's something to block; the database refuses deletes either way. |
 | [`riverbend-reviews.mcpb`](riverbend-reviews.mcpb) | MongoDB | 66 customer reviews. Read-only, with the tools that connect elsewhere, export data or send searches to MongoDB's own service switched off. |
 
-The session's question needed both:
+In the session, SQL Server was installed live, and MongoDB came with a project's folder ([Connectors](../../handouts/4-connectors.md) explains both). With both extensions installed, one question can use them together:
 
 > Which Riverbend store's sales dropped the most in November, and what are its customers complaining about?
 
@@ -26,13 +26,13 @@ What makes it safe is what Claude **can't** do, and none of it depends on the mo
 
 ## Install them
 
-You need your own SQL Server and MongoDB servers to point at, set up as below. Never use a server that holds real data.
+You need your own SQL Server and MongoDB servers to point at, set up as below. Never use a server that holds real data. Install only the ones you want.
 
 1. **Install the software each one needs:**
    - For SQL Server: the [.NET SDK](https://dotnet.microsoft.com/download), then Microsoft's Data API builder, from a terminal: `dotnet tool install --global Microsoft.DataApiBuilder`
    - For MongoDB: [Node.js](https://nodejs.org/), version 22 or later
-2. **Install `riverbend-sales.mcpb`.** In the Claude desktop app, open **Settings**, **Extensions** (in newer layouts, **Settings**, **Desktop app**, then **Manage** beside **Extensions**), then **Advanced settings**, **Install Extension...**, and pick the file. A form asks for the connection string: paste your SQL Server one (below) and choose **Install**. On Windows, double-clicking the file may not open the app, so use this page.
-3. **Install `riverbend-reviews.mcpb`** the same way, with your MongoDB connection string.
+2. **Open the Extensions page.** In the Claude desktop app: **Settings**, **Desktop app**, then **Manage** beside **Extensions**.
+3. **Drag each `.mcpb` file onto that page.** Choose **Install**, then **Install** again in the box that asks. Paste its key (below) into the field, and choose **Save**, then **Save** again. If its switch is off, turn it on. On Windows, double-clicking the file may not open the app.
 4. **Ask the question above** in a new chat.
 
 To change a connection string later, or to turn an extension off, open the same **Extensions** page.
@@ -56,7 +56,7 @@ Each launcher starts a program that's already installed on your computer, so the
 
 ## If it doesn't work
 
-- **The extension shows an error.** Open its entry in **Settings**, **Extensions**: the message says what's missing, such as Data API builder not being installed, or an empty connection string.
+- **The extension shows an error.** Choose **Configure** beside it on the Extensions page: the message says what's missing, such as Data API builder not being installed, or an empty connection string.
 - **Newly installed software isn't found.** Quit the Claude app completely and reopen it, so it sees the updated `PATH`.
 - **A certificate error from SQL Server.** Add `TrustServerCertificate=True` to the connection string, or install the server's certificate.
 - **A slow first start.** MongoDB's server downloads itself the first time. Run the question once before you need it.

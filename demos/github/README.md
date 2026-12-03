@@ -1,11 +1,11 @@
 # Demo: GitHub, connected through a file
 
-In the session, GitHub was connected by clicking: an online connector, added in **Customize**, **Connectors** (see [Connectors](../../handouts/4-connectors.md)). That connection lives in your account, and it can read every repository your GitHub account can see.
+This is how the session connected GitHub: a file in the project's folder, so everyone who has the folder gets the same connection, with nothing to install.
 
-This folder shows the other way: the connection as a file in the project, `.mcp.json`, using a key that can read one repository and nothing else. Use it when:
+The file is `.mcp.json`. It uses a key that can read one repository and nothing else. Use it when:
 
 - **a team should share the connection.** The file goes into the project's repository, so everyone who downloads the project gets the same connection, each with their own key. That's the point of [Sharing your setup](../../handouts/6-sharing-your-setup.md).
-- **the click-to-add connector doesn't work for you.** GitHub's own guide has said that setup isn't supported yet.
+- **you work in the Code tab on several projects,** and each one should reach only its own repository.
 
 It works in the desktop app's **Code** tab, where Claude reads its setup from the project folder.
 

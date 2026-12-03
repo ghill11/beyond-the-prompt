@@ -9,7 +9,7 @@ A **skill** is a small package of instructions for one task. Claude keeps only i
 In the Claude desktop app (or on the web), open **Customize**, then **Skills**.
 
 - **Anthropic's skills** create and edit Word documents, Excel spreadsheets, PowerPoint decks and PDFs. Turn one on with its switch.
-- **Your own:** choose **+**, **Create skill**, **Upload a skill**, and pick a ZIP file (below).
+- **Your own:** choose **Add**, then **Upload skill**, and pick a ZIP file (below).
 
 Skills need code execution, so check that it's on in **Settings**, **Capabilities** ("Code execution and file creation," or "Create and edit files" in newer layouts). On Team and Enterprise plans, an owner may need to allow skills first.
 

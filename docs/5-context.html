@@ -94,7 +94,7 @@ footer.site a { color: var(--purple); }
 <ul>
 <li>Claude&rsquo;s own instructions (the system prompt) and its built-in tools</li>
 <li>The <strong>name and description</strong> of every skill you&rsquo;ve turned on</li>
-<li>The <strong>tools</strong> of every connector you&rsquo;ve connected</li>
+<li>The <strong>names</strong> of your connectors&rsquo; tools. Their descriptions wait until Claude needs one.</li>
 <li>Your <strong>instruction files</strong> (<code>CLAUDE.md</code>), in the Code tab</li>
 <li>Memory that Claude saved for itself</li>
 </ul>
@@ -126,18 +126,18 @@ footer.site a { color: var(--purple); }
 </tr>
 <tr>
 <td>Connectors</td>
-<td><strong>Customize</strong>, <strong>Connectors</strong></td>
-<td>The list of every tool each connector offers: usually the biggest jump</td>
+<td><strong>Settings</strong>, <strong>Desktop app</strong>, <strong>Extensions</strong></td>
+<td>Very little at first. Tool descriptions wait until Claude needs them: the row <strong>MCP tools (deferred)</strong>.</td>
 </tr>
 <tr>
 <td>An instruction file</td>
 <td><code>CLAUDE.md</code> in the project folder</td>
-<td>Every line of it, in every session</td>
+<td>Every line of it, in every session: the biggest jump, about 4,300 tokens</td>
 </tr>
 <tr>
 <td>The same file, broken up</td>
 <td>A short <code>CLAUDE.md</code>, rules and a skill</td>
-<td>Only the short index, until the rest is needed</td>
+<td>Only the short index, about 550 tokens, until the rest is needed</td>
 </tr>
 </tbody>
 </table></div>
@@ -172,7 +172,7 @@ footer.site a { color: var(--purple); }
 </tr>
 <tr>
 <td>Turn off what you don&rsquo;t use</td>
-<td>Disconnect connectors and turn off skills you don&rsquo;t need. Their descriptions load every time.</td>
+<td>Skills&rsquo; descriptions and connectors&rsquo; tool names load every time, and each connector is one more thing Claude can reach.</td>
 </tr>
 <tr>
 <td>Summarize on purpose</td>

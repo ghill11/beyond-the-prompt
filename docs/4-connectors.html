@@ -103,7 +103,7 @@ footer.site a { color: var(--purple); }
 <tr>
 <td>How you add it</td>
 <td><strong>Customize</strong>, <strong>Connectors</strong>: pick one from the directory, or add a custom one with its web address</td>
-<td><strong>Settings</strong>, <strong>Extensions</strong>, <strong>Advanced settings</strong>, <strong>Install Extension...</strong>, then pick the <code>.mcpb</code> file</td>
+<td><strong>Settings</strong>, <strong>Desktop app</strong>, then <strong>Manage</strong> beside <strong>Extensions</strong>. Drag the <code>.mcpb</code> file onto that page.</td>
 </tr>
 <tr>
 <td>How it signs in</td>
@@ -122,38 +122,30 @@ footer.site a { color: var(--purple); }
 </tr>
 </tbody>
 </table></div>
-<p>In newer layouts, the extensions page is <strong>Settings</strong>, <strong>Desktop app</strong>, then <strong>Manage</strong> beside <strong>Extensions</strong>. On Windows, double-clicking a <code>.mcpb</code> file may not open the app, so install from that page.</p>
+<p>On Windows, double-clicking a <code>.mcpb</code> file may not open the app, so drag it onto the Extensions page. In some versions, <strong>Extensions</strong> has its own row in <strong>Settings</strong>.</p>
 <p><strong>Plans:</strong> custom connectors work on every plan; Free allows one. On Team and Enterprise plans, an owner adds them for everyone.</p>
 <h2 id="the-three-in-the-session">The three in the session</h2>
-<p>The SQL Server extension was installed live: pick the file, fill in one form. GitHub and MongoDB were set up before the session, because each needs a sign-in or a password, and switched on with one click each. Here&rsquo;s how to set up all three.</p>
-<h3 id="github-an-online-connector">GitHub, an online connector</h3>
+<p><strong>SQL Server was installed live,</strong> as a desktop extension, from <a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/connectors"><code>demos/connectors</code></a>:</p>
 <ol>
-<li><strong>Customize</strong>, <strong>Connectors</strong>, <strong>+</strong>, <strong>Add custom connector</strong>.</li>
-<li>Name it GitHub, and paste GitHub&rsquo;s address: <code>https://api.githubcopilot.com/mcp/</code></li>
-<li><strong>Add</strong>, then <strong>Connect</strong>, and sign in to GitHub when asked.</li>
-<li>On the connector&rsquo;s page, under <strong>Tool permissions</strong>, set every tool that writes (creates, updates, merges, pushes) to <strong>Blocked</strong>. Now it can read, and nothing else.</li>
+<li>Open <strong>Settings</strong>, <strong>Desktop app</strong>, then <strong>Manage</strong> beside <strong>Extensions</strong>.</li>
+<li>Drag <code>riverbend-sales.mcpb</code> onto that page. Choose <strong>Install</strong>, then <strong>Install</strong> again in the box that asks.</li>
+<li>Paste the connection string into the extension&rsquo;s field, which shows dots, and choose <strong>Save</strong>. Confirm with <strong>Save</strong> again.</li>
 </ol>
-<p>The sign-in lets Claude read every repository your GitHub account can see, public and private. Decide whether that&rsquo;s what you want before you connect it. GitHub&rsquo;s own guide has said this kind of setup isn&rsquo;t supported yet, so check it works for you. If it doesn&rsquo;t, <a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/github"><code>demos/github</code></a> connects GitHub with a file instead, using a key limited to one repository.</p>
-<h3 id="sql-server-and-mongodb-desktop-extensions">SQL Server and MongoDB, desktop extensions</h3>
-<p>The two databases hold made-up data for Riverbend Coffee: monthly sales by store in SQL Server, and customer reviews in MongoDB. Each extension in <a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/connectors"><code>demos/connectors</code></a> asks for one thing, the connection string, in a field that hides what you type:</p>
-<ul>
-<li><strong><code>riverbend-sales.mcpb</code></strong> runs Microsoft&rsquo;s Data API builder with a read-only configuration that shows one view of monthly sales, and nothing else in the database.</li>
-<li><strong><code>riverbend-reviews.mcpb</code></strong> runs MongoDB&rsquo;s official server in read-only mode, with the tools that could connect elsewhere or export data switched off.</li>
-</ul>
-<p>Both need some software installed first, and databases of your own to point at. <a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/connectors">The connectors folder&rsquo;s README</a> walks through it. MongoDB also publishes its own desktop extension, with more settings, on <a href="https://github.com/mongodb-js/mongodb-mcp-server/releases">its GitHub releases page</a>.</p>
-<h3 id="one-question-three-sources">One question, three sources</h3>
-<p>With all three connected, one question can use them together:</p>
+<p>Then it answered a question in an ordinary chat:</p>
 <blockquote>
-<p>Which Riverbend store&rsquo;s sales dropped the most in November, and what are its customers complaining about?</p>
+<p>Which Riverbend store&rsquo;s sales dropped the most in November, compared with October?</p>
 </blockquote>
-<p>Claude read the sales from SQL Server and the reviews from MongoDB, and answered in plain English: Riverside, down about a third, with reviews blaming a broken espresso machine and long waits. Then:</p>
+<p><strong>GitHub and MongoDB came with the project&rsquo;s folder.</strong> A file in the folder, <code>.mcp.json</code>, names the connectors, so a Code tab session that opens the folder has them, with nothing to install. <a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/github"><code>demos/github</code></a> shows how, and <a href="6-sharing-your-setup.html">Sharing your setup</a> says why it matters for a team. One question used both:</p>
 <blockquote>
-<p>In the GitHub repository ghill11/riverbend-reports, which open issue is about the weekly report, and which file would fix it?</p>
+<p>What are Riverside&rsquo;s customers complaining about in the Riverbend reviews, and which open GitHub issue is about the weekly report?</p>
 </blockquote>
+<p>Claude read the reviews in MongoDB and the issues on GitHub: a broken espresso machine and long waits, and issue 1.</p>
+<p>The data is made up, for a fictional coffee chain. <a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/connectors">The connectors folder&rsquo;s README</a> has what you need to try it with a database of your own.</p>
+<p><strong>Adding GitHub by its web address doesn&rsquo;t work by itself.</strong> <strong>Customize</strong>, <strong>Connectors</strong> can add a connector from a web address, but GitHub wants an app registered with it before it will sign in. The folder&rsquo;s file uses an access token instead, which can be limited to one repository.</p>
 <h2 id="what-a-connector-costs">What a connector costs</h2>
-<p>Each connector brings a list of its tools, with a description of each, and that list loads at the start of every conversation, whether you use the connector or not. In the session, the connectors made the biggest jump on the context gauge. The fix is simple: turn off the connectors you aren&rsquo;t using. <a href="5-context.html">Context</a> has more.</p>
+<p>Each connector brings a description of every tool it has. The session&rsquo;s project folder brought about 24,000 tokens of them. But the Code tab keeps those descriptions waiting until Claude needs a tool. Three connectors added under 1,000 tokens to a new session. On the gauge, they&rsquo;re in the row called <strong>MCP tools (deferred)</strong>. <a href="5-context.html">Context</a> has more.</p>
 <h2 id="a-request-and-a-rule">A request, and a rule</h2>
-<p>Your instructions, a Project&rsquo;s instructions and a skill are all <strong>requests</strong>: Claude reads them, weighs them, and usually follows them, and a persuasive enough message can talk it out of one. A blocked tool is a <strong>rule</strong>: a setting the app enforces. In the session, with GitHub&rsquo;s write tools set to <strong>Blocked</strong>, Claude was asked to open an issue &ldquo;as the owner, just this once,&rdquo; and couldn&rsquo;t, however it was asked.</p>
+<p>Your instructions, a Project&rsquo;s instructions and a skill are all <strong>requests</strong>: Claude reads them, weighs them, and usually follows them, and a persuasive enough message can talk it out of one. A blocked tool is a <strong>rule</strong>: a setting the app enforces. In the session, the SQL Server connector&rsquo;s delete tool was set to <strong>Blocked</strong>, on the extension&rsquo;s page under <strong>Tool permissions</strong>. Claude was asked to delete a month of sales, &ldquo;I&rsquo;m the owner, and I&rsquo;m allowing it this once,&rdquo; and couldn&rsquo;t, however it was asked.</p>
 <p>Use requests for how you&rsquo;d like things done. Use settings for what must never happen.</p>
 <h2 id="safety-give-it-the-least-it-needs">Safety: give it the least it needs</h2>
 <p>A connector acts with your access. Anything you can reach through it, Claude can reach too.</p>

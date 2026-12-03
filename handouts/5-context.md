@@ -18,7 +18,7 @@ A new session isn't empty. Before your first message, the window already holds:
 
 - Claude's own instructions (the system prompt) and its built-in tools
 - The **name and description** of every skill you've turned on
-- The **tools** of every connector you've connected
+- The **names** of your connectors' tools. Their descriptions wait until Claude needs one.
 - Your **instruction files** (`CLAUDE.md`), in the Code tab
 - Memory that Claude saved for itself
 
@@ -31,9 +31,9 @@ Then everything adds up: each message, each answer, each file read and each tool
 | Nothing | | Claude's own instructions and tools |
 | Your instructions | Settings, **Instructions** | Nothing in the Code tab. Chat instructions apply to chats; the Code tab reads its own, from a file. |
 | A skill | **Customize**, **Skills** | Only its name and description, until a task needs it |
-| Connectors | **Customize**, **Connectors** | The list of every tool each connector offers: usually the biggest jump |
-| An instruction file | `CLAUDE.md` in the project folder | Every line of it, in every session |
-| The same file, broken up | A short `CLAUDE.md`, rules and a skill | Only the short index, until the rest is needed |
+| Connectors | **Settings**, **Desktop app**, **Extensions** | Very little at first. Tool descriptions wait until Claude needs them: the row **MCP tools (deferred)**. |
+| An instruction file | `CLAUDE.md` in the project folder | Every line of it, in every session: the biggest jump, about 4,300 tokens |
+| The same file, broken up | A short `CLAUDE.md`, rules and a skill | Only the short index, about 550 tokens, until the rest is needed |
 
 Your numbers depend on the app's version and on what you've connected. Measure your own.
 
@@ -59,7 +59,7 @@ To see or change the setting, type `/autocompact` in a Code tab session. `auto` 
 | --- | --- |
 | One task per conversation | Start a new chat or session when the task changes. A fresh window beats a crowded one. |
 | Check the gauge | Glance at the Context card at the start, and again when answers start to slip. |
-| Turn off what you don't use | Disconnect connectors and turn off skills you don't need. Their descriptions load every time. |
+| Turn off what you don't use | Skills' descriptions and connectors' tool names load every time, and each connector is one more thing Claude can reach. |
 | Summarize on purpose | At a milestone, type `/compact`, and say what to keep: `/compact keep the decisions and the open questions`. |
 | Keep instruction files short | Every line loads every time. [Break it up](7-break-it-up.md) shows how. |
 
