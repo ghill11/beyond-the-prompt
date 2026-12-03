@@ -2,17 +2,15 @@
 
 Materials for **Beyond the Prompt: Context, Instructions, and Tools**, a one-hour webinar on Tuesday, December 8, 2026. It's session 3 of Tech Talks @ ArCA, a four-part series hosted by Arkansas Coding Academy and the University of Central Arkansas College of Business, Department of Computer Information Systems & Analytics.
 
-Sessions 1 and 2 used Claude in a web browser. This session starts there, with the settings that tell Claude about you once (instructions, memory and capabilities), then moves into the **Claude desktop app**, where those settings are already waiting, and shows what the app adds. From there it runs on one habit: add one thing, then check how much Claude is holding.
+Sessions 1 and 2 used Claude in a web browser. This session starts there, with the settings that tell Claude about you once (instructions, memory and capabilities), then moves into the **Claude desktop app**, where those settings are already waiting, and shows what the app adds. It opens with the ideas, then shows all of them live, in seven demos:
 
-1. **Start with nothing,** and read the context gauge.
-2. **Your instructions:** they work in every chat. Do they reach the app's Code tab?
-3. **Make it repeatable:** have Claude write a small program that makes the result, then change the program and check the diff.
-4. **A skill:** know-how Claude loads only when a task needs it.
-5. **Connectors:** GitHub, SQL Server and MongoDB, added by clicking.
-6. **What a full window costs,** and the 40% line.
-7. **Sharing your setup:** from a Project to a folder on GitHub.
-8. **An instruction file,** `CLAUDE.md`, for the app's Code tab.
-9. **Break it up,** so each part loads only when it's needed.
+1. **Your settings, and the gauge:** one rule, set on the web, already in the app; and what's in a new session before you add anything.
+2. **A generator:** have Claude write a small program that makes the result, then change the program and check the diff.
+3. **A skill:** know-how Claude loads only when a task needs it.
+4. **A connector:** a SQL Server database, installed by clicking, with its delete tool blocked.
+5. **A project's own folder:** GitHub and MongoDB already connected, and a history of who changed the setup.
+6. **One big instruction file,** `CLAUDE.md`, and what it costs.
+7. **The same file, split,** so each part loads only when it's needed.
 
 You don't need to be a programmer, and you don't need anything installed to read the handouts.
 
