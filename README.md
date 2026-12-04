@@ -2,15 +2,12 @@
 
 Materials for **Beyond the Prompt: Context, Instructions, and Tools**, a one-hour webinar on Tuesday, December 8, 2026. It's session 3 of Tech Talks @ ArCA, a four-part series hosted by Arkansas Coding Academy and the University of Central Arkansas College of Business, Department of Computer Information Systems & Analytics.
 
-Sessions 1 and 2 used Claude in a web browser. This session starts there, with the settings that tell Claude about you once (instructions, memory and capabilities), then moves into the **Claude desktop app**, where those settings are already waiting, and shows what the app adds. It opens with the ideas, then shows all of them live, in seven demos:
+Sessions 1 and 2 used Claude in a web browser. This one is a tour of what else it can do, in the **Claude desktop app**: rules you write once, skills, connectors to your own data, and results that come out the same way every time. Then the catch, which is context. It ends with four demos:
 
-1. **Your settings, and the gauge:** one rule, set on the web, already in the app; and what's in a new session before you add anything.
-2. **A generator:** have Claude write a small program that makes the result, then change the program and check the diff.
-3. **A skill:** know-how Claude loads only when a task needs it.
-4. **A connector:** a SQL Server database, installed by clicking, with its delete tool blocked.
-5. **A project's own folder:** GitHub and MongoDB already connected, and a history of who changed the setup.
-6. **One big instruction file,** `CLAUDE.md`, and what it costs.
-7. **The same file, split,** so each part loads only when it's needed.
+1. **A skill:** upload one file, and Claude writes the way your team does.
+2. **A connector:** install one, ask about real sales, then ask Claude to delete them. It can't.
+3. **A generator:** change one price, and nothing else changes.
+4. **All of it, together:** one request, in one project's folder, uses everything above, with GitHub and two databases.
 
 You don't need to be a programmer, and you don't need anything installed to read the handouts.
 
@@ -25,7 +22,7 @@ You don't need to be a programmer, and you don't need anything installed to read
 | [Connectors](handouts/4-connectors.md) | Online connectors and desktop extensions, the three from the session, and keeping them safe |
 | [Context](handouts/5-context.md) | The context window, what fills it, why a full window works worse, the 40% line, and habits that keep it lean |
 | [Sharing your setup](handouts/6-sharing-your-setup.md) | Sharing a Project, sharing a folder on GitHub, and what goes in each file |
-| [Break it up](handouts/7-break-it-up.md) | Progressive disclosure for instruction files, what the session measured, and which other tools do the same |
+| [Break it up](handouts/7-break-it-up.md) | Progressive disclosure for instruction files, what we measured, and which other tools do the same |
 
 ## Demo files
 

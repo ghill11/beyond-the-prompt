@@ -30,11 +30,11 @@ Then it answered a question in an ordinary chat:
 
 > Which Riverbend store's sales dropped the most in November, compared with October?
 
-**GitHub and MongoDB came with the project's folder.** A file in the folder, `.mcp.json`, names the connectors, so a Code tab session that opens the folder has them, with nothing to install. [`demos/github`](../demos/github/) shows how, and [Sharing your setup](6-sharing-your-setup.md) says why it matters for a team. One question used both:
+**GitHub and MongoDB came with the project's folder.** A file in the folder, `.mcp.json`, names the connectors, so a Code tab session that opens the folder has them, with nothing to install. [`demos/github`](../demos/github/) shows how, and [Sharing your setup](6-sharing-your-setup.md) says why it matters for a team. One request used all three connections, with the project's rules, the announcement skill and the menu's generator:
 
-> What are Riverside's customers complaining about in the Riverbend reviews, and which open GitHub issue is about the weekly report?
+> Riverside's sales dropped in November. Find out why, check for any known problems with the numbers, then write a short announcement for customers and put it on the menu page.
 
-Claude read the reviews in MongoDB and the issues on GitHub: a broken espresso machine and long waits, and issue 1.
+Claude read the sales in SQL Server, the reviews in MongoDB and the open issues on GitHub. The answer: a broken espresso machine. Then it wrote the announcement and put it on the page, in under a minute.
 
 The data is made up, for a fictional coffee chain. [The connectors folder's README](../demos/connectors/) has what you need to try it with a database of your own.
 

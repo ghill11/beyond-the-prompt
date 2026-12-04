@@ -2,7 +2,7 @@
 
 The **context window** is Claude's working memory: everything it can see at once. Your messages, its answers, every file it reads, every tool it can use, and the instructions it starts with all sit in that one window. With every message you send, Claude reads the whole window again.
 
-Today's session added one thing at a time and checked the window after each. This handout explains what you saw.
+This handout explains what fills it, why a full one works worse, and how to keep it lean.
 
 ## Where to see it
 
@@ -24,9 +24,9 @@ A new session isn't empty. Before your first message, the window already holds:
 
 Then everything adds up: each message, each answer, each file read and each tool's result.
 
-## What each addition cost in the session
+## What each addition costs
 
-| What we added | Where it was added | What it put in the window |
+| What you add | Where | What it puts in the window |
 | --- | --- | --- |
 | Nothing | | Claude's own instructions and tools |
 | Your instructions | Settings, **Instructions** | Nothing in the Code tab. Chat instructions apply to chats; the Code tab reads its own, from a file. |

@@ -84,7 +84,7 @@ footer.site a { color: var(--purple); }
 <nav class="pages" aria-label="Pages"><a href="index.html">Home</a><a href="1-from-the-browser-to-the-app.html">From the browser to the app</a><a href="2-from-a-prompt-to-a-generator.html">From a prompt to a generator</a><a href="3-skills.html">Skills: know-how Claude loads when it needs it</a><a href="4-connectors.html">Connectors: Claude meets your data</a><a href="5-context.html" aria-current="page">Context: what Claude is holding</a><a href="6-sharing-your-setup.html">Sharing your setup: from a Project to a folder</a><a href="7-break-it-up.html">Break it up: load each part when it&#x27;s needed</a><a href="quick-reference.html">Quick reference</a></nav></header>
 <main id="main"><div class="content"><h1 id="context-what-claude-is-holding">Context: what Claude is holding</h1>
 <p>The <strong>context window</strong> is Claude&rsquo;s working memory: everything it can see at once. Your messages, its answers, every file it reads, every tool it can use, and the instructions it starts with all sit in that one window. With every message you send, Claude reads the whole window again.</p>
-<p>Today&rsquo;s session added one thing at a time and checked the window after each. This handout explains what you saw.</p>
+<p>This handout explains what fills it, why a full one works worse, and how to keep it lean.</p>
 <h2 id="where-to-see-it">Where to see it</h2>
 <p>In the Claude desktop app, open the <strong>Code</strong> tab, start a session and send a first message, even just &ldquo;hi&rdquo;: the numbers appear once Claude answers. The session&rsquo;s details panel has a <strong>Context</strong> card: its header shows how full the window is, as a percentage, and opening it shows the usage by category. Typing <code>/context</code> in the message box prints the same breakdown.</p>
 <p>The Chat tab doesn&rsquo;t show this, but the same idea applies there: everything in the conversation, plus your instructions and connectors, takes up room.</p>
@@ -99,13 +99,13 @@ footer.site a { color: var(--purple); }
 <li>Memory that Claude saved for itself</li>
 </ul>
 <p>Then everything adds up: each message, each answer, each file read and each tool&rsquo;s result.</p>
-<h2 id="what-each-addition-cost-in-the-session">What each addition cost in the session</h2>
+<h2 id="what-each-addition-costs">What each addition costs</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>What we added</th>
-<th>Where it was added</th>
-<th>What it put in the window</th>
+<th>What you add</th>
+<th>Where</th>
+<th>What it puts in the window</th>
 </tr>
 </thead>
 <tbody>

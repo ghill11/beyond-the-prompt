@@ -2,7 +2,7 @@
 
 An instruction file loads into every session, all of it, whatever the task. As a project grows, so does the file, and every line costs room in the window every time. The fix has a name from interface design, **progressive disclosure**: show only what's needed now, and bring in the rest when it's needed.
 
-## What the session measured
+## What we measured
 
 The same Riverbend project, in a new Code tab session each time:
 

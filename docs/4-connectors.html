@@ -135,11 +135,11 @@ footer.site a { color: var(--purple); }
 <blockquote>
 <p>Which Riverbend store&rsquo;s sales dropped the most in November, compared with October?</p>
 </blockquote>
-<p><strong>GitHub and MongoDB came with the project&rsquo;s folder.</strong> A file in the folder, <code>.mcp.json</code>, names the connectors, so a Code tab session that opens the folder has them, with nothing to install. <a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/github"><code>demos/github</code></a> shows how, and <a href="6-sharing-your-setup.html">Sharing your setup</a> says why it matters for a team. One question used both:</p>
+<p><strong>GitHub and MongoDB came with the project&rsquo;s folder.</strong> A file in the folder, <code>.mcp.json</code>, names the connectors, so a Code tab session that opens the folder has them, with nothing to install. <a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/github"><code>demos/github</code></a> shows how, and <a href="6-sharing-your-setup.html">Sharing your setup</a> says why it matters for a team. One request used all three connections, with the project&rsquo;s rules, the announcement skill and the menu&rsquo;s generator:</p>
 <blockquote>
-<p>What are Riverside&rsquo;s customers complaining about in the Riverbend reviews, and which open GitHub issue is about the weekly report?</p>
+<p>Riverside&rsquo;s sales dropped in November. Find out why, check for any known problems with the numbers, then write a short announcement for customers and put it on the menu page.</p>
 </blockquote>
-<p>Claude read the reviews in MongoDB and the issues on GitHub: a broken espresso machine and long waits, and issue 1.</p>
+<p>Claude read the sales in SQL Server, the reviews in MongoDB and the open issues on GitHub. The answer: a broken espresso machine. Then it wrote the announcement and put it on the page, in under a minute.</p>
 <p>The data is made up, for a fictional coffee chain. <a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/connectors">The connectors folder&rsquo;s README</a> has what you need to try it with a database of your own.</p>
 <p><strong>Adding GitHub by its web address doesn&rsquo;t work by itself.</strong> <strong>Customize</strong>, <strong>Connectors</strong> can add a connector from a web address, but GitHub wants an app registered with it before it will sign in. The folder&rsquo;s file uses an access token instead, which can be limited to one repository.</p>
 <h2 id="what-a-connector-costs">What a connector costs</h2>

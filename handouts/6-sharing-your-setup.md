@@ -31,7 +31,7 @@ What a folder in GitHub adds:
 - **Review.** A teammate can propose a change, and someone else approves it before it takes effect, just as with code.
 - **Other tools.** The same files work in several AI tools. Skills are an open standard (see [Break it up](7-break-it-up.md)).
 
-## What the session showed
+## An example
 
 `riverbend-reports` is a private GitHub repository for the fictional coffee chain. Its setup is all files: a short `CLAUDE.md`, two rule files, a skill, settings, and an `.mcp.json` that connects GitHub and the two databases. Asked for the history of its setup files, Claude listed every change with its date and description:
 
