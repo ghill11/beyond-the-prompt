@@ -38,7 +38,7 @@ A folder with a `SKILL.md`: a name, a description that says what it does and whe
 
 Connectors use MCP, an open standard. Give each one the least it needs: block the tools that write, use logins that can only read, and connect one repository or one view, not everything. Turn off the ones you aren't using.
 
-**A request or a rule?** Instructions and skills are requests: Claude weighs them. A blocked tool is a rule: Claude can't use it, however it's asked.
+**A request or a rule?** Instructions and skills are requests: Claude weighs them. A read-only login is a rule: Claude can't change anything, however it's asked.
 
 ## A full window works worse
 

@@ -46,7 +46,7 @@ Each connector brings a description of every tool it has. The session's project 
 
 ## A request, and a rule
 
-Your instructions, a Project's instructions and a skill are all **requests**: Claude reads them, weighs them, and usually follows them, and a persuasive enough message can talk it out of one. A blocked tool is a **rule**: a setting the app enforces. In the session, the SQL Server connector's delete tool was set to **Blocked**, on the extension's page under **Tool permissions**. Claude was asked to delete a month of sales, "I'm the owner, and I'm allowing it this once," and couldn't, however it was asked.
+Your instructions, a Project's instructions and a skill are all **requests**: Claude reads them, weighs them, and usually follows them, and a persuasive enough message can talk it out of one. A read-only login is a **rule**: the database enforces it, whatever Claude decides. In the session, Claude was asked to delete a month of sales, "I'm the owner, and I'm allowing it this once," and couldn't: the SQL Server connector's login can only read.
 
 Use requests for how you'd like things done. Use settings for what must never happen.
 
@@ -56,7 +56,7 @@ A connector acts with your access. Anything you can reach through it, Claude can
 
 - **Read-only first.** Block the tools that write, or use a login that can only read. A database login that can only read is the strongest fence, because the database enforces it whatever Claude decides.
 - **Only what the task needs.** One repository, one database, one view. The SQL Server extension here sees a single view with no personal data, though the same database holds customers' emails.
-- **Decide what needs asking.** Each connector's **Tool permissions** sets, tool by tool, whether Claude may use it freely, must ask you first, or can't use it at all. When Claude asks, read the request before you allow it.
+- **Decide what needs asking.** Each connector's **Tool permissions** sets, tool by tool, whether Claude may use it freely, must ask you first, or can't use it at all. When Claude asks, read the request before you allow it. (In December 2026, blocking a desktop extension's only blocked tool hid the whole extension from Code tab sessions, so the session relied on the read-only login instead.)
 - **Install only what you trust.** A desktop extension is a program running on your computer. Install them only from sources you trust.
 
 Session 4 goes further: what changes when an agent can read your data, and the "lethal trifecta" that leads to leaks.
