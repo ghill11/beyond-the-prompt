@@ -4,7 +4,7 @@ Materials for **Beyond the Prompt: Context, Instructions, and Tools**, a one-hou
 
 Sessions 1 and 2 used Claude in a web browser. This one is a tour of what else it can do, in the **Claude desktop app**: rules you write once, skills, connectors to your own data, and results that come out the same way every time. Then the catch, which is context. It ends with four demos:
 
-1. **Your rules, then a skill:** set a rule on the web, and it's already in the app. Then upload one file, and Claude writes the way your team does.
+1. **Your rules, then a skill:** set a rule on the web, and it's already in the app. Then download a free skill, add it to Claude, and use it.
 2. **A connector:** install one, ask about real sales, then ask Claude to delete them. It can't.
 3. **A generator:** change one price, and nothing else changes.
 4. **All of it, together:** one request, in one project's folder, uses everything above, with GitHub and two databases.

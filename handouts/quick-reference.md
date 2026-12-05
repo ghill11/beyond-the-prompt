@@ -32,7 +32,7 @@ Like a result? Ask Claude for a generator: a small program that makes it, the sa
 
 ## Skills
 
-A folder with a `SKILL.md`: a name, a description that says what it does and when to use it ("Use when..."), then the steps. Upload it as a ZIP. Skills are an open standard: other AI tools read them too.
+A folder with a `SKILL.md`: a name, a description that says what it does and when to use it ("Use when..."), then the steps. Upload the `SKILL.md` file, or its folder as a ZIP. Skills are an open standard: other AI tools read them too.
 
 ## Connectors, safely
 

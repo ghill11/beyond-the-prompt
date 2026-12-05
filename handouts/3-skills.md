@@ -9,21 +9,28 @@ A **skill** is a small package of instructions for one task. Claude keeps only i
 In the Claude desktop app (or on the web), open **Customize**, then **Skills**.
 
 - **Anthropic's skills** create and edit Word documents, Excel spreadsheets, PowerPoint decks and PDFs. Turn one on with its switch.
-- **Your own:** choose **Add**, then **Upload skill**, and pick a ZIP file (below).
+- **Your own:** choose **Add**, then **Upload skill**, and pick a `SKILL.md` file, or a ZIP of the skill's folder (below).
 
 Skills need code execution, so check that it's on in **Settings**, **Capabilities** ("Code execution and file creation," or "Create and edit files" in newer layouts). On Team and Enterprise plans, an owner may need to allow skills first.
 
 ## The skill from the session
 
-[`demos/skills/riverbend-announcement`](../demos/skills/riverbend-announcement/) writes customer announcements for Riverbend Coffee, a fictional coffee chain, in a fixed house style. Download [`riverbend-announcement.zip`](../demos/skills/riverbend-announcement.zip), upload it, and ask:
+The session downloaded **ELI5**, a free skill by DreambigOu that explains anything to whoever you name. To add it yourself:
 
-> Write a short announcement that the Riverside store's espresso machine is fixed and espresso drinks are back.
+1. Open [the skill's page on GitHub](https://github.com/DreambigOu/ELI5/blob/main/skills/eli5/SKILL.md) and read it. A skill is plain text that Claude will follow, so read one before you install it, and get skills from people you trust.
+2. Click **Download raw file**, the down arrow above the text. You don't need a GitHub account.
+3. In Claude, open **Customize**, **Skills**. Choose **Add**, then **Upload skill**, and pick `SKILL.md` from your Downloads folder.
+4. In a new chat, ask:
 
-You'll see Claude use the skill, and the announcement will end with the house sign-off: "See you at the counter. The Riverbend crew." Ask the same thing with the skill turned off, and you get a generic announcement.
+> explain context window to my mom
+
+> now explain it to my boss
+
+The last demo used a second skill, one that belongs to the project. [`riverbend-announcement`](../demos/skills/riverbend-announcement/) writes customer announcements for Riverbend Coffee, a fictional coffee chain, in its house style. Nobody uploaded it: it's a file in the project's folder, so everyone who opens the folder has it. To try it in chat, upload [`riverbend-announcement.zip`](../demos/skills/riverbend-announcement.zip).
 
 ## What's inside
 
-A skill is a folder with one text file in it, `SKILL.md`. The top of the file is the part Claude always sees:
+A skill is a folder with one text file in it, `SKILL.md`. The top of the file is the part Claude always sees. This is the Riverbend skill's:
 
 ```markdown
 ---
@@ -34,7 +41,7 @@ description: Writes Riverbend Coffee customer announcements in the house style. 
 
 Below that come the instructions, in plain words: the shape of an announcement, the voice, the sign-off. A skill can also hold other files, such as a template or a script, which Claude opens only when the instructions point to them.
 
-To upload a skill, put its folder in a ZIP file. On Windows 11, right-click the folder and choose **Compress to**, **ZIP File** (on Windows 10, **Send to**, **Compressed (zipped) folder**). On a Mac, right-click it and choose **Compress**. The folder's name must match the skill's `name`.
+If a skill has other files, put its folder in a ZIP file to upload it. On Windows 11, right-click the folder and choose **Compress to**, **ZIP File** (on Windows 10, **Send to**, **Compressed (zipped) folder**). On a Mac, right-click it and choose **Compress**. The folder's name must match the skill's `name`.
 
 ## It loads in three steps
 
@@ -51,7 +58,7 @@ Claude decides whether to use a skill from its description alone, so the descrip
 - Weak: "Announcement helper."
 - Better: "Writes Riverbend Coffee customer announcements in the house style. Use when asked to write or draft an announcement, notice or update for Riverbend customers."
 
-The name can be up to 64 characters and the description up to 200.
+The name can be up to 64 characters and the description up to 1,024. The description can't contain angle brackets (`<` or `>`).
 
 ## From a prompt you keep pasting to a skill
 
