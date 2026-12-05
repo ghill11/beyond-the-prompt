@@ -1,5 +1,5 @@
 // Riverbend sales (SQL Server): starts Microsoft's Data API builder (dab) as an MCP server,
-// with the read-only config bundled beside this folder, and passes Claude's pipes straight through.
+// with the read-only config bundled beside this folder, and relays Claude's messages to it.
 //
 // Claude Desktop runs this file with its own Node.js. On Windows it starts dab through cmd.exe,
 // because dab installs as a .cmd file, which a program can't start directly.
@@ -28,11 +28,21 @@ if (WIN && !process.env.DAB_PATH && !fs.existsSync(DAB)) {
        "dotnet tool install --global Microsoft.DataApiBuilder");
 }
 
+const PIPES = ["pipe", "pipe", "pipe"];
 const quote = (a) => '"' + String(a) + '"';
 const child = WIN
   ? spawn(process.env.ComSpec || "cmd.exe", ["/d", "/s", "/c", quote([DAB].concat(ARGS).map(quote).join(" "))],
-          { stdio: "inherit", windowsVerbatimArguments: true })
-  : spawn(DAB, ARGS, { stdio: "inherit" });
+          { stdio: PIPES, windowsVerbatimArguments: true })
+  : spawn(DAB, ARGS, { stdio: PIPES });
+
+// Relay Claude's messages both ways. Don't hand the child this script's own stdin and stdout: the desktop app's
+// built-in Node.js passes messages to this script inside the app, so those aren't real pipes, and a child given
+// them hears nothing and quits as soon as it has started (found 2026-12-05).
+process.stdin.on("data", (d) => child.stdin.write(d));
+process.stdin.on("end", () => child.stdin.end());
+child.stdout.on("data", (d) => process.stdout.write(d));
+child.stderr.on("data", (d) => process.stderr.write(d));
+child.stdin.on("error", () => {});
 
 child.on("error", (e) => fail(e.message));
 child.on("exit", (code) => process.exit(code === null ? 1 : code));
