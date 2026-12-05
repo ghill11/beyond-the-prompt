@@ -16,7 +16,7 @@ TAGLINE = "Three stores, one menu"
 DRINKS = [
     # (name, price, description)
     ("Drip Coffee", "2.50", "Our house blend, brewed fresh every hour"),
-    ("Latte", "4.95", "Espresso and steamed milk"),
+    ("Latte", "4.75", "Espresso and steamed milk"),
     ("Chai", "4.50", "Spiced black tea with steamed milk"),
     ("Cold Brew", "4.25", "Steeped for 18 hours, served over ice"),
 ]
