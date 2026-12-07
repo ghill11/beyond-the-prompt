@@ -26,7 +26,7 @@ The session downloaded **ELI5**, a free skill by DreambigOu that explains anythi
 
 > now explain it to my boss
 
-The last demo used a second skill, one that belongs to the project. [`riverbend-announcement`](../demos/skills/riverbend-announcement/) writes customer announcements for Riverbend Coffee, a fictional coffee chain, in its house style. Nobody uploaded it: it's a file in the project's folder, so everyone who opens the folder has it. To try it in chat, upload [`riverbend-announcement.zip`](../demos/skills/riverbend-announcement.zip).
+The last demo used a second skill, one that belongs to the project. `riverbend-announcement` writes customer announcements for Riverbend Coffee, a fictional coffee chain, in its house style. Nobody uploaded it: it's a file in the project's folder, so everyone who opens the folder has it.
 
 ## What's inside
 

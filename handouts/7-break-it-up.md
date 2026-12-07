@@ -6,13 +6,11 @@ An instruction file loads into every session, all of it, whatever the task. As a
 
 The same Riverbend project, in a new Code tab session each time:
 
-| Folder | Instructions | Tokens at the start |
+| Version | Instructions | Tokens at the start |
 | --- | --- | --- |
-| `1-start` | None | The baseline |
-| `2-one-file` | One `CLAUDE.md`, 230 lines | About 4,300 more (Claude Code 2.1.312) |
-| `3-split` | A 21-line `CLAUDE.md`, two rule files and a skill | About 600 more: roughly 86% less, with nothing lost |
-
-The folders are in [`demos/riverbend`](../demos/riverbend/), with a table of where each part of the big file went.
+| Start | None | The baseline |
+| One file | One `CLAUDE.md`, 230 lines | About 4,300 more (Claude Code 2.1.312) |
+| Split | A 21-line `CLAUDE.md`, two rule files and a skill | About 600 more: roughly 86% less, with nothing lost |
 
 ## Five ways to load less
 

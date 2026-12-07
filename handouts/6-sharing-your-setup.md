@@ -46,9 +46,27 @@ That history is something a shared Project doesn't keep.
 
 ## Keep keys and personal things out
 
-- **Keys never go in the files.** A connector file names a key, like `${GITHUB_PAT}`, and each person keeps the real value on their own computer, in an environment variable. The file is then safe to share. [`demos/github`](../demos/github/) shows how.
+- **Keys never go in the files.** A connector file names a key, like `${GITHUB_PAT}`, and each person keeps the real value on their own computer, in an environment variable. The file is then safe to share. There's an example below.
 - **Personal preferences stay personal.** Your tone and habits belong in your own settings, or in a `CLAUDE.local.md` file that isn't shared.
 - **Shared files are a team's instructions.** Review changes to them the way you'd review a change to code.
+
+This is the GitHub part of `riverbend-reports`' `.mcp.json`. It names the key, `${GITHUB_PAT}`, but doesn't hold it, and it lets Claude only read issues and code:
+
+```json
+{
+  "mcpServers": {
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_PAT}",
+        "X-MCP-Toolsets": "issues,repos",
+        "X-MCP-Readonly": "true"
+      }
+    }
+  }
+}
+```
 
 ## Where this leads
 

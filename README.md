@@ -29,10 +29,7 @@ You don't need to be a programmer, and you don't need anything installed to read
 | Folder | What's in it |
 | --- | --- |
 | [`demos/generator`](demos/generator/) | A Riverbend menu card and the small program that makes it, the same way every time |
-| [`demos/skills`](demos/skills/) | The Riverbend announcement skill, and [its ZIP](demos/skills/riverbend-announcement.zip), ready to upload |
-| [`demos/connectors`](demos/connectors/) | Two desktop extensions to install in the app, for SQL Server and MongoDB, with the scripts that set up the made-up databases |
-| [`demos/github`](demos/github/) | GitHub connected through a file in the project, with a key that can read one repository |
-| [`demos/riverbend`](demos/riverbend/) | One small project in three stages: no instructions, one big `CLAUDE.md`, and the same file split up |
+| [`demos/connectors`](demos/connectors/) | The SQL Server desktop extension from demo 2, ready to install in the app, with the scripts that set up the made-up databases |
 
 Riverbend Coffee, its stores, its sales and its customers are all made up.
 
@@ -42,7 +39,7 @@ Riverbend Coffee, its stores, its sales and its customers are all made up.
 2. Download this repository: the green **Code** button on GitHub, then **Download ZIP**, or the download button on [the session's site](https://ghill11.github.io/beyond-the-prompt/). Unzip it.
 3. Follow the handouts in order. Each one says what it needs.
 
-The first time you open one of the demo folders in the app's Code tab, the app asks whether you trust it. Read what's in the folder's `.claude` folder first, then say yes.
+The first time you open a demo folder in the app's Code tab, the app asks whether you trust it. Look through the folder first, then say yes.
 
 ## Next session
 

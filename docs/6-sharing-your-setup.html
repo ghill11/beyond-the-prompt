@@ -144,10 +144,25 @@ c74566a Ignore personal settings
 <p>That history is something a shared Project doesn&rsquo;t keep.</p>
 <h2 id="keep-keys-and-personal-things-out">Keep keys and personal things out</h2>
 <ul>
-<li><strong>Keys never go in the files.</strong> A connector file names a key, like <code>${GITHUB_PAT}</code>, and each person keeps the real value on their own computer, in an environment variable. The file is then safe to share. <a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/github"><code>demos/github</code></a> shows how.</li>
+<li><strong>Keys never go in the files.</strong> A connector file names a key, like <code>${GITHUB_PAT}</code>, and each person keeps the real value on their own computer, in an environment variable. The file is then safe to share. There&rsquo;s an example below.</li>
 <li><strong>Personal preferences stay personal.</strong> Your tone and habits belong in your own settings, or in a <code>CLAUDE.local.md</code> file that isn&rsquo;t shared.</li>
 <li><strong>Shared files are a team&rsquo;s instructions.</strong> Review changes to them the way you&rsquo;d review a change to code.</li>
 </ul>
+<p>This is the GitHub part of <code>riverbend-reports</code>&rsquo; <code>.mcp.json</code>. It names the key, <code>${GITHUB_PAT}</code>, but doesn&rsquo;t hold it, and it lets Claude only read issues and code:</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;github&quot;: {
+      &quot;type&quot;: &quot;http&quot;,
+      &quot;url&quot;: &quot;https://api.githubcopilot.com/mcp/&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer ${GITHUB_PAT}&quot;,
+        &quot;X-MCP-Toolsets&quot;: &quot;issues,repos&quot;,
+        &quot;X-MCP-Readonly&quot;: &quot;true&quot;
+      }
+    }
+  }
+}
+</code></pre>
 <h2 id="where-this-leads">Where this leads</h2>
 <p>Session 4, <strong>From Agent to Team</strong>, starts where this ends: a whole team of AI agents, each defined by a file in one GitHub repository.</p>
 <hr>

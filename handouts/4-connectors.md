@@ -30,7 +30,7 @@ Then it answered a question in an ordinary chat:
 
 > Which Riverbend store's sales dropped the most in November, compared with October?
 
-**GitHub and MongoDB came with the project's folder.** A file in the folder, `.mcp.json`, names the connectors, so a Code tab session that opens the folder has them, with nothing to install. [`demos/github`](../demos/github/) shows how, and [Sharing your setup](6-sharing-your-setup.md) says why it matters for a team. One request used all three connections, with the project's rules, the announcement skill and the menu's generator:
+**GitHub and MongoDB came with the project's folder.** A file in the folder, `.mcp.json`, names the connectors, so a Code tab session that opens the folder has them, with nothing to install. [Sharing your setup](6-sharing-your-setup.md) shows the GitHub part of that file, and says why it matters for a team. One request used all three connections, with the project's rules, the announcement skill and the menu's generator:
 
 > Riverside's sales dropped in November. Find out why, check for any known problems with the numbers, then write a short announcement for customers and put it on the menu page.
 
