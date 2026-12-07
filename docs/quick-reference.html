@@ -158,10 +158,10 @@ footer.site a { color: var(--purple); }
 <h2 id="make-it-repeatable">Make it repeatable</h2>
 <p>Like a result? Ask Claude for a generator: a small program that makes it, the same way every time. Then change the program, not the result, and check the diff: one change asked for, one change made.</p>
 <h2 id="skills">Skills</h2>
-<p>A folder with a <code>SKILL.md</code>: a name, a description that says what it does and when to use it (&ldquo;Use when...&rdquo;), then the steps. Upload it as a ZIP. Skills are an open standard: other AI tools read them too.</p>
+<p>A folder with a <code>SKILL.md</code>: a name, a description that says what it does and when to use it (&ldquo;Use when...&rdquo;), then the steps. Upload the <code>SKILL.md</code> file, or its folder as a ZIP. Skills are an open standard: other AI tools read them too.</p>
 <h2 id="connectors-safely">Connectors, safely</h2>
 <p>Connectors use MCP, an open standard. Give each one the least it needs: block the tools that write, use logins that can only read, and connect one repository or one view, not everything. Turn off the ones you aren&rsquo;t using.</p>
-<p><strong>A request or a rule?</strong> Instructions and skills are requests: Claude weighs them. A blocked tool is a rule: Claude can&rsquo;t use it, however it&rsquo;s asked.</p>
+<p><strong>A request or a rule?</strong> Instructions and skills are requests: Claude weighs them. A read-only login is a rule: Claude can&rsquo;t change anything, however it&rsquo;s asked.</p>
 <h2 id="a-full-window-works-worse">A full window works worse</h2>
 <p>Answers grow less reliable as the window fills (context rot), and long chats cost more. Claude Code&rsquo;s auto setting summarizes at 400K tokens on a 1M window: 40%. One task per conversation; start fresh when it&rsquo;s done.</p>
 <h2 id="sharing-your-setup">Sharing your setup</h2>

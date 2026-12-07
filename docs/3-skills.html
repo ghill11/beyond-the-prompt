@@ -89,24 +89,31 @@ footer.site a { color: var(--purple); }
 <p>In the Claude desktop app (or on the web), open <strong>Customize</strong>, then <strong>Skills</strong>.</p>
 <ul>
 <li><strong>Anthropic&rsquo;s skills</strong> create and edit Word documents, Excel spreadsheets, PowerPoint decks and PDFs. Turn one on with its switch.</li>
-<li><strong>Your own:</strong> choose <strong>Add</strong>, then <strong>Upload skill</strong>, and pick a ZIP file (below).</li>
+<li><strong>Your own:</strong> choose <strong>Add</strong>, then <strong>Upload skill</strong>, and pick a <code>SKILL.md</code> file, or a ZIP of the skill&rsquo;s folder (below).</li>
 </ul>
 <p>Skills need code execution, so check that it&rsquo;s on in <strong>Settings</strong>, <strong>Capabilities</strong> (&ldquo;Code execution and file creation,&rdquo; or &ldquo;Create and edit files&rdquo; in newer layouts). On Team and Enterprise plans, an owner may need to allow skills first.</p>
 <h2 id="the-skill-from-the-session">The skill from the session</h2>
-<p><a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/skills/riverbend-announcement"><code>demos/skills/riverbend-announcement</code></a> writes customer announcements for Riverbend Coffee, a fictional coffee chain, in a fixed house style. Download <a href="https://github.com/ghill11/beyond-the-prompt/blob/main/demos/skills/riverbend-announcement.zip"><code>riverbend-announcement.zip</code></a>, upload it, and ask:</p>
+<p>The session downloaded <strong>ELI5</strong>, a free skill by DreambigOu that explains anything to whoever you name. To add it yourself:</p>
+<ol>
+<li>Open <a href="https://github.com/DreambigOu/ELI5/blob/main/skills/eli5/SKILL.md">the skill&rsquo;s page on GitHub</a> and read it. A skill is plain text that Claude will follow, so read one before you install it, and get skills from people you trust.</li>
+<li>Click <strong>Download raw file</strong>, the down arrow above the text. You don&rsquo;t need a GitHub account.</li>
+<li>In Claude, open <strong>Customize</strong>, <strong>Skills</strong>. Choose <strong>Add</strong>, then <strong>Upload skill</strong>, and pick <code>SKILL.md</code> from your Downloads folder.</li>
+<li>In a new chat, ask:</li>
+</ol>
 <blockquote>
-<p>Write a short announcement that the Riverside store&rsquo;s espresso machine is fixed and espresso drinks are back.</p>
+<p>explain context window to my mom</p>
+<p>now explain it to my boss</p>
 </blockquote>
-<p>You&rsquo;ll see Claude use the skill, and the announcement will end with the house sign-off: &ldquo;See you at the counter. The Riverbend crew.&rdquo; Ask the same thing with the skill turned off, and you get a generic announcement.</p>
+<p>The last demo used a second skill, one that belongs to the project. <a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/skills/riverbend-announcement"><code>riverbend-announcement</code></a> writes customer announcements for Riverbend Coffee, a fictional coffee chain, in its house style. Nobody uploaded it: it&rsquo;s a file in the project&rsquo;s folder, so everyone who opens the folder has it. To try it in chat, upload <a href="https://github.com/ghill11/beyond-the-prompt/blob/main/demos/skills/riverbend-announcement.zip"><code>riverbend-announcement.zip</code></a>.</p>
 <h2 id="whats-inside">What&rsquo;s inside</h2>
-<p>A skill is a folder with one text file in it, <code>SKILL.md</code>. The top of the file is the part Claude always sees:</p>
+<p>A skill is a folder with one text file in it, <code>SKILL.md</code>. The top of the file is the part Claude always sees. This is the Riverbend skill&rsquo;s:</p>
 <pre><code class="language-markdown">---
 name: riverbend-announcement
 description: Writes Riverbend Coffee customer announcements in the house style. Use when asked to write or draft an announcement, notice or update for Riverbend customers.
 ---
 </code></pre>
 <p>Below that come the instructions, in plain words: the shape of an announcement, the voice, the sign-off. A skill can also hold other files, such as a template or a script, which Claude opens only when the instructions point to them.</p>
-<p>To upload a skill, put its folder in a ZIP file. On Windows 11, right-click the folder and choose <strong>Compress to</strong>, <strong>ZIP File</strong> (on Windows 10, <strong>Send to</strong>, <strong>Compressed (zipped) folder</strong>). On a Mac, right-click it and choose <strong>Compress</strong>. The folder&rsquo;s name must match the skill&rsquo;s <code>name</code>.</p>
+<p>If a skill has other files, put its folder in a ZIP file to upload it. On Windows 11, right-click the folder and choose <strong>Compress to</strong>, <strong>ZIP File</strong> (on Windows 10, <strong>Send to</strong>, <strong>Compressed (zipped) folder</strong>). On a Mac, right-click it and choose <strong>Compress</strong>. The folder&rsquo;s name must match the skill&rsquo;s <code>name</code>.</p>
 <h2 id="it-loads-in-three-steps">It loads in three steps</h2>
 <ol>
 <li><strong>Always:</strong> only the name and description. That&rsquo;s why a skill barely moves the context gauge.</li>
@@ -120,7 +127,7 @@ description: Writes Riverbend Coffee customer announcements in the house style. 
 <li>Weak: &ldquo;Announcement helper.&rdquo;</li>
 <li>Better: &ldquo;Writes Riverbend Coffee customer announcements in the house style. Use when asked to write or draft an announcement, notice or update for Riverbend customers.&rdquo;</li>
 </ul>
-<p>The name can be up to 64 characters and the description up to 200.</p>
+<p>The name can be up to 64 characters and the description up to 1,024. The description can&rsquo;t contain angle brackets (<code>&lt;</code> or <code>&gt;</code>).</p>
 <h2 id="from-a-prompt-you-keep-pasting-to-a-skill">From a prompt you keep pasting to a skill</h2>
 <p>If you paste the same long prompt again and again, that&rsquo;s a skill waiting to happen. The easiest way to make one is to ask Claude: &ldquo;Turn this prompt into a skill, as a ZIP I can upload, with a name and a description that says when to use it.&rdquo; Read what it wrote, then upload it.</p>
 <h2 id="skills-go-further-than-chat">Skills go further than chat</h2>
