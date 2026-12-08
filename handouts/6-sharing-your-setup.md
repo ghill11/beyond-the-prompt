@@ -31,6 +31,25 @@ What a folder in GitHub adds:
 - **Review.** A teammate can propose a change, and someone else approves it before it takes effect, just as with code.
 - **Other tools.** The same files work in several AI tools. Skills are an open standard (see [Break it up](7-break-it-up.md)).
 
+## A starter folder
+
+The session's last demo opened [`demos/starter-project`](../demos/starter-project/), about the smallest useful setup:
+
+```
+starter-project/
+├── CLAUDE.md                      the rules, read at the start of every session
+├── readme.md                      what the project is
+├── style-guide.md                 how to write for students
+└── .claude/skills/eli5/SKILL.md   a skill, kept in the folder
+```
+
+Two lines of its `CLAUDE.md` show the difference between *always* and *when needed*:
+
+- **`@readme.md`**: the `@` pulls that whole file in at the start of every session. Ask "What is this project?" and Claude answers without opening anything.
+- **`style-guide.md`**, named with no `@`: Claude opens it only when a task calls for it, such as writing a note for students. Until then it takes no room in the context window (see [Context](5-context.md)).
+
+The first time you open the folder in the Code tab, the app asks whether you trust it. A folder's files tell Claude what to do, so look through them first, then say yes.
+
 ## An example
 
 `riverbend-reports` is a private GitHub repository for the fictional coffee chain. Its setup is all files: a short `CLAUDE.md`, two rule files, a skill, settings, and an `.mcp.json` that connects GitHub and the two databases. Asked for the history of its setup files, Claude listed every change with its date and description:

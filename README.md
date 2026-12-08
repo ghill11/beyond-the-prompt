@@ -2,12 +2,13 @@
 
 Materials for **Beyond the Prompt: Context, Instructions, and Tools**, a one-hour webinar on Tuesday, December 8, 2026. It's session 3 of Tech Talks @ ArCA, a four-part series hosted by Arkansas Coding Academy and the University of Central Arkansas College of Business, Department of Computer Information Systems & Analytics.
 
-Sessions 1 and 2 used Claude in a web browser. This one is a tour of what else it can do, in the **Claude desktop app**: rules you write once, skills, connectors to your own data, and results that come out the same way every time. Then the catch, which is context. It ends with four demos:
+Sessions 1 and 2 used Claude in a web browser. This one is a tour of what else it can do, in the **Claude desktop app**: rules you write once, skills, connectors to your own data, and results that come out the same way every time. Then the catch, which is context. It ends with five demos:
 
 1. **Your rules, then a skill:** set a rule on the web, and it's already in the app. Then download a free skill, add it to Claude, and use it.
 2. **A connector:** install one, ask about real sales, then ask Claude to delete them. It can't.
 3. **A generator:** change one price, and nothing else changes.
 4. **All of it, together:** one request, in one project's folder, uses everything above, with GitHub and two databases.
+5. **A starter project:** a bare folder's setup, what Claude reads when it opens one, and how full the context window gets.
 
 You don't need to be a programmer, and you don't need anything installed to read the handouts.
 
@@ -30,6 +31,7 @@ You don't need to be a programmer, and you don't need anything installed to read
 | --- | --- |
 | [`demos/generator`](demos/generator/) | A Riverbend menu card and the small program that makes it, the same way every time |
 | [`demos/connectors`](demos/connectors/) | The SQL Server desktop extension from demo 2, ready to install in the app, with the scripts that set up the made-up databases |
+| [`demos/starter-project`](demos/starter-project/) | The starter folder from demo 5: a `CLAUDE.md`, the `readme.md` it pulls in, a style guide it reads only when needed, and a skill |
 
 Riverbend Coffee, its stores, its sales and its customers are all made up.
 

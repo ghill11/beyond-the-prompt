@@ -134,6 +134,20 @@ footer.site a { color: var(--purple); }
 <li><strong>Review.</strong> A teammate can propose a change, and someone else approves it before it takes effect, just as with code.</li>
 <li><strong>Other tools.</strong> The same files work in several AI tools. Skills are an open standard (see <a href="7-break-it-up.html">Break it up</a>).</li>
 </ul>
+<h2 id="a-starter-folder">A starter folder</h2>
+<p>The session&rsquo;s last demo opened <a href="https://github.com/ghill11/beyond-the-prompt/tree/main/demos/starter-project"><code>demos/starter-project</code></a>, about the smallest useful setup:</p>
+<pre><code>starter-project/
+├── CLAUDE.md                      the rules, read at the start of every session
+├── readme.md                      what the project is
+├── style-guide.md                 how to write for students
+└── .claude/skills/eli5/SKILL.md   a skill, kept in the folder
+</code></pre>
+<p>Two lines of its <code>CLAUDE.md</code> show the difference between <em>always</em> and <em>when needed</em>:</p>
+<ul>
+<li><strong><code>@readme.md</code></strong>: the <code>@</code> pulls that whole file in at the start of every session. Ask &ldquo;What is this project?&rdquo; and Claude answers without opening anything.</li>
+<li><strong><code>style-guide.md</code></strong>, named with no <code>@</code>: Claude opens it only when a task calls for it, such as writing a note for students. Until then it takes no room in the context window (see <a href="5-context.html">Context</a>).</li>
+</ul>
+<p>The first time you open the folder in the Code tab, the app asks whether you trust it. A folder&rsquo;s files tell Claude what to do, so look through them first, then say yes.</p>
 <h2 id="an-example">An example</h2>
 <p><code>riverbend-reports</code> is a private GitHub repository for the fictional coffee chain. Its setup is all files: a short <code>CLAUDE.md</code>, two rule files, a skill, settings, and an <code>.mcp.json</code> that connects GitHub and the two databases. Asked for the history of its setup files, Claude listed every change with its date and description:</p>
 <pre><code>7f368bf Deny edits to data/sales.csv in settings
